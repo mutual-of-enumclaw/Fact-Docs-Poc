@@ -1,4 +1,6 @@
 node_modules/
-App_Data/
+# Real policy data (insured names, addresses): this repo is public; never commit.
+App_Data/policies/
+App_Data/policy-renders/
 bin/
 obj/

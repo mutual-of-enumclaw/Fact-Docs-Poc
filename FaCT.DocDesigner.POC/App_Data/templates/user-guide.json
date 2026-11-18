@@ -1,0 +1,1232 @@
+[
+  {
+    "version": 1,
+    "status": "Published",
+    "savedUtc": "2026-10-01T16:03:47.0118508+00:00",
+    "publishedUtc": "2026-10-01T16:03:47.0345739+00:00",
+    "retiredUtc": null,
+    "project": {
+      "dataSources": [],
+      "assets": [],
+      "styles": [
+        {
+          "selectors": [
+            "guide-meta"
+          ],
+          "style": {
+            "margin-top": "2px",
+            "margin-right": "0px",
+            "margin-bottom": "2px",
+            "margin-left": "0px",
+            "color": "rgb(79, 91, 82)",
+            "font-size": "10pt"
+          }
+        },
+        {
+          "selectors": [
+            "guide-toc"
+          ],
+          "style": {
+            "counter-reset": "toc 0",
+            "margin-top": "8px"
+          }
+        },
+        {
+          "selectors": [
+            "guide-toc-row"
+          ],
+          "style": {
+            "display": "flex",
+            "row-gap": "12px",
+            "column-gap": "12px",
+            "padding-top": "6px",
+            "padding-right": "0px",
+            "padding-bottom": "6px",
+            "padding-left": "0px",
+            "border-bottom-width": "1px",
+            "border-bottom-style": "solid",
+            "border-bottom-color": "rgb(193, 201, 191)"
+          }
+        },
+        {
+          "selectors": [
+            "guide-toc-row"
+          ],
+          "style": {
+            "counter-increment": "toc 1",
+            "content": "counter(toc) \u0022.\u0022",
+            "font-weight": "700",
+            "min-width": "22px",
+            "color": "rgb(0, 87, 63)"
+          },
+          "state": ":before"
+        },
+        {
+          "selectors": [
+            "guide-toc-title"
+          ],
+          "style": {
+            "font-weight": "600",
+            "min-width": "210px"
+          }
+        },
+        {
+          "selectors": [
+            "guide-toc-summary"
+          ],
+          "style": {
+            "color": "rgb(79, 91, 82)"
+          }
+        },
+        {
+          "selectors": [
+            "guide-chapters"
+          ],
+          "style": {
+            "counter-reset": "chapter 0"
+          }
+        },
+        {
+          "selectors": [
+            "guide-chapter-title"
+          ],
+          "style": {
+            "counter-increment": "chapter 1",
+            "content": "\u0022Chapter \u0022 counter(chapter) \u0022: \u0022"
+          },
+          "state": ":before"
+        },
+        {
+          "selectors": [
+            "guide-section"
+          ],
+          "style": {
+            "margin-bottom": "10px"
+          }
+        },
+        {
+          "selectors": [],
+          "selectorsAdd": ".guide-section h3",
+          "style": {
+            "margin-top": "18px",
+            "margin-right": "0px",
+            "margin-bottom": "6px",
+            "margin-left": "0px",
+            "color": "rgb(0, 87, 63)"
+          }
+        },
+        {
+          "selectors": [],
+          "selectorsAdd": ".guide-paragraphs p",
+          "style": {
+            "margin-top": "0px",
+            "margin-right": "0px",
+            "margin-bottom": "8px",
+            "margin-left": "0px",
+            "line-height": "1.45"
+          }
+        },
+        {
+          "selectors": [
+            "guide-howto"
+          ],
+          "style": {
+            "margin-top": "8px",
+            "margin-right": "0px",
+            "margin-bottom": "8px",
+            "margin-left": "0px",
+            "break-inside": "avoid"
+          }
+        },
+        {
+          "selectors": [
+            "guide-steps"
+          ],
+          "style": {
+            "counter-reset": "step 0"
+          }
+        },
+        {
+          "selectors": [
+            "guide-step"
+          ],
+          "style": {
+            "display": "flex",
+            "row-gap": "8px",
+            "column-gap": "8px",
+            "margin-top": "4px",
+            "margin-right": "0px",
+            "margin-bottom": "4px",
+            "margin-left": "0px"
+          }
+        },
+        {
+          "selectors": [
+            "guide-step"
+          ],
+          "style": {
+            "counter-increment": "step 1",
+            "content": "counter(step) \u0022.\u0022",
+            "font-weight": "700",
+            "min-width": "18px",
+            "color": "rgb(0, 87, 63)"
+          },
+          "state": ":before"
+        },
+        {
+          "selectors": [
+            "guide-tip"
+          ],
+          "style": {
+            "margin-top": "8px",
+            "margin-right": "0px",
+            "margin-bottom": "8px",
+            "margin-left": "0px"
+          }
+        },
+        {
+          "selectors": [
+            "guide-note"
+          ],
+          "style": {
+            "margin-top": "8px",
+            "margin-right": "0px",
+            "margin-bottom": "8px",
+            "margin-left": "0px",
+            "padding-top": "8px",
+            "padding-right": "12px",
+            "padding-bottom": "8px",
+            "padding-left": "12px",
+            "border-left-width": "4px",
+            "border-left-style": "solid",
+            "border-left-color": "rgb(140, 90, 0)",
+            "background-image": "initial",
+            "background-position-x": "initial",
+            "background-position-y": "initial",
+            "background-size": "initial",
+            "background-repeat": "initial",
+            "background-attachment": "initial",
+            "background-origin": "initial",
+            "background-clip": "initial",
+            "background-color": "rgb(255, 244, 224)"
+          }
+        }
+      ],
+      "pages": [
+        {
+          "frames": [
+            {
+              "component": {
+                "type": "wrapper",
+                "stylable": [
+                  "background",
+                  "background-color",
+                  "background-image",
+                  "background-repeat",
+                  "background-attachment",
+                  "background-position",
+                  "background-size"
+                ],
+                "components": [
+                  {
+                    "classes": [
+                      "doc-header"
+                    ],
+                    "components": [
+                      {
+                        "type": "brand-logo",
+                        "classes": [
+                          "brand-logo"
+                        ],
+                        "attributes": {
+                          "src": "/brand/logos/moe-logo-horizontal-4color.svg",
+                          "alt": "Mutual Of Enumclaw"
+                        }
+                      },
+                      {
+                        "tagName": "h1",
+                        "type": "text",
+                        "components": [
+                          {
+                            "type": "data-field",
+                            "classes": [
+                              "df"
+                            ],
+                            "field": "guide.title",
+                            "components": [
+                              {
+                                "type": "textnode",
+                                "content": "{{ guide.title }}"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "classes": [
+                      "moe-leadin"
+                    ],
+                    "components": [
+                      {
+                        "type": "data-field",
+                        "classes": [
+                          "df"
+                        ],
+                        "field": "guide.subtitle",
+                        "components": [
+                          {
+                            "type": "textnode",
+                            "content": "{{ guide.subtitle }}"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "tagName": "p",
+                    "type": "text",
+                    "classes": [
+                      "moe-intro"
+                    ],
+                    "components": [
+                      {
+                        "type": "data-field",
+                        "classes": [
+                          "df"
+                        ],
+                        "field": "guide.summary",
+                        "components": [
+                          {
+                            "type": "textnode",
+                            "content": "{{ guide.summary }}"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "tagName": "p",
+                    "type": "text",
+                    "classes": [
+                      "guide-meta"
+                    ],
+                    "components": [
+                      {
+                        "type": "textnode",
+                        "content": "Who it is for: "
+                      },
+                      {
+                        "type": "data-field",
+                        "classes": [
+                          "df"
+                        ],
+                        "field": "guide.audience",
+                        "components": [
+                          {
+                            "type": "textnode",
+                            "content": "{{ guide.audience }}"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "tagName": "p",
+                    "type": "text",
+                    "classes": [
+                      "guide-meta"
+                    ],
+                    "components": [
+                      {
+                        "type": "textnode",
+                        "content": "Edition: "
+                      },
+                      {
+                        "type": "data-field",
+                        "classes": [
+                          "df"
+                        ],
+                        "field": "guide.edition",
+                        "components": [
+                          {
+                            "type": "textnode",
+                            "content": "{{ guide.edition }}"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "textnode",
+                        "content": " \u00B7 Updated "
+                      },
+                      {
+                        "type": "data-field",
+                        "classes": [
+                          "df"
+                        ],
+                        "field": "guide.updated",
+                        "format": "shortdate",
+                        "components": [
+                          {
+                            "type": "textnode",
+                            "content": "{{ guide.updated | shortdate }}"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "tagName": "h2",
+                    "type": "text",
+                    "components": [
+                      {
+                        "type": "textnode",
+                        "content": "Contents"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "repeat",
+                    "classes": [
+                      "guide-toc"
+                    ],
+                    "attributes": {
+                      "data-repeat": "chapter in chapters"
+                    },
+                    "collection": "chapters",
+                    "alias": "chapter",
+                    "components": [
+                      {
+                        "classes": [
+                          "guide-toc-row"
+                        ],
+                        "components": [
+                          {
+                            "tagName": "span",
+                            "type": "text",
+                            "classes": [
+                              "guide-toc-title"
+                            ],
+                            "components": [
+                              {
+                                "type": "data-field",
+                                "classes": [
+                                  "df"
+                                ],
+                                "field": "chapter.title",
+                                "components": [
+                                  {
+                                    "type": "textnode",
+                                    "content": "{{ chapter.title }}"
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "tagName": "span",
+                            "type": "text",
+                            "classes": [
+                              "guide-toc-summary"
+                            ],
+                            "components": [
+                              {
+                                "type": "data-field",
+                                "classes": [
+                                  "df"
+                                ],
+                                "field": "chapter.summary",
+                                "components": [
+                                  {
+                                    "type": "textnode",
+                                    "content": "{{ chapter.summary }}"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "repeat",
+                    "classes": [
+                      "guide-chapters"
+                    ],
+                    "attributes": {
+                      "data-repeat": "chapter in chapters"
+                    },
+                    "collection": "chapters",
+                    "alias": "chapter",
+                    "components": [
+                      {
+                        "type": "page-break",
+                        "classes": [
+                          "page-break"
+                        ]
+                      },
+                      {
+                        "tagName": "h2",
+                        "type": "text",
+                        "classes": [
+                          "guide-chapter-title"
+                        ],
+                        "components": [
+                          {
+                            "type": "data-field",
+                            "classes": [
+                              "df"
+                            ],
+                            "field": "chapter.title",
+                            "components": [
+                              {
+                                "type": "textnode",
+                                "content": "{{ chapter.title }}"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "tagName": "p",
+                        "type": "text",
+                        "classes": [
+                          "moe-intro"
+                        ],
+                        "components": [
+                          {
+                            "type": "data-field",
+                            "classes": [
+                              "df"
+                            ],
+                            "field": "chapter.intro",
+                            "components": [
+                              {
+                                "type": "textnode",
+                                "content": "{{ chapter.intro }}"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "repeat",
+                        "classes": [
+                          "guide-section"
+                        ],
+                        "attributes": {
+                          "data-repeat": "section in chapter.sections"
+                        },
+                        "collection": "chapter.sections",
+                        "alias": "section",
+                        "components": [
+                          {
+                            "tagName": "h3",
+                            "type": "text",
+                            "components": [
+                              {
+                                "type": "data-field",
+                                "classes": [
+                                  "df"
+                                ],
+                                "field": "section.title",
+                                "components": [
+                                  {
+                                    "type": "textnode",
+                                    "content": "{{ section.title }}"
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "type": "repeat",
+                            "classes": [
+                              "guide-paragraphs"
+                            ],
+                            "attributes": {
+                              "data-repeat": "paragraph in section.paragraphs"
+                            },
+                            "collection": "section.paragraphs",
+                            "alias": "paragraph",
+                            "components": [
+                              {
+                                "tagName": "p",
+                                "type": "text",
+                                "components": [
+                                  {
+                                    "type": "data-field",
+                                    "classes": [
+                                      "df"
+                                    ],
+                                    "field": "paragraph",
+                                    "components": [
+                                      {
+                                        "type": "textnode",
+                                        "content": "{{ paragraph }}"
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "type": "conditional",
+                            "attributes": {
+                              "data-show-if": "section.steps has a value / is not empty"
+                            },
+                            "field": "section.steps",
+                            "components": [
+                              {
+                                "classes": [
+                                  "moe-card",
+                                  "moe-card--accent",
+                                  "guide-howto"
+                                ],
+                                "components": [
+                                  {
+                                    "classes": [
+                                      "moe-card-title"
+                                    ],
+                                    "components": [
+                                      {
+                                        "tagName": "span",
+                                        "type": "text",
+                                        "components": [
+                                          {
+                                            "type": "textnode",
+                                            "content": "How to"
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "type": "repeat",
+                                    "classes": [
+                                      "guide-steps"
+                                    ],
+                                    "attributes": {
+                                      "data-repeat": "step in section.steps"
+                                    },
+                                    "collection": "section.steps",
+                                    "alias": "step",
+                                    "components": [
+                                      {
+                                        "type": "text",
+                                        "classes": [
+                                          "guide-step"
+                                        ],
+                                        "components": [
+                                          {
+                                            "type": "data-field",
+                                            "classes": [
+                                              "df"
+                                            ],
+                                            "field": "step",
+                                            "components": [
+                                              {
+                                                "type": "textnode",
+                                                "content": "{{ step }}"
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "type": "conditional",
+                            "attributes": {
+                              "data-show-if": "section.tip has a value / is not empty"
+                            },
+                            "field": "section.tip",
+                            "components": [
+                              {
+                                "type": "text",
+                                "classes": [
+                                  "moe-callout",
+                                  "guide-tip"
+                                ],
+                                "components": [
+                                  {
+                                    "type": "textnode",
+                                    "content": "Tip: "
+                                  },
+                                  {
+                                    "type": "data-field",
+                                    "classes": [
+                                      "df"
+                                    ],
+                                    "field": "section.tip",
+                                    "components": [
+                                      {
+                                        "type": "textnode",
+                                        "content": "{{ section.tip }}"
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "type": "conditional",
+                            "attributes": {
+                              "data-show-if": "section.note has a value / is not empty"
+                            },
+                            "field": "section.note",
+                            "components": [
+                              {
+                                "type": "text",
+                                "classes": [
+                                  "guide-note"
+                                ],
+                                "components": [
+                                  {
+                                    "type": "textnode",
+                                    "content": "Note: "
+                                  },
+                                  {
+                                    "type": "data-field",
+                                    "classes": [
+                                      "df"
+                                    ],
+                                    "field": "section.note",
+                                    "components": [
+                                      {
+                                        "type": "textnode",
+                                        "content": "{{ section.note }}"
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "head": {
+                  "type": "head"
+                },
+                "docEl": {
+                  "tagName": "html"
+                }
+              },
+              "id": "IUTQmbNFuPJKUdWk"
+            }
+          ],
+          "type": "main",
+          "id": "kAO9CkbAN4sQE4eI"
+        }
+      ],
+      "symbols": []
+    },
+    "html": "\u003Cbody\u003E\u003Cdiv class=\u0022doc-header\u0022\u003E\u003Cimg src=\u0022{{ brand.logos.horizontal_4color }}\u0022 alt=\u0022Mutual Of Enumclaw\u0022 class=\u0022brand-logo\u0022/\u003E\u003Ch1\u003E\u003Cspan class=\u0022df\u0022\u003E{{ guide.title }}\u003C/span\u003E\u003C/h1\u003E\u003C/div\u003E\u003Cdiv class=\u0022moe-leadin\u0022\u003E\u003Cspan class=\u0022df\u0022\u003E{{ guide.subtitle }}\u003C/span\u003E\u003C/div\u003E\u003Cp class=\u0022moe-intro\u0022\u003E\u003Cspan class=\u0022df\u0022\u003E{{ guide.summary }}\u003C/span\u003E\u003C/p\u003E\u003Cp class=\u0022guide-meta\u0022\u003EWho it is for: \u003Cspan class=\u0022df\u0022\u003E{{ guide.audience }}\u003C/span\u003E\u003C/p\u003E\u003Cp class=\u0022guide-meta\u0022\u003EEdition: \u003Cspan class=\u0022df\u0022\u003E{{ guide.edition }}\u003C/span\u003E \u00B7 Updated \u003Cspan class=\u0022df\u0022\u003E{{ guide.updated | shortdate }}\u003C/span\u003E\u003C/p\u003E\u003Ch2\u003EContents\u003C/h2\u003E\u003Cdiv data-repeat=\u0022chapter in chapters\u0022 class=\u0022guide-toc\u0022\u003E{% for chapter in chapters %}\u003Cdiv class=\u0022guide-toc-row\u0022\u003E\u003Cspan class=\u0022guide-toc-title\u0022\u003E\u003Cspan class=\u0022df\u0022\u003E{{ chapter.title }}\u003C/span\u003E\u003C/span\u003E\u003Cspan class=\u0022guide-toc-summary\u0022\u003E\u003Cspan class=\u0022df\u0022\u003E{{ chapter.summary }}\u003C/span\u003E\u003C/span\u003E\u003C/div\u003E{% endfor %}\u003C/div\u003E\u003Cdiv data-repeat=\u0022chapter in chapters\u0022 class=\u0022guide-chapters\u0022\u003E{% for chapter in chapters %}\u003Cdiv class=\u0022page-break\u0022\u003E\u003C/div\u003E\u003Ch2 class=\u0022guide-chapter-title\u0022\u003E\u003Cspan class=\u0022df\u0022\u003E{{ chapter.title }}\u003C/span\u003E\u003C/h2\u003E\u003Cp class=\u0022moe-intro\u0022\u003E\u003Cspan class=\u0022df\u0022\u003E{{ chapter.intro }}\u003C/span\u003E\u003C/p\u003E\u003Cdiv data-repeat=\u0022section in chapter.sections\u0022 class=\u0022guide-section\u0022\u003E{% for section in chapter.sections %}\u003Ch3\u003E\u003Cspan class=\u0022df\u0022\u003E{{ section.title }}\u003C/span\u003E\u003C/h3\u003E\u003Cdiv data-repeat=\u0022paragraph in section.paragraphs\u0022 class=\u0022guide-paragraphs\u0022\u003E{% for paragraph in section.paragraphs %}\u003Cp\u003E\u003Cspan class=\u0022df\u0022\u003E{{ paragraph }}\u003C/span\u003E\u003C/p\u003E{% endfor %}\u003C/div\u003E\u003Cdiv data-show-if=\u0022section.steps has a value / is not empty\u0022\u003E{% if section.steps != blank %}\u003Cdiv class=\u0022moe-card moe-card--accent guide-howto\u0022\u003E\u003Cdiv class=\u0022moe-card-title\u0022\u003E\u003Cspan\u003EHow to\u003C/span\u003E\u003C/div\u003E\u003Cdiv data-repeat=\u0022step in section.steps\u0022 class=\u0022guide-steps\u0022\u003E{% for step in section.steps %}\u003Cdiv class=\u0022guide-step\u0022\u003E\u003Cspan class=\u0022df\u0022\u003E{{ step }}\u003C/span\u003E\u003C/div\u003E{% endfor %}\u003C/div\u003E\u003C/div\u003E{% endif %}\u003C/div\u003E\u003Cdiv data-show-if=\u0022section.tip has a value / is not empty\u0022\u003E{% if section.tip != blank %}\u003Cdiv class=\u0022moe-callout guide-tip\u0022\u003ETip: \u003Cspan class=\u0022df\u0022\u003E{{ section.tip }}\u003C/span\u003E\u003C/div\u003E{% endif %}\u003C/div\u003E\u003Cdiv data-show-if=\u0022section.note has a value / is not empty\u0022\u003E{% if section.note != blank %}\u003Cdiv class=\u0022guide-note\u0022\u003ENote: \u003Cspan class=\u0022df\u0022\u003E{{ section.note }}\u003C/span\u003E\u003C/div\u003E{% endif %}\u003C/div\u003E{% endfor %}\u003C/div\u003E{% endfor %}\u003C/div\u003E\u003C/body\u003E",
+    "css": "* { box-sizing: border-box; } body {margin: 0;}.guide-meta{margin-top:2px;margin-right:0px;margin-bottom:2px;margin-left:0px;color:rgb(79, 91, 82);font-size:10pt;}.guide-toc{counter-reset:toc 0;margin-top:8px;}.guide-toc-row{display:flex;row-gap:12px;column-gap:12px;padding-top:6px;padding-right:0px;padding-bottom:6px;padding-left:0px;border-bottom-width:1px;border-bottom-style:solid;border-bottom-color:rgb(193, 201, 191);}.guide-toc-row::before{counter-increment:toc 1;content:counter(toc) \u0022.\u0022;font-weight:700;min-width:22px;color:rgb(0, 87, 63);}.guide-toc-title{font-weight:600;min-width:210px;}.guide-toc-summary{color:rgb(79, 91, 82);}.guide-chapters{counter-reset:chapter 0;}.guide-chapter-title::before{counter-increment:chapter 1;content:\u0022Chapter \u0022 counter(chapter) \u0022: \u0022;}.guide-section{margin-bottom:10px;}.guide-section h3{margin-top:18px;margin-right:0px;margin-bottom:6px;margin-left:0px;color:rgb(0, 87, 63);}.guide-paragraphs p{margin-top:0px;margin-right:0px;margin-bottom:8px;margin-left:0px;line-height:1.45;}.guide-howto{margin-top:8px;margin-right:0px;margin-bottom:8px;margin-left:0px;break-inside:avoid;}.guide-steps{counter-reset:step 0;}.guide-step{display:flex;row-gap:8px;column-gap:8px;margin-top:4px;margin-right:0px;margin-bottom:4px;margin-left:0px;}.guide-step::before{counter-increment:step 1;content:counter(step) \u0022.\u0022;font-weight:700;min-width:18px;color:rgb(0, 87, 63);}.guide-tip{margin-top:8px;margin-right:0px;margin-bottom:8px;margin-left:0px;}.guide-note{margin-top:8px;margin-right:0px;margin-bottom:8px;margin-left:0px;padding-top:8px;padding-right:12px;padding-bottom:8px;padding-left:12px;border-left-width:4px;border-left-style:solid;border-left-color:rgb(140, 90, 0);background-image:initial;background-position-x:initial;background-position-y:initial;background-size:initial;background-repeat:initial;background-attachment:initial;background-origin:initial;background-clip:initial;background-color:rgb(255, 244, 224);}",
+    "model": {
+      "guide": {
+        "title": "MOE Document Designer",
+        "subtitle": "User Guide",
+        "edition": "Working draft (proof of concept)",
+        "updated": "2026-10-01",
+        "summary": "How to design, test and publish customer documents with the Document Designer: building pages from blocks, binding them to message data, previewing with test data, sharing clauses, importing existing Word, PDF, Documaker and GhostDraft documents, and publishing versions safely.",
+        "audience": "Document authors, business analysts and reviewers. No programming is needed; a few advanced notes mention the Liquid template language for people who are curious about what the designer produces."
+      },
+      "chapters": [
+        {
+          "title": "Getting started",
+          "summary": "What the designer does and a tour of the screen.",
+          "intro": "The Document Designer is where customer documents are laid out. A document template describes the page: text, headings, tables, logos and the places where policy data is printed. When a policy event happens, the document service fills the published template with that policy\u0027s data and produces the PDF.",
+          "sections": [
+            {
+              "title": "What you can do",
+              "paragraphs": [
+                "Design documents visually by dragging blocks onto the page and typing directly on it.",
+                "Bind parts of the page to message data (policy number, insured name, locations, claims) so every generated document shows the right values.",
+                "Preview the result as a PDF with example data or with any number of saved test scenarios.",
+                "Keep versions: work on a draft while the published version keeps generating documents, review what changes before publishing, and roll back if needed.",
+                "Reuse wording across documents with shared clauses, and bring existing Word, PDF, Documaker and GhostDraft documents into the designer."
+              ],
+              "steps": [],
+              "tip": "",
+              "note": "",
+              "covers": []
+            },
+            {
+              "title": "The screen at a glance",
+              "paragraphs": [
+                "The top bar holds the main actions: Publish, Save Draft and Preview PDF. The three-dot menu next to them has Show Liquid, Compare with Published, Render Published, the import commands and Discard Draft.",
+                "The toolbar underneath chooses what you are working on: Kind (Template or Clause), the name, the saved Version with its Open button and a badge showing the open version and its status. On the right, Test data picks the data used for sample values and previews, Scenarios manages test data, and Data fields show switches how bound fields look on the canvas.",
+                "The left panel has the Model (the data your document can print) and the Blocks you can drag onto the page. The page itself is in the middle. The right panel has three tabs: Settings for the selected element, Styles for its look, and Layers for the structure of the page."
+              ],
+              "steps": [],
+              "tip": "Hover over any button to see what it does.",
+              "note": "",
+              "covers": []
+            },
+            {
+              "title": "Opening a document",
+              "paragraphs": [
+                "Every template has a name made of letters, numbers, dashes and underscores (for example cpp-declarations). The designer opens the newest saved version of the name shown in the toolbar when it starts."
+              ],
+              "steps": [
+                "Choose Template in Kind (or Clause for a shared clause).",
+                "Type the name and press Tab. The Version list fills with the saved versions.",
+                "Pick a version and click Open.",
+                "To start a new document, type a new name: the status bar says it is new, and Save Draft creates version 1."
+              ],
+              "tip": "If you have unsaved changes the designer asks before replacing them.",
+              "note": "",
+              "covers": []
+            }
+          ]
+        },
+        {
+          "title": "Building a document",
+          "summary": "Blocks, text, layout and styling.",
+          "intro": "Documents are built from blocks. Drag a block from the Blocks panel onto the page, then type into it or change it in the Settings and Styles tabs.",
+          "sections": [
+            {
+              "title": "Blocks",
+              "paragraphs": [
+                "Brand blocks give the MOE look: Document Header (logo and title), MOE Logo, Card, Callout and Lead-in.",
+                "Basic blocks are Heading, Subheading and Text.",
+                "Data blocks print message data: Data Table, Repeat, Show If, Data Image and Clause. Single values are added from the Model panel instead (see Working with data).",
+                "Layout blocks arrange the page: 2 Columns, 3 Columns, 1/3 \u002B 2/3, 2/3 \u002B 1/3, Divider and Page Break. Material blocks add icons, banners and cards. Form Page blocks build fixed-position form pages like converted Documaker forms."
+              ],
+              "steps": [
+                "Find the block in the Blocks panel.",
+                "Drag it onto the page. A green line shows where it will land.",
+                "Click the new block to select it; its options appear in the Settings tab."
+              ],
+              "tip": "Select an element and press Delete to remove it, or use the toolbar that appears above the selection to move, copy or delete it.",
+              "note": "",
+              "covers": []
+            },
+            {
+              "title": "Columns and page breaks",
+              "paragraphs": [
+                "Column blocks place content side by side. Select a column to set its width (1/4, 1/3, 1/2 and so on) or drag its edge; select the row to set the gap between columns and how they line up. Columns still flow and paginate in the PDF.",
+                "A Page Break starts a new page in the PDF. On the canvas it shows as a dashed red line labelled page break."
+              ],
+              "steps": [],
+              "tip": "",
+              "note": "",
+              "covers": []
+            },
+            {
+              "title": "Styling",
+              "paragraphs": [
+                "Select an element and open the Styles tab to change fonts, colors, spacing, borders and alignment. Styles apply to the selected element; classes shown at the top of the tab let several elements share a style.",
+                "The Layers tab shows the structure of the page as a tree. Use it to select elements that are hard to click on the page, or to drag them into a different place. Invisible helper elements that the designer adds to protect imported text are kept out of the Layers tree."
+              ],
+              "steps": [],
+              "tip": "Show Liquid in the three-dot menu shows exactly what the designer will save: the page as HTML with Liquid placeholders, and its CSS.",
+              "note": "",
+              "covers": [
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Working with data",
+          "summary": "The data model, fields, formats, lists and conditions.",
+          "intro": "A template prints values from the message the document service receives. The Model panel shows the shape of that message: groups of values, single values and lists.",
+          "sections": [
+            {
+              "title": "The data model",
+              "paragraphs": [
+                "The model is an example message in JSON. Its shape builds the Model tree; its values are what the canvas and Preview PDF show. The model is saved with each template version.",
+                "Lists (shown with square brackets) become Repeats and Data Tables. Inside a list, each item has a short name: in a list called locations each item is location, so a location\u0027s name is location.name."
+              ],
+              "steps": [
+                "To change the model, click the edit button in the Model panel, change the JSON and click Apply.",
+                "To load a model from a file, click the upload button and choose a JSON example message or a JSON Schema. For a schema the designer makes up example values."
+              ],
+              "tip": "Property names must be letters, numbers and underscores to be used in a template. Others are shown greyed out.",
+              "note": "Models are limited to 2 MB.",
+              "covers": []
+            },
+            {
+              "title": "Adding data fields",
+              "paragraphs": [
+                "A data field prints one value from the message, such as the policy number. On the canvas it is tinted so you can tell it apart from fixed text."
+              ],
+              "steps": [
+                "Drag a value from the Model panel onto the page.",
+                "To rebind a field to a different value, select the field on the page and click the value in the Model panel.",
+                "In the Settings tab choose a Format and, optionally, what to print when the value is empty (If empty, show)."
+              ],
+              "tip": "Dragging a group (for example policy) adds a label and a field for each of its values in one go.",
+              "note": "",
+              "covers": []
+            },
+            {
+              "title": "Formats",
+              "paragraphs": [
+                "Formats control how a value prints: Currency, Whole dollars ($1,234), Percent, Number (1,234), Decimal (1,234.00), Date (MM/dd/yyyy) and UPPERCASE. Without a format the value prints as it is in the message.",
+                "If empty, show prints a replacement such as Not Applicable when the value is missing or blank."
+              ],
+              "steps": [],
+              "tip": "",
+              "note": "",
+              "covers": []
+            },
+            {
+              "title": "Lists: Repeat and Data Table",
+              "paragraphs": [
+                "A Repeat prints its contents once for every item of a list: one card per location, one line per claim. A Data Table prints a table with one row per item and can add a totals row.",
+                "Dragging a list from the Model panel onto the page asks whether you want a table, cards or a list, and which of the item\u0027s values to show.",
+                "A Repeat can show a message when the list is empty (If empty, show), and can print only the items that meet a condition (Only if)."
+              ],
+              "steps": [],
+              "tip": "On the canvas, Repeats are outlined in purple and labelled with the list they repeat over.",
+              "note": "",
+              "covers": []
+            },
+            {
+              "title": "Show If",
+              "paragraphs": [
+                "Show If prints its contents only when a condition is met, for example only for renewals or only when there are claims. Conditions are: has a value / is not empty, is empty, equals, does not equal, is greater than, is less than and contains."
+              ],
+              "steps": [
+                "Drag Show If from the Data blocks onto the page and put the conditional content inside it.",
+                "With Show If selected, click the value to test in the Model panel.",
+                "Choose the Condition and, for comparisons, type the Value."
+              ],
+              "tip": "",
+              "note": "",
+              "covers": []
+            },
+            {
+              "title": "Data images",
+              "paragraphs": [
+                "A Data Image prints an image that arrives in the message, for example a vendor map or photo. Bind it to the image value like any other field."
+              ],
+              "steps": [],
+              "tip": "",
+              "note": "",
+              "covers": []
+            },
+            {
+              "title": "How fields look on the canvas",
+              "paragraphs": [
+                "Data fields show switches the canvas between Sample values (what the PDF will print with the selected test data), Field names, and Liquid (the exact placeholder that is saved). The saved template is the same in every mode; hover a field to see its full expression."
+              ],
+              "steps": [],
+              "tip": "",
+              "note": "",
+              "covers": []
+            },
+            {
+              "title": "Binding problems",
+              "paragraphs": [
+                "When a field, list or condition points at something the model doesn\u0027t have, it is outlined in red and listed under the Model panel. Click a problem to select the element, then click the right value in the Model panel to fix it.",
+                "Fields inside a list only work inside a Repeat or Data Table over that list; the problem list says so when one is placed outside."
+              ],
+              "steps": [],
+              "tip": "",
+              "note": "",
+              "covers": []
+            }
+          ]
+        },
+        {
+          "title": "Test data and previews",
+          "summary": "Preview PDF, test scenarios and Preview all.",
+          "intro": "Always look at the document the way customers will see it. The designer renders the PDF with the same engine the document service uses.",
+          "sections": [
+            {
+              "title": "Preview PDF",
+              "paragraphs": [
+                "Preview PDF renders what is on the canvas right now (saved or not) with the data chosen in Test data. The PDF opens in a window with links to open it in a new tab or download it."
+              ],
+              "steps": [],
+              "tip": "",
+              "note": "",
+              "covers": []
+            },
+            {
+              "title": "Test data scenarios",
+              "paragraphs": [
+                "One example is rarely enough. Scenarios are named sets of test data, such as Minimal policy, Many locations or No claims, saved for the template name. They are kept across versions and are never published.",
+                "Pick a scenario in Test data to see its values on the canvas and in Preview PDF. The status bar lists any fields that scenario has no value for, and any lists it leaves empty."
+              ],
+              "steps": [
+                "Click Scenarios in the toolbar.",
+                "Click New scenario. The editor starts from the data currently shown.",
+                "Give it a name, change the JSON and click Save scenario.",
+                "Use Show to switch to a scenario, Edit to change or rename it, and Delete to remove it."
+              ],
+              "tip": "Make a scenario for each edge case you care about: missing optional data, long names, many list items, zero amounts.",
+              "note": "Up to 50 scenarios per template, 2 MB each.",
+              "covers": [
+                12
+              ]
+            },
+            {
+              "title": "Preview all",
+              "paragraphs": [
+                "Preview all renders the model example and every scenario in one go. The list on the left shows each one\u0027s page count, empty fields or the reason it failed; click one to see its PDF."
+              ],
+              "steps": [
+                "Click Scenarios, then Preview all.",
+                "Click each result to check its PDF."
+              ],
+              "tip": "",
+              "note": "Preview all renders up to 20 scenarios at a time.",
+              "covers": [
+                12
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Versions and publishing",
+          "summary": "Drafts, publishing safely, comparing and rolling back.",
+          "intro": "Every template keeps its history. Customers only ever get the Published version; you work on a Draft until it is ready.",
+          "sections": [
+            {
+              "title": "Draft, Published and Retired",
+              "paragraphs": [
+                "Draft is work in progress. Save Draft saves the canvas to the draft (or starts a new draft when the open version is Published or Retired, which are read-only).",
+                "Published is the live version used for generated documents. There is only one at a time.",
+                "Retired versions were published before. They are kept so you can look at them or roll back."
+              ],
+              "steps": [],
+              "tip": "The badge next to the Version list shows the open version and its status, followed by \u2022 unsaved when there are unsaved changes.",
+              "note": "",
+              "covers": []
+            },
+            {
+              "title": "Publishing and reviewing changes",
+              "paragraphs": [
+                "Publish saves the canvas as a draft if needed and makes it the live version; the previous published version is retired.",
+                "When a version is already published, the designer first shows Review changes before publishing: the printed text with additions and removals marked, both PDFs side by side, and the HTML and CSS differences. Both versions are rendered with the same test data so only template changes show up. Click Publish to go ahead or Cancel to keep the current version live."
+              ],
+              "steps": [
+                "Click Publish.",
+                "Read the summary and the Printed text tab; check PDFs side by side for layout changes.",
+                "Click Publish vN, or Cancel."
+              ],
+              "tip": "Compare with Published in the three-dot menu shows the same review at any time without publishing.",
+              "note": "",
+              "covers": [
+                13
+              ]
+            },
+            {
+              "title": "Rolling back",
+              "paragraphs": [
+                "To go back to an earlier version, open the retired version and click Publish. The review shows what will change, and the button reads Roll back to vN."
+              ],
+              "steps": [],
+              "tip": "",
+              "note": "",
+              "covers": [
+                13
+              ]
+            },
+            {
+              "title": "Discard Draft and Render Published",
+              "paragraphs": [
+                "Discard Draft (three-dot menu) deletes the draft version. It cannot be undone.",
+                "Render Published renders the published version on the server exactly as the document service would, which is useful to confirm what customers are currently receiving."
+              ],
+              "steps": [],
+              "tip": "",
+              "note": "",
+              "covers": []
+            }
+          ]
+        },
+        {
+          "title": "Shared clauses",
+          "summary": "Write wording once and use it in many documents.",
+          "intro": "A clause is a reusable piece of a document, such as a standard exclusion, a disclaimer or a contact block. Clauses have their own versions; publishing a new version of a clause updates every template that uses it.",
+          "sections": [
+            {
+              "title": "Creating a clause",
+              "paragraphs": [
+                "Clauses are designed on the same canvas as templates and can use data fields, lists and conditions. They use the data of the document they are placed in."
+              ],
+              "steps": [
+                "Set Kind to Clause and type the clause name.",
+                "Design the clause on the canvas.",
+                "Save Draft, then Publish when it is ready. Only published clauses can be used in templates."
+              ],
+              "tip": "",
+              "note": "A clause can\u0027t include itself, directly or through another clause.",
+              "covers": [
+                11
+              ]
+            },
+            {
+              "title": "Using a clause in a template",
+              "paragraphs": [
+                "The Clause block places a clause in the template. The canvas shows the clause\u0027s current wording (read-only) with a teal outline. By default the latest published version prints, so the template picks up clause updates automatically. Pin a version to keep a specific wording.",
+                "If a clause is missing or not yet published, the canvas and Preview PDF say so."
+              ],
+              "steps": [
+                "Drag the Clause block from the Data blocks onto the page.",
+                "In the Settings tab choose the clause.",
+                "Optionally type a version number in Pin version."
+              ],
+              "tip": "To change the wording, switch Kind to Clause, open the clause and publish a new version. Templates that pin an older version are not affected.",
+              "note": "",
+              "covers": [
+                11
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Importing existing documents",
+          "summary": "Word, PDF, Documaker and GhostDraft.",
+          "intro": "Start from an existing document instead of a blank page. Imports open on the canvas as a new, unsaved template named after the file.",
+          "sections": [
+            {
+              "title": "Word documents (.docx)",
+              "paragraphs": [
+                "Word documents become flowing content: headings, paragraphs, lists, tables, images, links and page breaks. The Word page margins are kept, and the default header and footer become a running header and footer with page numbers (Page X of Y).",
+                "Mail-merge fields and content controls become data fields, and a data model is built from them. Placeholder text such as {{ policy.number }}, \u00ABInsured Name\u00BB and, optionally, [Insured Name] can also become data fields; the import dialog lets you choose which kinds to look for. Word field switches (uppercase, date and number pictures) become field formats."
+              ],
+              "steps": [
+                "Three-dot menu, Import PDF / Word, and choose the .docx file.",
+                "Tick the kinds of placeholder text to turn into data fields and click Import.",
+                "Read the status bar: it lists what was imported and any notes, such as first-page or multi-section headers that were not carried over."
+              ],
+              "tip": "",
+              "note": "Old .doc files must be saved as .docx in Word first.",
+              "covers": [
+                1,
+                2
+              ]
+            },
+            {
+              "title": "PDF documents",
+              "paragraphs": [
+                "PDF pages are imported as fixed form pages: text, lines, boxes, images and form fields keep their positions. Fonts embedded in the PDF are used where they can be, so spacing matches the original.",
+                "Fillable PDF form fields are kept as form fields to be mapped to the model (see Mapping form fields).",
+                "PDFs longer than 100 pages can\u0027t be imported in one go; the designer asks which pages to import (From and To)."
+              ],
+              "steps": [
+                "Three-dot menu, Import PDF / Word, and choose the PDF.",
+                "For a long PDF, enter the page range and click Import."
+              ],
+              "tip": "",
+              "note": "Scanned PDFs (pictures of pages) have no text to import yet; text recognition is planned.",
+              "covers": [
+                4,
+                8
+              ]
+            },
+            {
+              "title": "Mapping form fields",
+              "paragraphs": [
+                "Imported form fields start unmapped. The Model panel counts them and can suggest a model value for each by comparing names (it understands abbreviations such as NO, EFF and INSD, spelling slips, and whether a field holds a date or an amount)."
+              ],
+              "steps": [
+                "Click Suggest mappings under the Model panel.",
+                "Check the suggestions. Confident matches are already ticked; change or untick others.",
+                "Click Apply. Mapped fields get a sensible format for their type.",
+                "Map any remaining fields by selecting them and clicking a value in the Model panel."
+              ],
+              "tip": "",
+              "note": "",
+              "covers": [
+                3
+              ]
+            },
+            {
+              "title": "Documaker and GhostDraft forms",
+              "paragraphs": [
+                "Import Legacy Form opens a Documaker form converted to HTML by the fact-pdf-tools converter. Import GhostDraft Form opens a GhostDraft template converted by the gd2designer tool, including its fill points, conditions, lists and a sample model."
+              ],
+              "steps": [],
+              "tip": "",
+              "note": "",
+              "covers": []
+            },
+            {
+              "title": "Checking import quality",
+              "paragraphs": [
+                "The team checks the importer against real documents by rendering each imported document and comparing it with the original, both by words and visually. Documents that score below 90% are sent to the import review page, which shows the original, the rendering and colored overlays (original red, rendering blue, both black) so differences are easy to spot and record."
+              ],
+              "steps": [],
+              "tip": "",
+              "note": "",
+              "covers": [
+                7
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Finding where fields are used",
+          "summary": "Which templates and clauses use a value.",
+          "intro": "Before a message field is renamed or retired, find every document that prints it.",
+          "sections": [
+            {
+              "title": "Field usage search",
+              "paragraphs": [
+                "The search looks through every template and clause (their newest and published versions) and lists the ones that use the field, how often, and through which clauses. A parent finds everything under it: policy also finds policy.number. Fields inside lists are written with [] (locations[].name). The current, unsaved canvas is counted too."
+              ],
+              "steps": [
+                "Click the filter button in the Model panel heading, or hover a value in the Model tree and click its filter button.",
+                "Type or pick the field and click Search. Tick All versions to include retired versions.",
+                "Click Open on a result to load that version into the designer."
+              ],
+              "tip": "",
+              "note": "",
+              "covers": [
+                14
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Reference",
+          "summary": "Limits and advanced notes.",
+          "intro": "Details that are useful to know once you are comfortable with the designer.",
+          "sections": [
+            {
+              "title": "Limits",
+              "paragraphs": [
+                "Data model: 2 MB. Test scenarios: 50 per template, 2 MB each; Preview all renders up to 20. PDF import: 100 pages at a time. Names: letters, numbers, dashes and underscores, up to 64 characters."
+              ],
+              "steps": [],
+              "tip": "",
+              "note": "",
+              "covers": []
+            },
+            {
+              "title": "Liquid, for the curious",
+              "paragraphs": [
+                "The designer saves templates as HTML with Liquid placeholders, the format the document service fills in. A data field is saved as {{ policy.number }}, a Repeat as {% for location in locations %} \u2026 {% endfor %}, Show If as {% if \u2026 %} and a Clause as {% include \u0027name\u0027 %}. Show Liquid in the three-dot menu shows the whole template.",
+                "Values from the message are always printed as text, so message data can never change the layout of the page."
+              ],
+              "steps": [],
+              "tip": "",
+              "note": "",
+              "covers": []
+            }
+          ]
+        }
+      ]
+    }
+  }
+]

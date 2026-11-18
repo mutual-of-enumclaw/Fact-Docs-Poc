@@ -1,0 +1,3784 @@
+[
+  {
+    "version": 1,
+    "status": "Draft",
+    "savedUtc": "2026-11-05T18:49:15.0304954+00:00",
+    "publishedUtc": null,
+    "retiredUtc": null,
+    "project": {
+      "dataSources": [],
+      "assets": [],
+      "styles": [
+        {
+          "selectors": [
+            "#il0dt76"
+          ],
+          "style": {
+            "position": "absolute",
+            "left": "72px",
+            "top": "72.377333px",
+            "font-family": "\u0027F_UniversATT\u0027",
+            "font-size": "10pt",
+            "line-height": "9.36pt",
+            "letter-spacing": "-0.095pt"
+          }
+        },
+        {
+          "selectors": [
+            "#ivp4vng"
+          ],
+          "style": {
+            "position": "absolute",
+            "left": "523.2px",
+            "top": "72.857333px",
+            "font-family": "\u0027F_UniversATT\u0027",
+            "font-size": "10pt",
+            "line-height": "9.12pt",
+            "letter-spacing": "-0.197pt",
+            "font-weight": "bold"
+          }
+        },
+        {
+          "selectors": [
+            "#ifaha4j"
+          ],
+          "style": {
+            "position": "absolute",
+            "left": "640.32px",
+            "top": "87.737333px",
+            "font-family": "\u0027F_UniversATT\u0027",
+            "font-size": "10pt",
+            "line-height": "9.12pt",
+            "letter-spacing": "0.511pt",
+            "font-weight": "bold"
+          }
+        },
+        {
+          "selectors": [
+            "#ir59fee"
+          ],
+          "style": {
+            "position": "absolute",
+            "left": "184.64px",
+            "top": "147.609333px",
+            "font-family": "\u0027F_UniversATT\u0027",
+            "font-size": "14pt",
+            "line-height": "12.96pt",
+            "letter-spacing": "-0.258pt",
+            "font-weight": "bold"
+          }
+        },
+        {
+          "selectors": [
+            "#ixsyvvl"
+          ],
+          "style": {
+            "position": "absolute",
+            "left": "326.24px",
+            "top": "171.609333px",
+            "font-family": "\u0027F_UniversATT\u0027",
+            "font-size": "14pt",
+            "line-height": "12.96pt",
+            "letter-spacing": "-0.051pt",
+            "font-weight": "bold"
+          }
+        },
+        {
+          "selectors": [
+            "#ivuawke"
+          ],
+          "style": {
+            "position": "absolute",
+            "left": "72px",
+            "top": "237.697333px",
+            "font-family": "\u0027F_UniversATT\u0027",
+            "font-size": "10pt",
+            "line-height": "9.12pt",
+            "letter-spacing": "-0.171pt",
+            "font-weight": "bold"
+          }
+        },
+        {
+          "selectors": [
+            "#ie3wcig"
+          ],
+          "style": {
+            "position": "absolute",
+            "left": "91.2px",
+            "top": "272.137333px",
+            "font-family": "\u0027F_UniversATT\u0027",
+            "font-size": "10pt",
+            "line-height": "9.36pt",
+            "letter-spacing": "-0.059pt"
+          }
+        },
+        {
+          "selectors": [
+            "#i4rpeuz"
+          ],
+          "style": {
+            "position": "absolute",
+            "left": "373.44px",
+            "top": "301.577333px",
+            "font-family": "\u0027F_UniversATT\u0027",
+            "font-size": "10pt",
+            "line-height": "9.12pt",
+            "letter-spacing": "-0.396pt",
+            "font-weight": "bold"
+          }
+        },
+        {
+          "selectors": [
+            "#i0ktlac"
+          ],
+          "style": {
+            "position": "absolute",
+            "left": "71.84px",
+            "top": "311.577333px",
+            "font-family": "\u0027F_UniversATT\u0027",
+            "font-size": "10pt",
+            "line-height": "9.12pt",
+            "letter-spacing": "-0.151pt",
+            "font-weight": "bold"
+          }
+        },
+        {
+          "selectors": [
+            "#ittzvws"
+          ],
+          "style": {
+            "position": "absolute",
+            "left": "72px",
+            "top": "394.737333px",
+            "font-family": "\u0027F_UniversATT\u0027",
+            "font-size": "10pt",
+            "line-height": "9.36pt",
+            "letter-spacing": "0.318pt"
+          }
+        },
+        {
+          "selectors": [
+            "#iv8fuwg"
+          ],
+          "style": {
+            "position": "absolute",
+            "left": "93.4px",
+            "top": "394.737333px",
+            "font-family": "\u0027F_UniversATT\u0027",
+            "font-size": "10pt",
+            "line-height": "9.36pt",
+            "letter-spacing": "0.198pt"
+          }
+        },
+        {
+          "selectors": [
+            "#i1upom3"
+          ],
+          "style": {
+            "position": "absolute",
+            "left": "117.04px",
+            "top": "394.737333px",
+            "font-family": "\u0027F_UniversATT\u0027",
+            "font-size": "10pt",
+            "line-height": "9.36pt",
+            "letter-spacing": "0.306pt"
+          }
+        },
+        {
+          "selectors": [
+            "#ione1k1"
+          ],
+          "style": {
+            "position": "absolute",
+            "left": "157px",
+            "top": "394.737333px",
+            "font-family": "\u0027F_UniversATT\u0027",
+            "font-size": "10pt",
+            "line-height": "9.36pt",
+            "letter-spacing": "-0.02pt"
+          }
+        },
+        {
+          "selectors": [
+            "#i9at43z"
+          ],
+          "style": {
+            "position": "absolute",
+            "left": "213.28px",
+            "top": "394.737333px",
+            "font-family": "\u0027F_UniversATT\u0027",
+            "font-size": "10pt",
+            "line-height": "9.36pt",
+            "letter-spacing": "0.156pt"
+          }
+        },
+        {
+          "selectors": [
+            "#inftmmp"
+          ],
+          "style": {
+            "position": "absolute",
+            "left": "262.84px",
+            "top": "394.737333px",
+            "font-family": "\u0027F_UniversATT\u0027",
+            "font-size": "10pt",
+            "line-height": "9.36pt",
+            "letter-spacing": "0.281pt"
+          }
+        },
+        {
+          "selectors": [
+            "#i57rma8"
+          ],
+          "style": {
+            "position": "absolute",
+            "left": "341.2px",
+            "top": "394.737333px",
+            "font-family": "\u0027F_UniversATT\u0027",
+            "font-size": "10pt",
+            "line-height": "9.36pt",
+            "letter-spacing": "0.094pt"
+          }
+        },
+        {
+          "selectors": [
+            "#i4o0owy"
+          ],
+          "style": {
+            "position": "absolute",
+            "left": "399.4px",
+            "top": "394.737333px",
+            "font-family": "\u0027F_UniversATT\u0027",
+            "font-size": "10pt",
+            "line-height": "9.36pt",
+            "letter-spacing": "0.51pt"
+          }
+        },
+        {
+          "selectors": [
+            "#ikr8wsl"
+          ],
+          "style": {
+            "position": "absolute",
+            "left": "420.16px",
+            "top": "394.737333px",
+            "font-family": "\u0027F_UniversATT\u0027",
+            "font-size": "10pt",
+            "line-height": "9.36pt",
+            "letter-spacing": "0.178pt"
+          }
+        },
+        {
+          "selectors": [
+            "#izcpl05"
+          ],
+          "style": {
+            "position": "absolute",
+            "left": "484.44px",
+            "top": "394.737333px",
+            "font-family": "\u0027F_UniversATT\u0027",
+            "font-size": "10pt",
+            "line-height": "9.36pt",
+            "letter-spacing": "0.31pt"
+          }
+        },
+        {
+          "selectors": [
+            "#iiblelw"
+          ],
+          "style": {
+            "position": "absolute",
+            "left": "515.12px",
+            "top": "394.737333px",
+            "font-family": "\u0027F_UniversATT\u0027",
+            "font-size": "10pt",
+            "line-height": "9.36pt",
+            "letter-spacing": "0.126pt"
+          }
+        },
+        {
+          "selectors": [
+            "#i3ta601"
+          ],
+          "style": {
+            "position": "absolute",
+            "left": "603.08px",
+            "top": "394.737333px",
+            "font-family": "\u0027F_UniversATT\u0027",
+            "font-size": "10pt",
+            "line-height": "9.36pt",
+            "letter-spacing": "0.488pt"
+          }
+        },
+        {
+          "selectors": [
+            "#iqsxo3v"
+          ],
+          "style": {
+            "position": "absolute",
+            "left": "632.48px",
+            "top": "394.737333px",
+            "font-family": "\u0027F_UniversATT\u0027",
+            "font-size": "10pt",
+            "line-height": "9.36pt",
+            "letter-spacing": "-0.042pt"
+          }
+        },
+        {
+          "selectors": [
+            "#iewzpci"
+          ],
+          "style": {
+            "position": "absolute",
+            "left": "655.48px",
+            "top": "394.737333px",
+            "font-family": "\u0027F_UniversATT\u0027",
+            "font-size": "10pt",
+            "line-height": "9.36pt",
+            "letter-spacing": "0.411pt"
+          }
+        },
+        {
+          "selectors": [
+            "#iszj647"
+          ],
+          "style": {
+            "position": "absolute",
+            "left": "705.04px",
+            "top": "394.737333px",
+            "font-family": "\u0027F_UniversATT\u0027",
+            "font-size": "10pt",
+            "line-height": "9.36pt",
+            "letter-spacing": "0.188pt"
+          }
+        },
+        {
+          "selectors": [
+            "#ive2gbh"
+          ],
+          "style": {
+            "position": "absolute",
+            "left": "724.4px",
+            "top": "394.737333px",
+            "font-family": "\u0027F_UniversATT\u0027",
+            "font-size": "10pt",
+            "line-height": "9.36pt",
+            "letter-spacing": "0.246pt"
+          }
+        },
+        {
+          "selectors": [
+            "#iupunll"
+          ],
+          "style": {
+            "position": "absolute",
+            "left": "72px",
+            "top": "409.377333px",
+            "font-family": "\u0027F_UniversATT\u0027",
+            "font-size": "10pt",
+            "line-height": "9.36pt",
+            "letter-spacing": "0.183pt"
+          }
+        },
+        {
+          "selectors": [
+            "#ipg9fxr"
+          ],
+          "style": {
+            "position": "absolute",
+            "left": "72px",
+            "top": "429.337333px",
+            "font-family": "\u0027F_UniversATT\u0027",
+            "font-size": "10pt",
+            "line-height": "9.36pt",
+            "letter-spacing": "0.016pt"
+          }
+        },
+        {
+          "selectors": [
+            "#iwpk1zj"
+          ],
+          "style": {
+            "position": "absolute",
+            "left": "99.52px",
+            "top": "429.337333px",
+            "font-family": "\u0027F_UniversATT\u0027",
+            "font-size": "10pt",
+            "line-height": "9.36pt",
+            "letter-spacing": "-0.286pt"
+          }
+        },
+        {
+          "selectors": [
+            "#ie5j889"
+          ],
+          "style": {
+            "position": "absolute",
+            "left": "172.8px",
+            "top": "429.337333px",
+            "font-family": "\u0027F_UniversATT\u0027",
+            "font-size": "10pt",
+            "line-height": "9.36pt",
+            "letter-spacing": "-0.343pt"
+          }
+        },
+        {
+          "selectors": [
+            "#i4hbw5q"
+          ],
+          "style": {
+            "position": "absolute",
+            "left": "194.88px",
+            "top": "429.337333px",
+            "font-family": "\u0027F_UniversATT\u0027",
+            "font-size": "10pt",
+            "line-height": "9.36pt",
+            "letter-spacing": "-0.176pt"
+          }
+        },
+        {
+          "selectors": [
+            "#ia7k2q2"
+          ],
+          "style": {
+            "position": "absolute",
+            "left": "248.32px",
+            "top": "429.337333px",
+            "font-family": "\u0027F_UniversATT\u0027",
+            "font-size": "10pt",
+            "line-height": "9.36pt",
+            "letter-spacing": "-0.343pt"
+          }
+        },
+        {
+          "selectors": [
+            "#ilnkb82"
+          ],
+          "style": {
+            "position": "absolute",
+            "left": "270.4px",
+            "top": "429.337333px",
+            "font-family": "\u0027F_UniversATT\u0027",
+            "font-size": "10pt",
+            "line-height": "9.36pt",
+            "letter-spacing": "-0.385pt"
+          }
+        },
+        {
+          "selectors": [
+            "#igir8pk"
+          ],
+          "style": {
+            "position": "absolute",
+            "left": "345.6px",
+            "top": "429.337333px",
+            "font-family": "\u0027F_UniversATT\u0027",
+            "font-size": "10pt",
+            "line-height": "9.36pt",
+            "letter-spacing": "0.175pt"
+          }
+        },
+        {
+          "selectors": [
+            "#id4a8g7"
+          ],
+          "style": {
+            "position": "absolute",
+            "left": "410.24px",
+            "top": "429.337333px",
+            "font-family": "\u0027F_UniversATT\u0027",
+            "font-size": "10pt",
+            "line-height": "9.36pt",
+            "letter-spacing": "-0.305pt"
+          }
+        },
+        {
+          "selectors": [
+            "#in51blc"
+          ],
+          "style": {
+            "position": "absolute",
+            "left": "467.84px",
+            "top": "429.337333px",
+            "font-family": "\u0027F_UniversATT\u0027",
+            "font-size": "10pt",
+            "line-height": "9.36pt",
+            "letter-spacing": "0.017pt"
+          }
+        },
+        {
+          "selectors": [
+            "#ir7elea"
+          ],
+          "style": {
+            "position": "absolute",
+            "left": "490.88px",
+            "top": "429.337333px",
+            "font-family": "\u0027F_UniversATT\u0027",
+            "font-size": "10pt",
+            "line-height": "9.36pt",
+            "letter-spacing": "-0.106pt"
+          }
+        },
+        {
+          "selectors": [
+            "#i9kb5zx"
+          ],
+          "style": {
+            "position": "absolute",
+            "left": "513.6px",
+            "top": "429.337333px",
+            "font-family": "\u0027F_UniversATT\u0027",
+            "font-size": "10pt",
+            "line-height": "9.36pt",
+            "letter-spacing": "0.212pt"
+          }
+        },
+        {
+          "selectors": [
+            "#i8eir0j"
+          ],
+          "style": {
+            "position": "absolute",
+            "left": "576.96px",
+            "top": "429.337333px",
+            "font-family": "\u0027F_UniversATT\u0027",
+            "font-size": "10pt",
+            "line-height": "9.36pt",
+            "letter-spacing": "0.154pt"
+          }
+        },
+        {
+          "selectors": [
+            "#iac3gqs"
+          ],
+          "style": {
+            "position": "absolute",
+            "left": "632px",
+            "top": "429.337333px",
+            "font-family": "\u0027F_UniversATT\u0027",
+            "font-size": "10pt",
+            "line-height": "9.36pt",
+            "letter-spacing": "0.316pt"
+          }
+        },
+        {
+          "selectors": [
+            "#i9we49k"
+          ],
+          "style": {
+            "position": "absolute",
+            "left": "645.44px",
+            "top": "429.337333px",
+            "font-family": "\u0027F_UniversATT\u0027",
+            "font-size": "10pt",
+            "line-height": "9.36pt",
+            "letter-spacing": "0.03pt"
+          }
+        },
+        {
+          "selectors": [
+            "#il62jdy"
+          ],
+          "style": {
+            "position": "absolute",
+            "left": "654.4px",
+            "top": "429.337333px",
+            "font-family": "\u0027F_UniversATT\u0027",
+            "font-size": "10pt",
+            "line-height": "9.36pt",
+            "letter-spacing": "0.109pt"
+          }
+        },
+        {
+          "selectors": [
+            "#ie432hh"
+          ],
+          "style": {
+            "position": "absolute",
+            "left": "668.8px",
+            "top": "429.337333px",
+            "font-family": "\u0027F_UniversATT\u0027",
+            "font-size": "10pt",
+            "line-height": "9.36pt",
+            "letter-spacing": "0.009pt"
+          }
+        },
+        {
+          "selectors": [
+            "#iz8ym7i"
+          ],
+          "style": {
+            "position": "absolute",
+            "left": "728.96px",
+            "top": "429.337333px",
+            "font-family": "\u0027F_UniversATT\u0027",
+            "font-size": "10pt",
+            "line-height": "9.36pt",
+            "letter-spacing": "0.359pt"
+          }
+        },
+        {
+          "selectors": [
+            "#id2ul0c"
+          ],
+          "style": {
+            "position": "absolute",
+            "left": "72px",
+            "top": "443.977333px",
+            "font-family": "\u0027F_UniversATT\u0027",
+            "font-size": "10pt",
+            "line-height": "9.36pt",
+            "letter-spacing": "0.356pt"
+          }
+        },
+        {
+          "selectors": [
+            "#i3jrqdh"
+          ],
+          "style": {
+            "position": "absolute",
+            "left": "72px",
+            "top": "463.937333px",
+            "font-family": "\u0027F_UniversATT\u0027",
+            "font-size": "10pt",
+            "line-height": "9.36pt",
+            "letter-spacing": "0.18pt"
+          }
+        },
+        {
+          "selectors": [
+            "#iznw8o6"
+          ],
+          "style": {
+            "position": "absolute",
+            "left": "98.28px",
+            "top": "463.937333px",
+            "font-family": "\u0027F_UniversATT\u0027",
+            "font-size": "10pt",
+            "line-height": "9.36pt",
+            "letter-spacing": "0.311pt"
+          }
+        },
+        {
+          "selectors": [
+            "#i2qvx5i"
+          ],
+          "style": {
+            "position": "absolute",
+            "left": "140.24px",
+            "top": "463.937333px",
+            "font-family": "\u0027F_UniversATT\u0027",
+            "font-size": "10pt",
+            "line-height": "9.36pt",
+            "letter-spacing": "0.146pt"
+          }
+        },
+        {
+          "selectors": [
+            "#icyk7su"
+          ],
+          "style": {
+            "position": "absolute",
+            "left": "168.12px",
+            "top": "463.937333px",
+            "font-family": "\u0027F_UniversATT\u0027",
+            "font-size": "10pt",
+            "line-height": "9.36pt",
+            "letter-spacing": "0.284pt"
+          }
+        },
+        {
+          "selectors": [
+            "#ifij9ha"
+          ],
+          "style": {
+            "position": "absolute",
+            "left": "208.8px",
+            "top": "463.937333px",
+            "font-family": "\u0027F_UniversATT\u0027",
+            "font-size": "10pt",
+            "line-height": "9.36pt",
+            "letter-spacing": "0.51pt"
+          }
+        },
+        {
+          "selectors": [
+            "#ixx8bdl"
+          ],
+          "style": {
+            "position": "absolute",
+            "left": "227.08px",
+            "top": "463.937333px",
+            "font-family": "\u0027F_UniversATT\u0027",
+            "font-size": "10pt",
+            "line-height": "9.36pt",
+            "letter-spacing": "0.187pt"
+          }
+        },
+        {
+          "selectors": [
+            "#itzw5s5"
+          ],
+          "style": {
+            "position": "absolute",
+            "left": "286px",
+            "top": "463.937333px",
+            "font-family": "\u0027F_UniversATT\u0027",
+            "font-size": "10pt",
+            "line-height": "9.36pt",
+            "letter-spacing": "0.568pt"
+          }
+        },
+        {
+          "selectors": [
+            "#i1xlaq4"
+          ],
+          "style": {
+            "position": "absolute",
+            "left": "310.36px",
+            "top": "463.937333px",
+            "font-family": "\u0027F_UniversATT\u0027",
+            "font-size": "10pt",
+            "line-height": "9.36pt",
+            "letter-spacing": "0.183pt"
+          }
+        },
+        {
+          "selectors": [
+            "#ieeglt4"
+          ],
+          "style": {
+            "position": "absolute",
+            "left": "342.08px",
+            "top": "463.937333px",
+            "font-family": "\u0027F_UniversATT\u0027",
+            "font-size": "10pt",
+            "line-height": "9.36pt",
+            "letter-spacing": "0.039pt"
+          }
+        },
+        {
+          "selectors": [
+            "#ifhspv9"
+          ],
+          "style": {
+            "position": "absolute",
+            "left": "377px",
+            "top": "463.937333px",
+            "font-family": "\u0027F_UniversATT\u0027",
+            "font-size": "10pt",
+            "line-height": "9.36pt",
+            "letter-spacing": "0.125pt"
+          }
+        },
+        {
+          "selectors": [
+            "#i49s6ch"
+          ],
+          "style": {
+            "position": "absolute",
+            "left": "426.96px",
+            "top": "463.937333px",
+            "font-family": "\u0027F_UniversATT\u0027",
+            "font-size": "10pt",
+            "line-height": "9.36pt",
+            "letter-spacing": "0.246pt"
+          }
+        },
+        {
+          "selectors": [
+            "#i7jjfvn"
+          ],
+          "style": {
+            "position": "absolute",
+            "left": "452.28px",
+            "top": "463.937333px",
+            "font-family": "\u0027F_UniversATT\u0027",
+            "font-size": "10pt",
+            "line-height": "9.36pt",
+            "letter-spacing": "0.104pt"
+          }
+        },
+        {
+          "selectors": [
+            "#i8rx1vs"
+          ],
+          "style": {
+            "position": "absolute",
+            "left": "499.68px",
+            "top": "463.937333px",
+            "font-family": "\u0027F_UniversATT\u0027",
+            "font-size": "10pt",
+            "line-height": "9.36pt",
+            "letter-spacing": "0.234pt"
+          }
+        },
+        {
+          "selectors": [
+            "#imr68sj"
+          ],
+          "style": {
+            "position": "absolute",
+            "left": "517.96px",
+            "top": "463.937333px",
+            "font-family": "\u0027F_UniversATT\u0027",
+            "font-size": "10pt",
+            "line-height": "9.36pt",
+            "letter-spacing": "0.14pt"
+          }
+        },
+        {
+          "selectors": [
+            "#i96vekx"
+          ],
+          "style": {
+            "position": "absolute",
+            "left": "598.64px",
+            "top": "463.937333px",
+            "font-family": "\u0027F_UniversATT\u0027",
+            "font-size": "10pt",
+            "line-height": "9.36pt",
+            "letter-spacing": "0.411pt"
+          }
+        },
+        {
+          "selectors": [
+            "#inqswct"
+          ],
+          "style": {
+            "position": "absolute",
+            "left": "645.72px",
+            "top": "463.937333px",
+            "font-family": "\u0027F_UniversATT\u0027",
+            "font-size": "10pt",
+            "line-height": "9.36pt",
+            "letter-spacing": "0.188pt"
+          }
+        },
+        {
+          "selectors": [
+            "#ijetuut"
+          ],
+          "style": {
+            "position": "absolute",
+            "left": "662.4px",
+            "top": "463.937333px",
+            "font-family": "\u0027F_UniversATT\u0027",
+            "font-size": "10pt",
+            "line-height": "9.36pt",
+            "letter-spacing": "0.246pt"
+          }
+        },
+        {
+          "selectors": [
+            "#ivpk8ze"
+          ],
+          "style": {
+            "position": "absolute",
+            "left": "688.36px",
+            "top": "463.937333px",
+            "font-family": "\u0027F_UniversATT\u0027",
+            "font-size": "10pt",
+            "line-height": "9.36pt",
+            "letter-spacing": "0.038pt"
+          }
+        },
+        {
+          "selectors": [
+            "#imkkim7"
+          ],
+          "style": {
+            "position": "absolute",
+            "left": "72px",
+            "top": "478.577333px",
+            "font-family": "\u0027F_UniversATT\u0027",
+            "font-size": "10pt",
+            "line-height": "9.36pt",
+            "letter-spacing": "0.071pt"
+          }
+        },
+        {
+          "selectors": [
+            "#i1pe2j6"
+          ],
+          "style": {
+            "position": "absolute",
+            "left": "114.08px",
+            "top": "478.577333px",
+            "font-family": "\u0027F_UniversATT\u0027",
+            "font-size": "10pt",
+            "line-height": "9.36pt",
+            "letter-spacing": "-0.018pt"
+          }
+        },
+        {
+          "selectors": [
+            "#ict6dff"
+          ],
+          "style": {
+            "position": "absolute",
+            "left": "169.6px",
+            "top": "478.577333px",
+            "font-family": "\u0027F_UniversATT\u0027",
+            "font-size": "10pt",
+            "line-height": "9.36pt",
+            "letter-spacing": "0.51pt"
+          }
+        },
+        {
+          "selectors": [
+            "#iy682hu"
+          ],
+          "style": {
+            "position": "absolute",
+            "left": "187.36px",
+            "top": "478.577333px",
+            "font-family": "\u0027F_UniversATT\u0027",
+            "font-size": "10pt",
+            "line-height": "9.36pt",
+            "letter-spacing": "0.191pt"
+          }
+        },
+        {
+          "selectors": [
+            "#iteaiuk"
+          ],
+          "style": {
+            "position": "absolute",
+            "left": "252.48px",
+            "top": "478.577333px",
+            "font-family": "\u0027F_UniversATT\u0027",
+            "font-size": "10pt",
+            "line-height": "9.36pt",
+            "letter-spacing": "0.568pt"
+          }
+        },
+        {
+          "selectors": [
+            "#ihhyll8"
+          ],
+          "style": {
+            "position": "absolute",
+            "left": "276.32px",
+            "top": "478.577333px",
+            "font-family": "\u0027F_UniversATT\u0027",
+            "font-size": "10pt",
+            "line-height": "9.36pt",
+            "letter-spacing": "0.007pt"
+          }
+        },
+        {
+          "selectors": [
+            "#ih3eycc"
+          ],
+          "style": {
+            "position": "absolute",
+            "left": "314.24px",
+            "top": "478.577333px",
+            "font-family": "\u0027F_UniversATT\u0027",
+            "font-size": "10pt",
+            "line-height": "9.36pt",
+            "letter-spacing": "0.43pt"
+          }
+        },
+        {
+          "selectors": [
+            "#i1unnrj"
+          ],
+          "style": {
+            "position": "absolute",
+            "left": "336.8px",
+            "top": "478.577333px",
+            "font-family": "\u0027F_UniversATT\u0027",
+            "font-size": "10pt",
+            "line-height": "9.36pt",
+            "letter-spacing": "0.423pt"
+          }
+        },
+        {
+          "selectors": [
+            "#ie07n85"
+          ],
+          "style": {
+            "position": "absolute",
+            "left": "385.6px",
+            "top": "478.577333px",
+            "font-family": "\u0027F_UniversATT\u0027",
+            "font-size": "10pt",
+            "line-height": "9.36pt",
+            "letter-spacing": "0.433pt"
+          }
+        },
+        {
+          "selectors": [
+            "#in4p427"
+          ],
+          "style": {
+            "position": "absolute",
+            "left": "431.52px",
+            "top": "478.577333px",
+            "font-family": "\u0027F_UniversATT\u0027",
+            "font-size": "10pt",
+            "line-height": "9.36pt",
+            "letter-spacing": "0.234pt"
+          }
+        },
+        {
+          "selectors": [
+            "#ismidxt"
+          ],
+          "style": {
+            "position": "absolute",
+            "left": "449.28px",
+            "top": "478.577333px",
+            "font-family": "\u0027F_UniversATT\u0027",
+            "font-size": "10pt",
+            "line-height": "9.36pt",
+            "letter-spacing": "0.41pt"
+          }
+        },
+        {
+          "selectors": [
+            "#ihkl1kn"
+          ],
+          "style": {
+            "position": "absolute",
+            "left": "513.12px",
+            "top": "478.577333px",
+            "font-family": "\u0027F_UniversATT\u0027",
+            "font-size": "10pt",
+            "line-height": "9.36pt",
+            "letter-spacing": "0.193pt"
+          }
+        },
+        {
+          "selectors": [
+            "#ism3x3q"
+          ],
+          "style": {
+            "position": "absolute",
+            "left": "573.12px",
+            "top": "478.577333px",
+            "font-family": "\u0027F_UniversATT\u0027",
+            "font-size": "10pt",
+            "line-height": "9.36pt",
+            "letter-spacing": "0.112pt"
+          }
+        },
+        {
+          "selectors": [
+            "#i941uyu"
+          ],
+          "style": {
+            "position": "absolute",
+            "left": "618.72px",
+            "top": "478.577333px",
+            "font-family": "\u0027F_UniversATT\u0027",
+            "font-size": "10pt",
+            "line-height": "9.36pt",
+            "letter-spacing": "0.406pt"
+          }
+        },
+        {
+          "selectors": [
+            "#iy1wwzi"
+          ],
+          "style": {
+            "position": "absolute",
+            "left": "644.16px",
+            "top": "478.577333px",
+            "font-family": "\u0027F_UniversATT\u0027",
+            "font-size": "10pt",
+            "line-height": "9.36pt",
+            "letter-spacing": "0.51pt"
+          }
+        },
+        {
+          "selectors": [
+            "#iqep7el"
+          ],
+          "style": {
+            "position": "absolute",
+            "left": "661.92px",
+            "top": "478.577333px",
+            "font-family": "\u0027F_UniversATT\u0027",
+            "font-size": "10pt",
+            "line-height": "9.36pt",
+            "letter-spacing": "0.297pt"
+          }
+        },
+        {
+          "selectors": [
+            "#iqj1s9i"
+          ],
+          "style": {
+            "position": "absolute",
+            "left": "694.88px",
+            "top": "478.577333px",
+            "font-family": "\u0027F_UniversATT\u0027",
+            "font-size": "10pt",
+            "line-height": "9.36pt",
+            "letter-spacing": "0.196pt"
+          }
+        },
+        {
+          "selectors": [
+            "#ihftowj"
+          ],
+          "style": {
+            "position": "absolute",
+            "left": "72px",
+            "top": "493.217333px",
+            "font-family": "\u0027F_UniversATT\u0027",
+            "font-size": "10pt",
+            "line-height": "9.36pt",
+            "letter-spacing": "0.241pt"
+          }
+        },
+        {
+          "selectors": [
+            "#ic52sdr"
+          ],
+          "style": {
+            "position": "absolute",
+            "left": "72px",
+            "top": "1016.857333px",
+            "font-family": "\u0027F_UniversATT\u0027",
+            "font-size": "10pt",
+            "line-height": "9.36pt",
+            "letter-spacing": "0.511pt"
+          }
+        },
+        {
+          "selectors": [
+            "#ifkoh48"
+          ],
+          "style": {
+            "position": "absolute",
+            "left": "269.08px",
+            "top": "1016.857333px",
+            "font-family": "\u0027F_UniversATT\u0027",
+            "font-size": "10pt",
+            "line-height": "9.36pt",
+            "letter-spacing": "0.288pt"
+          }
+        },
+        {
+          "selectors": [
+            "#i93hzvj"
+          ],
+          "style": {
+            "position": "absolute",
+            "left": "671.68px",
+            "top": "1016.857333px",
+            "font-family": "\u0027F_UniversATT\u0027",
+            "font-size": "10pt",
+            "line-height": "9.36pt",
+            "letter-spacing": "0.281pt"
+          }
+        },
+        {
+          "selectors": [
+            "#i40ymeh"
+          ],
+          "style": {
+            "position": "absolute",
+            "left": "758.2px",
+            "top": "1016.72px",
+            "width": "9.96px",
+            "height": "9.96px",
+            "border-width": "0.5pt"
+          }
+        },
+        {
+          "selectors": [
+            "#iuk6n7t"
+          ],
+          "style": {
+            "position": "absolute",
+            "left": "190.64px",
+            "top": "72.377333px",
+            "width": "144px",
+            "height": "8px",
+            "white-space": "nowrap",
+            "font-family": "\u0027F_UniversATT\u0027",
+            "font-size": "10pt",
+            "line-height": "9.36pt"
+          }
+        },
+        {
+          "selectors": [
+            "#iqfucvi"
+          ],
+          "style": {
+            "position": "absolute",
+            "left": "279.64px",
+            "top": "313.737333px",
+            "width": "432px",
+            "height": "8px",
+            "white-space": "nowrap",
+            "font-family": "\u0027F_UniversATT\u0027",
+            "font-size": "10pt",
+            "line-height": "9.36pt"
+          }
+        },
+        {
+          "selectors": [
+            "#inrqa8g"
+          ],
+          "style": {
+            "position": "absolute",
+            "left": "279.64px",
+            "top": "326.497333px",
+            "width": "432px",
+            "height": "8px",
+            "white-space": "nowrap",
+            "font-family": "\u0027F_UniversATT\u0027",
+            "font-size": "10pt",
+            "line-height": "9.36pt"
+          }
+        },
+        {
+          "selectors": [
+            "#i2cri5r"
+          ],
+          "style": {
+            "position": "absolute",
+            "left": "279.64px",
+            "top": "339.377333px",
+            "width": "432px",
+            "height": "8px",
+            "white-space": "nowrap",
+            "font-family": "\u0027F_UniversATT\u0027",
+            "font-size": "10pt",
+            "line-height": "9.36pt"
+          }
+        },
+        {
+          "selectors": [
+            "#idto9jt"
+          ],
+          "style": {
+            "position": "absolute",
+            "left": "279.64px",
+            "top": "352.137333px",
+            "width": "432px",
+            "height": "8px",
+            "white-space": "nowrap",
+            "font-family": "\u0027F_UniversATT\u0027",
+            "font-size": "10pt",
+            "line-height": "9.36pt"
+          }
+        }
+      ],
+      "pages": [
+        {
+          "frames": [
+            {
+              "component": {
+                "type": "wrapper",
+                "stylable": [
+                  "background",
+                  "background-color",
+                  "background-image",
+                  "background-repeat",
+                  "background-attachment",
+                  "background-position",
+                  "background-size"
+                ],
+                "components": [
+                  {
+                    "type": "legacy-page",
+                    "classes": [
+                      "form-page"
+                    ],
+                    "components": [
+                      {
+                        "type": "legacy-text",
+                        "classes": [
+                          "abs"
+                        ],
+                        "attributes": {
+                          "id": "il0dt76"
+                        },
+                        "components": [
+                          {
+                            "type": "textnode",
+                            "content": "POLICY NUMBER:"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "legacy-text",
+                        "classes": [
+                          "abs"
+                        ],
+                        "attributes": {
+                          "id": "ivp4vng"
+                        },
+                        "components": [
+                          {
+                            "type": "textnode",
+                            "content": "COMMERCIAL GENERAL LIABILITY"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "legacy-text",
+                        "classes": [
+                          "abs"
+                        ],
+                        "attributes": {
+                          "id": "ifaha4j"
+                        },
+                        "components": [
+                          {
+                            "type": "textnode",
+                            "content": "CG 29 88 10 93"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "legacy-text",
+                        "classes": [
+                          "abs"
+                        ],
+                        "attributes": {
+                          "id": "ir59fee"
+                        },
+                        "components": [
+                          {
+                            "type": "textnode",
+                            "content": "WAIVER OF TRANSFER OF RIGHTS OF RECOVERY"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "legacy-text",
+                        "classes": [
+                          "abs"
+                        ],
+                        "attributes": {
+                          "id": "ixsyvvl"
+                        },
+                        "components": [
+                          {
+                            "type": "textnode",
+                            "content": "AGAINST OTHERS TO US"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "legacy-text",
+                        "classes": [
+                          "abs"
+                        ],
+                        "attributes": {
+                          "id": "ivuawke"
+                        },
+                        "components": [
+                          {
+                            "type": "textnode",
+                            "content": "This endorsement modifies insurance provided under the following:"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "legacy-text",
+                        "classes": [
+                          "abs"
+                        ],
+                        "attributes": {
+                          "id": "ie3wcig"
+                        },
+                        "components": [
+                          {
+                            "type": "textnode",
+                            "content": "OWNERS AND CONTRACTORS PROTECTIVE LIABILITY COVERAGE PART"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "legacy-text",
+                        "classes": [
+                          "abs"
+                        ],
+                        "attributes": {
+                          "id": "i4rpeuz"
+                        },
+                        "components": [
+                          {
+                            "type": "textnode",
+                            "content": "SCHEDULE"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "legacy-text",
+                        "classes": [
+                          "abs"
+                        ],
+                        "attributes": {
+                          "id": "i0ktlac"
+                        },
+                        "components": [
+                          {
+                            "type": "textnode",
+                            "content": "Name of Person or Organization:"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "legacy-text",
+                        "classes": [
+                          "abs"
+                        ],
+                        "attributes": {
+                          "id": "ittzvws"
+                        },
+                        "components": [
+                          {
+                            "type": "textnode",
+                            "content": "(If"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "legacy-text",
+                        "classes": [
+                          "abs"
+                        ],
+                        "attributes": {
+                          "id": "iv8fuwg"
+                        },
+                        "components": [
+                          {
+                            "type": "textnode",
+                            "content": "no"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "legacy-text",
+                        "classes": [
+                          "abs"
+                        ],
+                        "attributes": {
+                          "id": "i1upom3"
+                        },
+                        "components": [
+                          {
+                            "type": "textnode",
+                            "content": "entry"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "legacy-text",
+                        "classes": [
+                          "abs"
+                        ],
+                        "attributes": {
+                          "id": "ione1k1"
+                        },
+                        "components": [
+                          {
+                            "type": "textnode",
+                            "content": "appears"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "legacy-text",
+                        "classes": [
+                          "abs"
+                        ],
+                        "attributes": {
+                          "id": "i9at43z"
+                        },
+                        "components": [
+                          {
+                            "type": "textnode",
+                            "content": "above,"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "legacy-text",
+                        "classes": [
+                          "abs"
+                        ],
+                        "attributes": {
+                          "id": "inftmmp"
+                        },
+                        "components": [
+                          {
+                            "type": "textnode",
+                            "content": "information"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "legacy-text",
+                        "classes": [
+                          "abs"
+                        ],
+                        "attributes": {
+                          "id": "i57rma8"
+                        },
+                        "components": [
+                          {
+                            "type": "textnode",
+                            "content": "required"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "legacy-text",
+                        "classes": [
+                          "abs"
+                        ],
+                        "attributes": {
+                          "id": "i4o0owy"
+                        },
+                        "components": [
+                          {
+                            "type": "textnode",
+                            "content": "to"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "legacy-text",
+                        "classes": [
+                          "abs"
+                        ],
+                        "attributes": {
+                          "id": "ikr8wsl"
+                        },
+                        "components": [
+                          {
+                            "type": "textnode",
+                            "content": "complete"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "legacy-text",
+                        "classes": [
+                          "abs"
+                        ],
+                        "attributes": {
+                          "id": "izcpl05"
+                        },
+                        "components": [
+                          {
+                            "type": "textnode",
+                            "content": "this"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "legacy-text",
+                        "classes": [
+                          "abs"
+                        ],
+                        "attributes": {
+                          "id": "iiblelw"
+                        },
+                        "components": [
+                          {
+                            "type": "textnode",
+                            "content": "endorsement"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "legacy-text",
+                        "classes": [
+                          "abs"
+                        ],
+                        "attributes": {
+                          "id": "i3ta601"
+                        },
+                        "components": [
+                          {
+                            "type": "textnode",
+                            "content": "will"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "legacy-text",
+                        "classes": [
+                          "abs"
+                        ],
+                        "attributes": {
+                          "id": "iqsxo3v"
+                        },
+                        "components": [
+                          {
+                            "type": "textnode",
+                            "content": "be"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "legacy-text",
+                        "classes": [
+                          "abs"
+                        ],
+                        "attributes": {
+                          "id": "iewzpci"
+                        },
+                        "components": [
+                          {
+                            "type": "textnode",
+                            "content": "shown"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "legacy-text",
+                        "classes": [
+                          "abs"
+                        ],
+                        "attributes": {
+                          "id": "iszj647"
+                        },
+                        "components": [
+                          {
+                            "type": "textnode",
+                            "content": "in"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "legacy-text",
+                        "classes": [
+                          "abs"
+                        ],
+                        "attributes": {
+                          "id": "ive2gbh"
+                        },
+                        "components": [
+                          {
+                            "type": "textnode",
+                            "content": "the"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "legacy-text",
+                        "classes": [
+                          "abs"
+                        ],
+                        "attributes": {
+                          "id": "iupunll"
+                        },
+                        "components": [
+                          {
+                            "type": "textnode",
+                            "content": "Declarations as applicable to this endorsement.)"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "legacy-text",
+                        "classes": [
+                          "abs"
+                        ],
+                        "attributes": {
+                          "id": "ipg9fxr"
+                        },
+                        "components": [
+                          {
+                            "type": "textnode",
+                            "content": "The"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "legacy-text",
+                        "classes": [
+                          "abs"
+                        ],
+                        "attributes": {
+                          "id": "iwpk1zj"
+                        },
+                        "components": [
+                          {
+                            "type": "textnode",
+                            "content": "TRANSFER"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "legacy-text",
+                        "classes": [
+                          "abs"
+                        ],
+                        "attributes": {
+                          "id": "ie5j889"
+                        },
+                        "components": [
+                          {
+                            "type": "textnode",
+                            "content": "OF"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "legacy-text",
+                        "classes": [
+                          "abs"
+                        ],
+                        "attributes": {
+                          "id": "i4hbw5q"
+                        },
+                        "components": [
+                          {
+                            "type": "textnode",
+                            "content": "RIGHTS"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "legacy-text",
+                        "classes": [
+                          "abs"
+                        ],
+                        "attributes": {
+                          "id": "ia7k2q2"
+                        },
+                        "components": [
+                          {
+                            "type": "textnode",
+                            "content": "OF"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "legacy-text",
+                        "classes": [
+                          "abs"
+                        ],
+                        "attributes": {
+                          "id": "ilnkb82"
+                        },
+                        "components": [
+                          {
+                            "type": "textnode",
+                            "content": "RECOVERY"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "legacy-text",
+                        "classes": [
+                          "abs"
+                        ],
+                        "attributes": {
+                          "id": "igir8pk"
+                        },
+                        "components": [
+                          {
+                            "type": "textnode",
+                            "content": "AGAINST"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "legacy-text",
+                        "classes": [
+                          "abs"
+                        ],
+                        "attributes": {
+                          "id": "id4a8g7"
+                        },
+                        "components": [
+                          {
+                            "type": "textnode",
+                            "content": "OTHERS"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "legacy-text",
+                        "classes": [
+                          "abs"
+                        ],
+                        "attributes": {
+                          "id": "in51blc"
+                        },
+                        "components": [
+                          {
+                            "type": "textnode",
+                            "content": "TO"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "legacy-text",
+                        "classes": [
+                          "abs"
+                        ],
+                        "attributes": {
+                          "id": "ir7elea"
+                        },
+                        "components": [
+                          {
+                            "type": "textnode",
+                            "content": "US"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "legacy-text",
+                        "classes": [
+                          "abs"
+                        ],
+                        "attributes": {
+                          "id": "i9kb5zx"
+                        },
+                        "components": [
+                          {
+                            "type": "textnode",
+                            "content": "Condition"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "legacy-text",
+                        "classes": [
+                          "abs"
+                        ],
+                        "attributes": {
+                          "id": "i8eir0j"
+                        },
+                        "components": [
+                          {
+                            "type": "textnode",
+                            "content": "(Section"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "legacy-text",
+                        "classes": [
+                          "abs"
+                        ],
+                        "attributes": {
+                          "id": "iac3gqs"
+                        },
+                        "components": [
+                          {
+                            "type": "textnode",
+                            "content": "IV"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "legacy-text",
+                        "classes": [
+                          "abs"
+                        ],
+                        "attributes": {
+                          "id": "i9we49k"
+                        },
+                        "components": [
+                          {
+                            "type": "textnode",
+                            "content": ")"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "legacy-text",
+                        "classes": [
+                          "abs"
+                        ],
+                        "attributes": {
+                          "id": "il62jdy"
+                        },
+                        "components": [
+                          {
+                            "type": "textnode",
+                            "content": "is"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "legacy-text",
+                        "classes": [
+                          "abs"
+                        ],
+                        "attributes": {
+                          "id": "ie432hh"
+                        },
+                        "components": [
+                          {
+                            "type": "textnode",
+                            "content": "amended"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "legacy-text",
+                        "classes": [
+                          "abs"
+                        ],
+                        "attributes": {
+                          "id": "iz8ym7i"
+                        },
+                        "components": [
+                          {
+                            "type": "textnode",
+                            "content": "by"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "legacy-text",
+                        "classes": [
+                          "abs"
+                        ],
+                        "attributes": {
+                          "id": "id2ul0c"
+                        },
+                        "components": [
+                          {
+                            "type": "textnode",
+                            "content": "the addition of the following:"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "legacy-text",
+                        "classes": [
+                          "abs"
+                        ],
+                        "attributes": {
+                          "id": "i3jrqdh"
+                        },
+                        "components": [
+                          {
+                            "type": "textnode",
+                            "content": "We"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "legacy-text",
+                        "classes": [
+                          "abs"
+                        ],
+                        "attributes": {
+                          "id": "iznw8o6"
+                        },
+                        "components": [
+                          {
+                            "type": "textnode",
+                            "content": "waive"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "legacy-text",
+                        "classes": [
+                          "abs"
+                        ],
+                        "attributes": {
+                          "id": "i2qvx5i"
+                        },
+                        "components": [
+                          {
+                            "type": "textnode",
+                            "content": "any"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "legacy-text",
+                        "classes": [
+                          "abs"
+                        ],
+                        "attributes": {
+                          "id": "icyk7su"
+                        },
+                        "components": [
+                          {
+                            "type": "textnode",
+                            "content": "rights"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "legacy-text",
+                        "classes": [
+                          "abs"
+                        ],
+                        "attributes": {
+                          "id": "ifij9ha"
+                        },
+                        "components": [
+                          {
+                            "type": "textnode",
+                            "content": "of"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "legacy-text",
+                        "classes": [
+                          "abs"
+                        ],
+                        "attributes": {
+                          "id": "ixx8bdl"
+                        },
+                        "components": [
+                          {
+                            "type": "textnode",
+                            "content": "recovery"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "legacy-text",
+                        "classes": [
+                          "abs"
+                        ],
+                        "attributes": {
+                          "id": "itzw5s5"
+                        },
+                        "components": [
+                          {
+                            "type": "textnode",
+                            "content": "we"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "legacy-text",
+                        "classes": [
+                          "abs"
+                        ],
+                        "attributes": {
+                          "id": "i1xlaq4"
+                        },
+                        "components": [
+                          {
+                            "type": "textnode",
+                            "content": "may"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "legacy-text",
+                        "classes": [
+                          "abs"
+                        ],
+                        "attributes": {
+                          "id": "ieeglt4"
+                        },
+                        "components": [
+                          {
+                            "type": "textnode",
+                            "content": "have"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "legacy-text",
+                        "classes": [
+                          "abs"
+                        ],
+                        "attributes": {
+                          "id": "ifhspv9"
+                        },
+                        "components": [
+                          {
+                            "type": "textnode",
+                            "content": "against"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "legacy-text",
+                        "classes": [
+                          "abs"
+                        ],
+                        "attributes": {
+                          "id": "i49s6ch"
+                        },
+                        "components": [
+                          {
+                            "type": "textnode",
+                            "content": "the"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "legacy-text",
+                        "classes": [
+                          "abs"
+                        ],
+                        "attributes": {
+                          "id": "i7jjfvn"
+                        },
+                        "components": [
+                          {
+                            "type": "textnode",
+                            "content": "person"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "legacy-text",
+                        "classes": [
+                          "abs"
+                        ],
+                        "attributes": {
+                          "id": "i8rx1vs"
+                        },
+                        "components": [
+                          {
+                            "type": "textnode",
+                            "content": "or"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "legacy-text",
+                        "classes": [
+                          "abs"
+                        ],
+                        "attributes": {
+                          "id": "imr68sj"
+                        },
+                        "components": [
+                          {
+                            "type": "textnode",
+                            "content": "organization"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "legacy-text",
+                        "classes": [
+                          "abs"
+                        ],
+                        "attributes": {
+                          "id": "i96vekx"
+                        },
+                        "components": [
+                          {
+                            "type": "textnode",
+                            "content": "shown"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "legacy-text",
+                        "classes": [
+                          "abs"
+                        ],
+                        "attributes": {
+                          "id": "inqswct"
+                        },
+                        "components": [
+                          {
+                            "type": "textnode",
+                            "content": "in"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "legacy-text",
+                        "classes": [
+                          "abs"
+                        ],
+                        "attributes": {
+                          "id": "ijetuut"
+                        },
+                        "components": [
+                          {
+                            "type": "textnode",
+                            "content": "the"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "legacy-text",
+                        "classes": [
+                          "abs"
+                        ],
+                        "attributes": {
+                          "id": "ivpk8ze"
+                        },
+                        "components": [
+                          {
+                            "type": "textnode",
+                            "content": "Schedule"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "legacy-text",
+                        "classes": [
+                          "abs"
+                        ],
+                        "attributes": {
+                          "id": "imkkim7"
+                        },
+                        "components": [
+                          {
+                            "type": "textnode",
+                            "content": "above"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "legacy-text",
+                        "classes": [
+                          "abs"
+                        ],
+                        "attributes": {
+                          "id": "i1pe2j6"
+                        },
+                        "components": [
+                          {
+                            "type": "textnode",
+                            "content": "because"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "legacy-text",
+                        "classes": [
+                          "abs"
+                        ],
+                        "attributes": {
+                          "id": "ict6dff"
+                        },
+                        "components": [
+                          {
+                            "type": "textnode",
+                            "content": "of"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "legacy-text",
+                        "classes": [
+                          "abs"
+                        ],
+                        "attributes": {
+                          "id": "iy682hu"
+                        },
+                        "components": [
+                          {
+                            "type": "textnode",
+                            "content": "payments"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "legacy-text",
+                        "classes": [
+                          "abs"
+                        ],
+                        "attributes": {
+                          "id": "iteaiuk"
+                        },
+                        "components": [
+                          {
+                            "type": "textnode",
+                            "content": "we"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "legacy-text",
+                        "classes": [
+                          "abs"
+                        ],
+                        "attributes": {
+                          "id": "ihhyll8"
+                        },
+                        "components": [
+                          {
+                            "type": "textnode",
+                            "content": "make"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "legacy-text",
+                        "classes": [
+                          "abs"
+                        ],
+                        "attributes": {
+                          "id": "ih3eycc"
+                        },
+                        "components": [
+                          {
+                            "type": "textnode",
+                            "content": "for"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "legacy-text",
+                        "classes": [
+                          "abs"
+                        ],
+                        "attributes": {
+                          "id": "i1unnrj"
+                        },
+                        "components": [
+                          {
+                            "type": "textnode",
+                            "content": "\u0022bodily"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "legacy-text",
+                        "classes": [
+                          "abs"
+                        ],
+                        "attributes": {
+                          "id": "ie07n85"
+                        },
+                        "components": [
+                          {
+                            "type": "textnode",
+                            "content": "injury\u0022"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "legacy-text",
+                        "classes": [
+                          "abs"
+                        ],
+                        "attributes": {
+                          "id": "in4p427"
+                        },
+                        "components": [
+                          {
+                            "type": "textnode",
+                            "content": "or"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "legacy-text",
+                        "classes": [
+                          "abs"
+                        ],
+                        "attributes": {
+                          "id": "ismidxt"
+                        },
+                        "components": [
+                          {
+                            "type": "textnode",
+                            "content": "\u0022property"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "legacy-text",
+                        "classes": [
+                          "abs"
+                        ],
+                        "attributes": {
+                          "id": "ihkl1kn"
+                        },
+                        "components": [
+                          {
+                            "type": "textnode",
+                            "content": "damage\u0022"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "legacy-text",
+                        "classes": [
+                          "abs"
+                        ],
+                        "attributes": {
+                          "id": "ism3x3q"
+                        },
+                        "components": [
+                          {
+                            "type": "textnode",
+                            "content": "arising"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "legacy-text",
+                        "classes": [
+                          "abs"
+                        ],
+                        "attributes": {
+                          "id": "i941uyu"
+                        },
+                        "components": [
+                          {
+                            "type": "textnode",
+                            "content": "out"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "legacy-text",
+                        "classes": [
+                          "abs"
+                        ],
+                        "attributes": {
+                          "id": "iy1wwzi"
+                        },
+                        "components": [
+                          {
+                            "type": "textnode",
+                            "content": "of"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "legacy-text",
+                        "classes": [
+                          "abs"
+                        ],
+                        "attributes": {
+                          "id": "iqep7el"
+                        },
+                        "components": [
+                          {
+                            "type": "textnode",
+                            "content": "your"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "legacy-text",
+                        "classes": [
+                          "abs"
+                        ],
+                        "attributes": {
+                          "id": "iqj1s9i"
+                        },
+                        "components": [
+                          {
+                            "type": "textnode",
+                            "content": "ongoing"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "legacy-text",
+                        "classes": [
+                          "abs"
+                        ],
+                        "attributes": {
+                          "id": "ihftowj"
+                        },
+                        "components": [
+                          {
+                            "type": "textnode",
+                            "content": "operations. This waiver applies only to the person or organization shown in the Schedule above."
+                          }
+                        ]
+                      },
+                      {
+                        "type": "legacy-text",
+                        "classes": [
+                          "abs"
+                        ],
+                        "attributes": {
+                          "id": "ic52sdr"
+                        },
+                        "components": [
+                          {
+                            "type": "textnode",
+                            "content": "CG 29 88 10 93"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "legacy-text",
+                        "classes": [
+                          "abs"
+                        ],
+                        "attributes": {
+                          "id": "ifkoh48"
+                        },
+                        "components": [
+                          {
+                            "type": "textnode",
+                            "content": "Copyright, Insurance Services Office, Inc., 1992"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "legacy-text",
+                        "classes": [
+                          "abs"
+                        ],
+                        "attributes": {
+                          "id": "i93hzvj"
+                        },
+                        "components": [
+                          {
+                            "type": "textnode",
+                            "content": "Page 1 of 1"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "legacy-shape",
+                        "name": "Box",
+                        "classes": [
+                          "box"
+                        ],
+                        "attributes": {
+                          "id": "i40ymeh"
+                        }
+                      },
+                      {
+                        "type": "legacy-field",
+                        "classes": [
+                          "abs",
+                          "field"
+                        ],
+                        "attributes": {
+                          "data-legacy-field": "POLNUM",
+                          "data-maxlen": "15",
+                          "id": "iuk6n7t"
+                        },
+                        "legacyName": "POLNUM"
+                      },
+                      {
+                        "type": "legacy-field",
+                        "classes": [
+                          "abs",
+                          "field"
+                        ],
+                        "attributes": {
+                          "data-legacy-field": "ADDR1",
+                          "data-entry": "manual",
+                          "data-maxlen": "45",
+                          "id": "iqfucvi"
+                        },
+                        "legacyName": "ADDR1",
+                        "field": "entry.ADDR1",
+                        "entry": "manual",
+                        "components": [
+                          {
+                            "type": "textnode",
+                            "content": "{{ entry.ADDR1 }}"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "legacy-field",
+                        "classes": [
+                          "abs",
+                          "field"
+                        ],
+                        "attributes": {
+                          "data-legacy-field": "ADDR2",
+                          "data-entry": "manual",
+                          "data-maxlen": "45",
+                          "id": "inrqa8g"
+                        },
+                        "legacyName": "ADDR2",
+                        "field": "entry.ADDR2",
+                        "entry": "manual",
+                        "components": [
+                          {
+                            "type": "textnode",
+                            "content": "{{ entry.ADDR2 }}"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "legacy-field",
+                        "classes": [
+                          "abs",
+                          "field"
+                        ],
+                        "attributes": {
+                          "data-legacy-field": "ADDR3",
+                          "data-entry": "manual",
+                          "data-maxlen": "45",
+                          "id": "i2cri5r"
+                        },
+                        "legacyName": "ADDR3",
+                        "field": "entry.ADDR3",
+                        "entry": "manual",
+                        "components": [
+                          {
+                            "type": "textnode",
+                            "content": "{{ entry.ADDR3 }}"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "legacy-field",
+                        "classes": [
+                          "abs",
+                          "field"
+                        ],
+                        "attributes": {
+                          "data-legacy-field": "ADDR4",
+                          "data-entry": "manual",
+                          "data-maxlen": "45",
+                          "id": "idto9jt"
+                        },
+                        "legacyName": "ADDR4",
+                        "field": "entry.ADDR4",
+                        "entry": "manual",
+                        "components": [
+                          {
+                            "type": "textnode",
+                            "content": "{{ entry.ADDR4 }}"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "head": {
+                  "type": "head"
+                },
+                "docEl": {
+                  "tagName": "html"
+                }
+              },
+              "id": "pTtIFUUUQfVBUru6"
+            }
+          ],
+          "type": "main",
+          "id": "cIOzXE6xwgrhMRSD"
+        }
+      ],
+      "symbols": []
+    },
+    "html": "\u003Cbody\u003E\u003Csection class=\u0022form-page\u0022\u003E\u003Cspan class=\u0022abs\u0022 id=\u0022il0dt76\u0022\u003EPOLICY NUMBER:\u003C/span\u003E\u003Cspan class=\u0022abs\u0022 id=\u0022ivp4vng\u0022\u003ECOMMERCIAL GENERAL LIABILITY\u003C/span\u003E\u003Cspan class=\u0022abs\u0022 id=\u0022ifaha4j\u0022\u003ECG 29 88 10 93\u003C/span\u003E\u003Cspan class=\u0022abs\u0022 id=\u0022ir59fee\u0022\u003EWAIVER OF TRANSFER OF RIGHTS OF RECOVERY\u003C/span\u003E\u003Cspan class=\u0022abs\u0022 id=\u0022ixsyvvl\u0022\u003EAGAINST OTHERS TO US\u003C/span\u003E\u003Cspan class=\u0022abs\u0022 id=\u0022ivuawke\u0022\u003EThis endorsement modifies insurance provided under the following:\u003C/span\u003E\u003Cspan class=\u0022abs\u0022 id=\u0022ie3wcig\u0022\u003EOWNERS AND CONTRACTORS PROTECTIVE LIABILITY COVERAGE PART\u003C/span\u003E\u003Cspan class=\u0022abs\u0022 id=\u0022i4rpeuz\u0022\u003ESCHEDULE\u003C/span\u003E\u003Cspan class=\u0022abs\u0022 id=\u0022i0ktlac\u0022\u003EName of Person or Organization:\u003C/span\u003E\u003Cspan class=\u0022abs\u0022 id=\u0022ittzvws\u0022\u003E(If\u003C/span\u003E\u003Cspan class=\u0022abs\u0022 id=\u0022iv8fuwg\u0022\u003Eno\u003C/span\u003E\u003Cspan class=\u0022abs\u0022 id=\u0022i1upom3\u0022\u003Eentry\u003C/span\u003E\u003Cspan class=\u0022abs\u0022 id=\u0022ione1k1\u0022\u003Eappears\u003C/span\u003E\u003Cspan class=\u0022abs\u0022 id=\u0022i9at43z\u0022\u003Eabove,\u003C/span\u003E\u003Cspan class=\u0022abs\u0022 id=\u0022inftmmp\u0022\u003Einformation\u003C/span\u003E\u003Cspan class=\u0022abs\u0022 id=\u0022i57rma8\u0022\u003Erequired\u003C/span\u003E\u003Cspan class=\u0022abs\u0022 id=\u0022i4o0owy\u0022\u003Eto\u003C/span\u003E\u003Cspan class=\u0022abs\u0022 id=\u0022ikr8wsl\u0022\u003Ecomplete\u003C/span\u003E\u003Cspan class=\u0022abs\u0022 id=\u0022izcpl05\u0022\u003Ethis\u003C/span\u003E\u003Cspan class=\u0022abs\u0022 id=\u0022iiblelw\u0022\u003Eendorsement\u003C/span\u003E\u003Cspan class=\u0022abs\u0022 id=\u0022i3ta601\u0022\u003Ewill\u003C/span\u003E\u003Cspan class=\u0022abs\u0022 id=\u0022iqsxo3v\u0022\u003Ebe\u003C/span\u003E\u003Cspan class=\u0022abs\u0022 id=\u0022iewzpci\u0022\u003Eshown\u003C/span\u003E\u003Cspan class=\u0022abs\u0022 id=\u0022iszj647\u0022\u003Ein\u003C/span\u003E\u003Cspan class=\u0022abs\u0022 id=\u0022ive2gbh\u0022\u003Ethe\u003C/span\u003E\u003Cspan class=\u0022abs\u0022 id=\u0022iupunll\u0022\u003EDeclarations as applicable to this endorsement.)\u003C/span\u003E\u003Cspan class=\u0022abs\u0022 id=\u0022ipg9fxr\u0022\u003EThe\u003C/span\u003E\u003Cspan class=\u0022abs\u0022 id=\u0022iwpk1zj\u0022\u003ETRANSFER\u003C/span\u003E\u003Cspan class=\u0022abs\u0022 id=\u0022ie5j889\u0022\u003EOF\u003C/span\u003E\u003Cspan class=\u0022abs\u0022 id=\u0022i4hbw5q\u0022\u003ERIGHTS\u003C/span\u003E\u003Cspan class=\u0022abs\u0022 id=\u0022ia7k2q2\u0022\u003EOF\u003C/span\u003E\u003Cspan class=\u0022abs\u0022 id=\u0022ilnkb82\u0022\u003ERECOVERY\u003C/span\u003E\u003Cspan class=\u0022abs\u0022 id=\u0022igir8pk\u0022\u003EAGAINST\u003C/span\u003E\u003Cspan class=\u0022abs\u0022 id=\u0022id4a8g7\u0022\u003EOTHERS\u003C/span\u003E\u003Cspan class=\u0022abs\u0022 id=\u0022in51blc\u0022\u003ETO\u003C/span\u003E\u003Cspan class=\u0022abs\u0022 id=\u0022ir7elea\u0022\u003EUS\u003C/span\u003E\u003Cspan class=\u0022abs\u0022 id=\u0022i9kb5zx\u0022\u003ECondition\u003C/span\u003E\u003Cspan class=\u0022abs\u0022 id=\u0022i8eir0j\u0022\u003E(Section\u003C/span\u003E\u003Cspan class=\u0022abs\u0022 id=\u0022iac3gqs\u0022\u003EIV\u003C/span\u003E\u003Cspan class=\u0022abs\u0022 id=\u0022i9we49k\u0022\u003E)\u003C/span\u003E\u003Cspan class=\u0022abs\u0022 id=\u0022il62jdy\u0022\u003Eis\u003C/span\u003E\u003Cspan class=\u0022abs\u0022 id=\u0022ie432hh\u0022\u003Eamended\u003C/span\u003E\u003Cspan class=\u0022abs\u0022 id=\u0022iz8ym7i\u0022\u003Eby\u003C/span\u003E\u003Cspan class=\u0022abs\u0022 id=\u0022id2ul0c\u0022\u003Ethe addition of the following:\u003C/span\u003E\u003Cspan class=\u0022abs\u0022 id=\u0022i3jrqdh\u0022\u003EWe\u003C/span\u003E\u003Cspan class=\u0022abs\u0022 id=\u0022iznw8o6\u0022\u003Ewaive\u003C/span\u003E\u003Cspan class=\u0022abs\u0022 id=\u0022i2qvx5i\u0022\u003Eany\u003C/span\u003E\u003Cspan class=\u0022abs\u0022 id=\u0022icyk7su\u0022\u003Erights\u003C/span\u003E\u003Cspan class=\u0022abs\u0022 id=\u0022ifij9ha\u0022\u003Eof\u003C/span\u003E\u003Cspan class=\u0022abs\u0022 id=\u0022ixx8bdl\u0022\u003Erecovery\u003C/span\u003E\u003Cspan class=\u0022abs\u0022 id=\u0022itzw5s5\u0022\u003Ewe\u003C/span\u003E\u003Cspan class=\u0022abs\u0022 id=\u0022i1xlaq4\u0022\u003Emay\u003C/span\u003E\u003Cspan class=\u0022abs\u0022 id=\u0022ieeglt4\u0022\u003Ehave\u003C/span\u003E\u003Cspan class=\u0022abs\u0022 id=\u0022ifhspv9\u0022\u003Eagainst\u003C/span\u003E\u003Cspan class=\u0022abs\u0022 id=\u0022i49s6ch\u0022\u003Ethe\u003C/span\u003E\u003Cspan class=\u0022abs\u0022 id=\u0022i7jjfvn\u0022\u003Eperson\u003C/span\u003E\u003Cspan class=\u0022abs\u0022 id=\u0022i8rx1vs\u0022\u003Eor\u003C/span\u003E\u003Cspan class=\u0022abs\u0022 id=\u0022imr68sj\u0022\u003Eorganization\u003C/span\u003E\u003Cspan class=\u0022abs\u0022 id=\u0022i96vekx\u0022\u003Eshown\u003C/span\u003E\u003Cspan class=\u0022abs\u0022 id=\u0022inqswct\u0022\u003Ein\u003C/span\u003E\u003Cspan class=\u0022abs\u0022 id=\u0022ijetuut\u0022\u003Ethe\u003C/span\u003E\u003Cspan class=\u0022abs\u0022 id=\u0022ivpk8ze\u0022\u003ESchedule\u003C/span\u003E\u003Cspan class=\u0022abs\u0022 id=\u0022imkkim7\u0022\u003Eabove\u003C/span\u003E\u003Cspan class=\u0022abs\u0022 id=\u0022i1pe2j6\u0022\u003Ebecause\u003C/span\u003E\u003Cspan class=\u0022abs\u0022 id=\u0022ict6dff\u0022\u003Eof\u003C/span\u003E\u003Cspan class=\u0022abs\u0022 id=\u0022iy682hu\u0022\u003Epayments\u003C/span\u003E\u003Cspan class=\u0022abs\u0022 id=\u0022iteaiuk\u0022\u003Ewe\u003C/span\u003E\u003Cspan class=\u0022abs\u0022 id=\u0022ihhyll8\u0022\u003Emake\u003C/span\u003E\u003Cspan class=\u0022abs\u0022 id=\u0022ih3eycc\u0022\u003Efor\u003C/span\u003E\u003Cspan class=\u0022abs\u0022 id=\u0022i1unnrj\u0022\u003E\u0022bodily\u003C/span\u003E\u003Cspan class=\u0022abs\u0022 id=\u0022ie07n85\u0022\u003Einjury\u0022\u003C/span\u003E\u003Cspan class=\u0022abs\u0022 id=\u0022in4p427\u0022\u003Eor\u003C/span\u003E\u003Cspan class=\u0022abs\u0022 id=\u0022ismidxt\u0022\u003E\u0022property\u003C/span\u003E\u003Cspan class=\u0022abs\u0022 id=\u0022ihkl1kn\u0022\u003Edamage\u0022\u003C/span\u003E\u003Cspan class=\u0022abs\u0022 id=\u0022ism3x3q\u0022\u003Earising\u003C/span\u003E\u003Cspan class=\u0022abs\u0022 id=\u0022i941uyu\u0022\u003Eout\u003C/span\u003E\u003Cspan class=\u0022abs\u0022 id=\u0022iy1wwzi\u0022\u003Eof\u003C/span\u003E\u003Cspan class=\u0022abs\u0022 id=\u0022iqep7el\u0022\u003Eyour\u003C/span\u003E\u003Cspan class=\u0022abs\u0022 id=\u0022iqj1s9i\u0022\u003Eongoing\u003C/span\u003E\u003Cspan class=\u0022abs\u0022 id=\u0022ihftowj\u0022\u003Eoperations. This waiver applies only to the person or organization shown in the Schedule above.\u003C/span\u003E\u003Cspan class=\u0022abs\u0022 id=\u0022ic52sdr\u0022\u003ECG 29 88 10 93\u003C/span\u003E\u003Cspan class=\u0022abs\u0022 id=\u0022ifkoh48\u0022\u003ECopyright, Insurance Services Office, Inc., 1992\u003C/span\u003E\u003Cspan class=\u0022abs\u0022 id=\u0022i93hzvj\u0022\u003EPage 1 of 1\u003C/span\u003E\u003Cdiv class=\u0022box\u0022 id=\u0022i40ymeh\u0022\u003E\u003C/div\u003E\u003Cspan data-legacy-field=\u0022POLNUM\u0022 data-maxlen=\u002215\u0022 id=\u0022iuk6n7t\u0022 class=\u0022abs field\u0022\u003E\u003C/span\u003E\u003Cspan data-legacy-field=\u0022ADDR1\u0022 data-entry=\u0022manual\u0022 data-maxlen=\u002245\u0022 id=\u0022iqfucvi\u0022 class=\u0022abs field\u0022\u003E{% if interactive %}\u003Cinput class=\u0022wip-input\u0022 name=\u0022ADDR1\u0022 maxlength=\u002245\u0022 value=\u0022{{ entry.ADDR1 }}\u0022\u003E{% else %}{{ entry.ADDR1 }}{% endif %}\u003C/span\u003E\u003Cspan data-legacy-field=\u0022ADDR2\u0022 data-entry=\u0022manual\u0022 data-maxlen=\u002245\u0022 id=\u0022inrqa8g\u0022 class=\u0022abs field\u0022\u003E{% if interactive %}\u003Cinput class=\u0022wip-input\u0022 name=\u0022ADDR2\u0022 maxlength=\u002245\u0022 value=\u0022{{ entry.ADDR2 }}\u0022\u003E{% else %}{{ entry.ADDR2 }}{% endif %}\u003C/span\u003E\u003Cspan data-legacy-field=\u0022ADDR3\u0022 data-entry=\u0022manual\u0022 data-maxlen=\u002245\u0022 id=\u0022i2cri5r\u0022 class=\u0022abs field\u0022\u003E{% if interactive %}\u003Cinput class=\u0022wip-input\u0022 name=\u0022ADDR3\u0022 maxlength=\u002245\u0022 value=\u0022{{ entry.ADDR3 }}\u0022\u003E{% else %}{{ entry.ADDR3 }}{% endif %}\u003C/span\u003E\u003Cspan data-legacy-field=\u0022ADDR4\u0022 data-entry=\u0022manual\u0022 data-maxlen=\u002245\u0022 id=\u0022idto9jt\u0022 class=\u0022abs field\u0022\u003E{% if interactive %}\u003Cinput class=\u0022wip-input\u0022 name=\u0022ADDR4\u0022 maxlength=\u002245\u0022 value=\u0022{{ entry.ADDR4 }}\u0022\u003E{% else %}{{ entry.ADDR4 }}{% endif %}\u003C/span\u003E\u003C/section\u003E\u003C/body\u003E",
+    "css": "* { box-sizing: border-box; } body {margin: 0;}#il0dt76{position:absolute;left:72px;top:72.377333px;font-family:\u0027F_UniversATT\u0027;font-size:10pt;line-height:9.36pt;letter-spacing:-0.095pt;}#ivp4vng{position:absolute;left:523.2px;top:72.857333px;font-family:\u0027F_UniversATT\u0027;font-size:10pt;line-height:9.12pt;letter-spacing:-0.197pt;font-weight:bold;}#ifaha4j{position:absolute;left:640.32px;top:87.737333px;font-family:\u0027F_UniversATT\u0027;font-size:10pt;line-height:9.12pt;letter-spacing:0.511pt;font-weight:bold;}#ir59fee{position:absolute;left:184.64px;top:147.609333px;font-family:\u0027F_UniversATT\u0027;font-size:14pt;line-height:12.96pt;letter-spacing:-0.258pt;font-weight:bold;}#ixsyvvl{position:absolute;left:326.24px;top:171.609333px;font-family:\u0027F_UniversATT\u0027;font-size:14pt;line-height:12.96pt;letter-spacing:-0.051pt;font-weight:bold;}#ivuawke{position:absolute;left:72px;top:237.697333px;font-family:\u0027F_UniversATT\u0027;font-size:10pt;line-height:9.12pt;letter-spacing:-0.171pt;font-weight:bold;}#ie3wcig{position:absolute;left:91.2px;top:272.137333px;font-family:\u0027F_UniversATT\u0027;font-size:10pt;line-height:9.36pt;letter-spacing:-0.059pt;}#i4rpeuz{position:absolute;left:373.44px;top:301.577333px;font-family:\u0027F_UniversATT\u0027;font-size:10pt;line-height:9.12pt;letter-spacing:-0.396pt;font-weight:bold;}#i0ktlac{position:absolute;left:71.84px;top:311.577333px;font-family:\u0027F_UniversATT\u0027;font-size:10pt;line-height:9.12pt;letter-spacing:-0.151pt;font-weight:bold;}#ittzvws{position:absolute;left:72px;top:394.737333px;font-family:\u0027F_UniversATT\u0027;font-size:10pt;line-height:9.36pt;letter-spacing:0.318pt;}#iv8fuwg{position:absolute;left:93.4px;top:394.737333px;font-family:\u0027F_UniversATT\u0027;font-size:10pt;line-height:9.36pt;letter-spacing:0.198pt;}#i1upom3{position:absolute;left:117.04px;top:394.737333px;font-family:\u0027F_UniversATT\u0027;font-size:10pt;line-height:9.36pt;letter-spacing:0.306pt;}#ione1k1{position:absolute;left:157px;top:394.737333px;font-family:\u0027F_UniversATT\u0027;font-size:10pt;line-height:9.36pt;letter-spacing:-0.02pt;}#i9at43z{position:absolute;left:213.28px;top:394.737333px;font-family:\u0027F_UniversATT\u0027;font-size:10pt;line-height:9.36pt;letter-spacing:0.156pt;}#inftmmp{position:absolute;left:262.84px;top:394.737333px;font-family:\u0027F_UniversATT\u0027;font-size:10pt;line-height:9.36pt;letter-spacing:0.281pt;}#i57rma8{position:absolute;left:341.2px;top:394.737333px;font-family:\u0027F_UniversATT\u0027;font-size:10pt;line-height:9.36pt;letter-spacing:0.094pt;}#i4o0owy{position:absolute;left:399.4px;top:394.737333px;font-family:\u0027F_UniversATT\u0027;font-size:10pt;line-height:9.36pt;letter-spacing:0.51pt;}#ikr8wsl{position:absolute;left:420.16px;top:394.737333px;font-family:\u0027F_UniversATT\u0027;font-size:10pt;line-height:9.36pt;letter-spacing:0.178pt;}#izcpl05{position:absolute;left:484.44px;top:394.737333px;font-family:\u0027F_UniversATT\u0027;font-size:10pt;line-height:9.36pt;letter-spacing:0.31pt;}#iiblelw{position:absolute;left:515.12px;top:394.737333px;font-family:\u0027F_UniversATT\u0027;font-size:10pt;line-height:9.36pt;letter-spacing:0.126pt;}#i3ta601{position:absolute;left:603.08px;top:394.737333px;font-family:\u0027F_UniversATT\u0027;font-size:10pt;line-height:9.36pt;letter-spacing:0.488pt;}#iqsxo3v{position:absolute;left:632.48px;top:394.737333px;font-family:\u0027F_UniversATT\u0027;font-size:10pt;line-height:9.36pt;letter-spacing:-0.042pt;}#iewzpci{position:absolute;left:655.48px;top:394.737333px;font-family:\u0027F_UniversATT\u0027;font-size:10pt;line-height:9.36pt;letter-spacing:0.411pt;}#iszj647{position:absolute;left:705.04px;top:394.737333px;font-family:\u0027F_UniversATT\u0027;font-size:10pt;line-height:9.36pt;letter-spacing:0.188pt;}#ive2gbh{position:absolute;left:724.4px;top:394.737333px;font-family:\u0027F_UniversATT\u0027;font-size:10pt;line-height:9.36pt;letter-spacing:0.246pt;}#iupunll{position:absolute;left:72px;top:409.377333px;font-family:\u0027F_UniversATT\u0027;font-size:10pt;line-height:9.36pt;letter-spacing:0.183pt;}#ipg9fxr{position:absolute;left:72px;top:429.337333px;font-family:\u0027F_UniversATT\u0027;font-size:10pt;line-height:9.36pt;letter-spacing:0.016pt;}#iwpk1zj{position:absolute;left:99.52px;top:429.337333px;font-family:\u0027F_UniversATT\u0027;font-size:10pt;line-height:9.36pt;letter-spacing:-0.286pt;}#ie5j889{position:absolute;left:172.8px;top:429.337333px;font-family:\u0027F_UniversATT\u0027;font-size:10pt;line-height:9.36pt;letter-spacing:-0.343pt;}#i4hbw5q{position:absolute;left:194.88px;top:429.337333px;font-family:\u0027F_UniversATT\u0027;font-size:10pt;line-height:9.36pt;letter-spacing:-0.176pt;}#ia7k2q2{position:absolute;left:248.32px;top:429.337333px;font-family:\u0027F_UniversATT\u0027;font-size:10pt;line-height:9.36pt;letter-spacing:-0.343pt;}#ilnkb82{position:absolute;left:270.4px;top:429.337333px;font-family:\u0027F_UniversATT\u0027;font-size:10pt;line-height:9.36pt;letter-spacing:-0.385pt;}#igir8pk{position:absolute;left:345.6px;top:429.337333px;font-family:\u0027F_UniversATT\u0027;font-size:10pt;line-height:9.36pt;letter-spacing:0.175pt;}#id4a8g7{position:absolute;left:410.24px;top:429.337333px;font-family:\u0027F_UniversATT\u0027;font-size:10pt;line-height:9.36pt;letter-spacing:-0.305pt;}#in51blc{position:absolute;left:467.84px;top:429.337333px;font-family:\u0027F_UniversATT\u0027;font-size:10pt;line-height:9.36pt;letter-spacing:0.017pt;}#ir7elea{position:absolute;left:490.88px;top:429.337333px;font-family:\u0027F_UniversATT\u0027;font-size:10pt;line-height:9.36pt;letter-spacing:-0.106pt;}#i9kb5zx{position:absolute;left:513.6px;top:429.337333px;font-family:\u0027F_UniversATT\u0027;font-size:10pt;line-height:9.36pt;letter-spacing:0.212pt;}#i8eir0j{position:absolute;left:576.96px;top:429.337333px;font-family:\u0027F_UniversATT\u0027;font-size:10pt;line-height:9.36pt;letter-spacing:0.154pt;}#iac3gqs{position:absolute;left:632px;top:429.337333px;font-family:\u0027F_UniversATT\u0027;font-size:10pt;line-height:9.36pt;letter-spacing:0.316pt;}#i9we49k{position:absolute;left:645.44px;top:429.337333px;font-family:\u0027F_UniversATT\u0027;font-size:10pt;line-height:9.36pt;letter-spacing:0.03pt;}#il62jdy{position:absolute;left:654.4px;top:429.337333px;font-family:\u0027F_UniversATT\u0027;font-size:10pt;line-height:9.36pt;letter-spacing:0.109pt;}#ie432hh{position:absolute;left:668.8px;top:429.337333px;font-family:\u0027F_UniversATT\u0027;font-size:10pt;line-height:9.36pt;letter-spacing:0.009pt;}#iz8ym7i{position:absolute;left:728.96px;top:429.337333px;font-family:\u0027F_UniversATT\u0027;font-size:10pt;line-height:9.36pt;letter-spacing:0.359pt;}#id2ul0c{position:absolute;left:72px;top:443.977333px;font-family:\u0027F_UniversATT\u0027;font-size:10pt;line-height:9.36pt;letter-spacing:0.356pt;}#i3jrqdh{position:absolute;left:72px;top:463.937333px;font-family:\u0027F_UniversATT\u0027;font-size:10pt;line-height:9.36pt;letter-spacing:0.18pt;}#iznw8o6{position:absolute;left:98.28px;top:463.937333px;font-family:\u0027F_UniversATT\u0027;font-size:10pt;line-height:9.36pt;letter-spacing:0.311pt;}#i2qvx5i{position:absolute;left:140.24px;top:463.937333px;font-family:\u0027F_UniversATT\u0027;font-size:10pt;line-height:9.36pt;letter-spacing:0.146pt;}#icyk7su{position:absolute;left:168.12px;top:463.937333px;font-family:\u0027F_UniversATT\u0027;font-size:10pt;line-height:9.36pt;letter-spacing:0.284pt;}#ifij9ha{position:absolute;left:208.8px;top:463.937333px;font-family:\u0027F_UniversATT\u0027;font-size:10pt;line-height:9.36pt;letter-spacing:0.51pt;}#ixx8bdl{position:absolute;left:227.08px;top:463.937333px;font-family:\u0027F_UniversATT\u0027;font-size:10pt;line-height:9.36pt;letter-spacing:0.187pt;}#itzw5s5{position:absolute;left:286px;top:463.937333px;font-family:\u0027F_UniversATT\u0027;font-size:10pt;line-height:9.36pt;letter-spacing:0.568pt;}#i1xlaq4{position:absolute;left:310.36px;top:463.937333px;font-family:\u0027F_UniversATT\u0027;font-size:10pt;line-height:9.36pt;letter-spacing:0.183pt;}#ieeglt4{position:absolute;left:342.08px;top:463.937333px;font-family:\u0027F_UniversATT\u0027;font-size:10pt;line-height:9.36pt;letter-spacing:0.039pt;}#ifhspv9{position:absolute;left:377px;top:463.937333px;font-family:\u0027F_UniversATT\u0027;font-size:10pt;line-height:9.36pt;letter-spacing:0.125pt;}#i49s6ch{position:absolute;left:426.96px;top:463.937333px;font-family:\u0027F_UniversATT\u0027;font-size:10pt;line-height:9.36pt;letter-spacing:0.246pt;}#i7jjfvn{position:absolute;left:452.28px;top:463.937333px;font-family:\u0027F_UniversATT\u0027;font-size:10pt;line-height:9.36pt;letter-spacing:0.104pt;}#i8rx1vs{position:absolute;left:499.68px;top:463.937333px;font-family:\u0027F_UniversATT\u0027;font-size:10pt;line-height:9.36pt;letter-spacing:0.234pt;}#imr68sj{position:absolute;left:517.96px;top:463.937333px;font-family:\u0027F_UniversATT\u0027;font-size:10pt;line-height:9.36pt;letter-spacing:0.14pt;}#i96vekx{position:absolute;left:598.64px;top:463.937333px;font-family:\u0027F_UniversATT\u0027;font-size:10pt;line-height:9.36pt;letter-spacing:0.411pt;}#inqswct{position:absolute;left:645.72px;top:463.937333px;font-family:\u0027F_UniversATT\u0027;font-size:10pt;line-height:9.36pt;letter-spacing:0.188pt;}#ijetuut{position:absolute;left:662.4px;top:463.937333px;font-family:\u0027F_UniversATT\u0027;font-size:10pt;line-height:9.36pt;letter-spacing:0.246pt;}#ivpk8ze{position:absolute;left:688.36px;top:463.937333px;font-family:\u0027F_UniversATT\u0027;font-size:10pt;line-height:9.36pt;letter-spacing:0.038pt;}#imkkim7{position:absolute;left:72px;top:478.577333px;font-family:\u0027F_UniversATT\u0027;font-size:10pt;line-height:9.36pt;letter-spacing:0.071pt;}#i1pe2j6{position:absolute;left:114.08px;top:478.577333px;font-family:\u0027F_UniversATT\u0027;font-size:10pt;line-height:9.36pt;letter-spacing:-0.018pt;}#ict6dff{position:absolute;left:169.6px;top:478.577333px;font-family:\u0027F_UniversATT\u0027;font-size:10pt;line-height:9.36pt;letter-spacing:0.51pt;}#iy682hu{position:absolute;left:187.36px;top:478.577333px;font-family:\u0027F_UniversATT\u0027;font-size:10pt;line-height:9.36pt;letter-spacing:0.191pt;}#iteaiuk{position:absolute;left:252.48px;top:478.577333px;font-family:\u0027F_UniversATT\u0027;font-size:10pt;line-height:9.36pt;letter-spacing:0.568pt;}#ihhyll8{position:absolute;left:276.32px;top:478.577333px;font-family:\u0027F_UniversATT\u0027;font-size:10pt;line-height:9.36pt;letter-spacing:0.007pt;}#ih3eycc{position:absolute;left:314.24px;top:478.577333px;font-family:\u0027F_UniversATT\u0027;font-size:10pt;line-height:9.36pt;letter-spacing:0.43pt;}#i1unnrj{position:absolute;left:336.8px;top:478.577333px;font-family:\u0027F_UniversATT\u0027;font-size:10pt;line-height:9.36pt;letter-spacing:0.423pt;}#ie07n85{position:absolute;left:385.6px;top:478.577333px;font-family:\u0027F_UniversATT\u0027;font-size:10pt;line-height:9.36pt;letter-spacing:0.433pt;}#in4p427{position:absolute;left:431.52px;top:478.577333px;font-family:\u0027F_UniversATT\u0027;font-size:10pt;line-height:9.36pt;letter-spacing:0.234pt;}#ismidxt{position:absolute;left:449.28px;top:478.577333px;font-family:\u0027F_UniversATT\u0027;font-size:10pt;line-height:9.36pt;letter-spacing:0.41pt;}#ihkl1kn{position:absolute;left:513.12px;top:478.577333px;font-family:\u0027F_UniversATT\u0027;font-size:10pt;line-height:9.36pt;letter-spacing:0.193pt;}#ism3x3q{position:absolute;left:573.12px;top:478.577333px;font-family:\u0027F_UniversATT\u0027;font-size:10pt;line-height:9.36pt;letter-spacing:0.112pt;}#i941uyu{position:absolute;left:618.72px;top:478.577333px;font-family:\u0027F_UniversATT\u0027;font-size:10pt;line-height:9.36pt;letter-spacing:0.406pt;}#iy1wwzi{position:absolute;left:644.16px;top:478.577333px;font-family:\u0027F_UniversATT\u0027;font-size:10pt;line-height:9.36pt;letter-spacing:0.51pt;}#iqep7el{position:absolute;left:661.92px;top:478.577333px;font-family:\u0027F_UniversATT\u0027;font-size:10pt;line-height:9.36pt;letter-spacing:0.297pt;}#iqj1s9i{position:absolute;left:694.88px;top:478.577333px;font-family:\u0027F_UniversATT\u0027;font-size:10pt;line-height:9.36pt;letter-spacing:0.196pt;}#ihftowj{position:absolute;left:72px;top:493.217333px;font-family:\u0027F_UniversATT\u0027;font-size:10pt;line-height:9.36pt;letter-spacing:0.241pt;}#ic52sdr{position:absolute;left:72px;top:1016.857333px;font-family:\u0027F_UniversATT\u0027;font-size:10pt;line-height:9.36pt;letter-spacing:0.511pt;}#ifkoh48{position:absolute;left:269.08px;top:1016.857333px;font-family:\u0027F_UniversATT\u0027;font-size:10pt;line-height:9.36pt;letter-spacing:0.288pt;}#i93hzvj{position:absolute;left:671.68px;top:1016.857333px;font-family:\u0027F_UniversATT\u0027;font-size:10pt;line-height:9.36pt;letter-spacing:0.281pt;}#i40ymeh{position:absolute;left:758.2px;top:1016.72px;width:9.96px;height:9.96px;border-width:0.5pt;}#iuk6n7t{position:absolute;left:190.64px;top:72.377333px;width:144px;height:8px;white-space:nowrap;font-family:\u0027F_UniversATT\u0027;font-size:10pt;line-height:9.36pt;}#iqfucvi{position:absolute;left:279.64px;top:313.737333px;width:432px;height:8px;white-space:nowrap;font-family:\u0027F_UniversATT\u0027;font-size:10pt;line-height:9.36pt;}#inrqa8g{position:absolute;left:279.64px;top:326.497333px;width:432px;height:8px;white-space:nowrap;font-family:\u0027F_UniversATT\u0027;font-size:10pt;line-height:9.36pt;}#i2cri5r{position:absolute;left:279.64px;top:339.377333px;width:432px;height:8px;white-space:nowrap;font-family:\u0027F_UniversATT\u0027;font-size:10pt;line-height:9.36pt;}#idto9jt{position:absolute;left:279.64px;top:352.137333px;width:432px;height:8px;white-space:nowrap;font-family:\u0027F_UniversATT\u0027;font-size:10pt;line-height:9.36pt;}",
+    "model": {
+      "policy": {
+        "number": "CPP1234567 00",
+        "insuredName": "Cascade Orchard Supply LLC",
+        "effectiveDate": "2026-10-01",
+        "expirationDate": "2027-10-01"
+      },
+      "highlights": [
+        "Pays bills on time",
+        "2 claims in the last 3 years",
+        "No open claims",
+        "3 year loss ratio: 32.40%"
+      ],
+      "lossRatio": {
+        "threeYearLossRatio": 0.324,
+        "claims": [
+          {
+            "claimNumber": "CL-2025-00841",
+            "dol": "2025-11-03",
+            "lossDescription": "Wind damage to roof of storage building",
+            "totalLoss": 18450
+          },
+          {
+            "claimNumber": "CL-2024-00217",
+            "dol": "2024-06-19",
+            "lossDescription": "Water damage from burst supply line",
+            "totalLoss": 7325.55
+          }
+        ]
+      },
+      "locations": [
+        {
+          "locNum": "001",
+          "address": "1460 Griffin Ave Enumclaw WA 98022",
+          "street": "1460 Griffin Ave",
+          "city": "Enumclaw",
+          "state": "WA",
+          "postalCode": "98022",
+          "county": "King County",
+          "riskLevel": "Low",
+          "fireScore": "C",
+          "hailScore": "B",
+          "totalInsuredValue": 2635000,
+          "notes": "Sprinklered warehouse; new roof 2023.",
+          "tivs": [
+            {
+              "insLine": "CF",
+              "tiv": 2450000
+            },
+            {
+              "insLine": "IM",
+              "tiv": 185000
+            }
+          ],
+          "photo": "docimage:CPP123456700/moodys/2026-09-29/b3f1e2a0-5c1d-4a7e-9f10-2d3c4b5a6e7f/001/parcel.png",
+          "photoDate": "2026-05-29",
+          "propertySummary": {
+            "status": "ok",
+            "statusMessage": "",
+            "capturedDate": "2026-05-29",
+            "matchedAddress": "1460 GRIFFIN AVE, ENUMCLAW, WA 98022",
+            "parcelId": "1921069012",
+            "latitude": 47.203512,
+            "longitude": -121.991204,
+            "structureCount": 3,
+            "roofConditionWorst": "Fair",
+            "roofConditionWorstBuilding": "B2",
+            "roofConditionWeighted": "Good",
+            "propertyArea": 231780,
+            "poolCount": 1,
+            "poolArea": 475,
+            "poolPhoto": "docimage:CPP123456700/moodys/2026-09-29/b3f1e2a0-5c1d-4a7e-9f10-2d3c4b5a6e7f/001/site-pools.png",
+            "parkingPavedArea": 152939,
+            "parkingDeterioration": 0.5,
+            "parkingIllumination": 0.41,
+            "parkingPhoto": "docimage:CPP123456700/moodys/2026-09-29/b3f1e2a0-5c1d-4a7e-9f10-2d3c4b5a6e7f/001/site-parking.png",
+            "lotDebrisArea": 46,
+            "lotDebrisCoverage": 0.0003,
+            "lotDebrisPhoto": "docimage:CPP123456700/moodys/2026-09-29/b3f1e2a0-5c1d-4a7e-9f10-2d3c4b5a6e7f/001/site-lot-debris.png",
+            "wildfire": {
+              "riskLevel": "Moderate",
+              "riskScore": 42,
+              "distanceToWildland": 1850,
+              "structuresExposed": 2
+            }
+          },
+          "buildings": [
+            {
+              "buildingNum": "B1",
+              "footprint": 5130,
+              "yearBuilt": 1997,
+              "propertyUse": "Warehouse",
+              "construction": "Masonry",
+              "exterior": "Concrete block",
+              "foundation": "Slab",
+              "stories": 1,
+              "roofCondition": "Good",
+              "roofConditionScore": 1,
+              "roofConditionConfidence": 0.82,
+              "roofConditionReasons": "Minor staining",
+              "roofShape": "Flat",
+              "roofCovering": "Membrane",
+              "treeOverhang": "None",
+              "solarPanels": "No",
+              "skylights": 4,
+              "hvacUnits": 3,
+              "latitude": 47.203601,
+              "longitude": -121.991322,
+              "photo": "docimage:CPP123456700/moodys/2026-09-29/b3f1e2a0-5c1d-4a7e-9f10-2d3c4b5a6e7f/001/B1.jpg",
+              "photoDate": "2026-05-29",
+              "wildfire": {
+                "riskLevel": "Low",
+                "riskScore": 18,
+                "vegetation0to5ft": 0.02,
+                "vegetation5to30ft": 0.11,
+                "vegetation30to100ft": 0.34,
+                "nearestStructureDistance": 64,
+                "emberResistantRoof": "Yes"
+              }
+            },
+            {
+              "buildingNum": "B2",
+              "footprint": 2040,
+              "yearBuilt": 1964,
+              "propertyUse": "Storage",
+              "construction": "Frame",
+              "exterior": "Shingles",
+              "foundation": "Wood (unspecified)",
+              "stories": 1,
+              "roofCondition": "Fair",
+              "roofConditionScore": 0,
+              "roofConditionConfidence": 0.54,
+              "roofConditionReasons": "Roof patching",
+              "roofShape": "Gable",
+              "roofCovering": "Asphalt shingle",
+              "treeOverhang": "Moderate",
+              "solarPanels": "No",
+              "skylights": 0,
+              "hvacUnits": 0,
+              "latitude": 47.203455,
+              "longitude": -121.990987,
+              "photo": "docimage:CPP123456700/moodys/2026-09-29/b3f1e2a0-5c1d-4a7e-9f10-2d3c4b5a6e7f/001/B2.png",
+              "photoDate": "2026-05-29",
+              "wildfire": {
+                "riskLevel": "Moderate",
+                "riskScore": 52,
+                "vegetation0to5ft": 0.18,
+                "vegetation5to30ft": 0.44,
+                "vegetation30to100ft": 0.66,
+                "nearestStructureDistance": 18,
+                "emberResistantRoof": "No"
+              }
+            },
+            {
+              "buildingNum": "B3",
+              "footprint": 960,
+              "yearBuilt": 2012,
+              "propertyUse": "Office",
+              "construction": "Frame",
+              "exterior": "Siding",
+              "foundation": "Slab",
+              "stories": 2,
+              "roofCondition": "Excellent",
+              "roofConditionScore": 2,
+              "roofConditionConfidence": 0.91,
+              "roofConditionReasons": "No issues detected",
+              "roofShape": "Hip",
+              "roofCovering": "Metal",
+              "treeOverhang": "Low",
+              "solarPanels": "Yes",
+              "skylights": 0,
+              "hvacUnits": 1,
+              "latitude": 47.20338,
+              "longitude": -121.99141,
+              "photo": "docimage:CPP123456700/moodys/2026-09-29/b3f1e2a0-5c1d-4a7e-9f10-2d3c4b5a6e7f/001/B3.png",
+              "photoDate": "2026-05-29",
+              "wildfire": {
+                "riskLevel": "Moderate",
+                "riskScore": 47,
+                "vegetation0to5ft": 0.15,
+                "vegetation5to30ft": 0.38,
+                "vegetation30to100ft": 0.61,
+                "nearestStructureDistance": 22,
+                "emberResistantRoof": "Yes"
+              }
+            }
+          ]
+        },
+        {
+          "locNum": "002",
+          "address": "4015 W Valley Hwy N Auburn WA 98001",
+          "street": "4015 W Valley Hwy N",
+          "city": "Auburn",
+          "state": "WA",
+          "postalCode": "98001",
+          "county": "King County",
+          "riskLevel": "High",
+          "fireScore": "D",
+          "hailScore": "B",
+          "totalInsuredValue": 6480000,
+          "notes": "Metal fabrication shop with open welding bays. Recommend hot-work program review.",
+          "tivs": [
+            {
+              "insLine": "CF",
+              "tiv": 5900000
+            },
+            {
+              "insLine": "IM",
+              "tiv": 580000
+            }
+          ],
+          "photo": "docimage:CPP123456700/moodys/2026-09-29/b3f1e2a0-5c1d-4a7e-9f10-2d3c4b5a6e7f/002/parcel.jpg",
+          "photoDate": "2026-06-12",
+          "propertySummary": {
+            "status": "ok",
+            "statusMessage": "",
+            "capturedDate": "2026-06-12",
+            "matchedAddress": "4015 W VALLEY HWY N, AUBURN, WA 98001",
+            "parcelId": "0521049077",
+            "latitude": 47.325712,
+            "longitude": -122.246108,
+            "structureCount": 4,
+            "roofConditionWorst": "Poor",
+            "roofConditionWorstBuilding": "B3",
+            "roofConditionWeighted": "Fair",
+            "propertyArea": 318600,
+            "poolCount": 1,
+            "poolArea": 520,
+            "poolPhoto": "docimage:CPP123456700/moodys/2026-09-29/b3f1e2a0-5c1d-4a7e-9f10-2d3c4b5a6e7f/002/site-pools.jpg",
+            "parkingPavedArea": 98400,
+            "parkingDeterioration": 0.62,
+            "parkingIllumination": 0.28,
+            "parkingPhoto": "docimage:CPP123456700/moodys/2026-09-29/b3f1e2a0-5c1d-4a7e-9f10-2d3c4b5a6e7f/002/site-parking.jpg",
+            "lotDebrisArea": 1240,
+            "lotDebrisCoverage": 0.0039,
+            "lotDebrisPhoto": "docimage:CPP123456700/moodys/2026-09-29/b3f1e2a0-5c1d-4a7e-9f10-2d3c4b5a6e7f/002/site-lot-debris.jpg",
+            "wildfire": {
+              "riskLevel": "Low",
+              "riskScore": 16,
+              "distanceToWildland": 5400,
+              "structuresExposed": 0
+            }
+          },
+          "buildings": [
+            {
+              "buildingNum": "B1",
+              "footprint": 18400,
+              "yearBuilt": 1988,
+              "propertyUse": "Manufacturing",
+              "construction": "Metal",
+              "exterior": "Metal panel",
+              "foundation": "Slab",
+              "stories": 1,
+              "roofCondition": "Fair",
+              "roofConditionScore": 0,
+              "roofConditionConfidence": 0.71,
+              "roofConditionReasons": "Rust staining",
+              "roofShape": "Gable",
+              "roofCovering": "Metal",
+              "treeOverhang": "None",
+              "solarPanels": "No",
+              "skylights": 6,
+              "hvacUnits": 4,
+              "latitude": 47.325801,
+              "longitude": -122.246402,
+              "photo": "docimage:CPP123456700/moodys/2026-09-29/b3f1e2a0-5c1d-4a7e-9f10-2d3c4b5a6e7f/002/B1.jpg",
+              "photoDate": "2026-06-12",
+              "wildfire": {
+                "riskLevel": "Low",
+                "riskScore": 12,
+                "vegetation0to5ft": 0,
+                "vegetation5to30ft": 0.04,
+                "vegetation30to100ft": 0.18,
+                "nearestStructureDistance": 35,
+                "emberResistantRoof": "Yes"
+              }
+            },
+            {
+              "buildingNum": "B2",
+              "footprint": 6200,
+              "yearBuilt": 1994,
+              "propertyUse": "Warehouse",
+              "construction": "Metal",
+              "exterior": "Metal panel",
+              "foundation": "Slab",
+              "stories": 1,
+              "roofCondition": "Good",
+              "roofConditionScore": 1,
+              "roofConditionConfidence": 0.84,
+              "roofConditionReasons": "Minor rust at fasteners",
+              "roofShape": "Gable",
+              "roofCovering": "Metal",
+              "treeOverhang": "None",
+              "solarPanels": "No",
+              "skylights": 2,
+              "hvacUnits": 1,
+              "latitude": 47.325612,
+              "longitude": -122.245903,
+              "photo": "docimage:CPP123456700/moodys/2026-09-29/b3f1e2a0-5c1d-4a7e-9f10-2d3c4b5a6e7f/002/B2.jpg",
+              "photoDate": "2026-06-12",
+              "wildfire": {
+                "riskLevel": "Low",
+                "riskScore": 10,
+                "vegetation0to5ft": 0.01,
+                "vegetation5to30ft": 0.05,
+                "vegetation30to100ft": 0.2,
+                "nearestStructureDistance": 35,
+                "emberResistantRoof": "Yes"
+              }
+            },
+            {
+              "buildingNum": "B3",
+              "footprint": 3100,
+              "yearBuilt": 1971,
+              "propertyUse": "Storage",
+              "construction": "Frame",
+              "exterior": "Wood siding",
+              "foundation": "Pier",
+              "stories": 1,
+              "roofCondition": "Poor",
+              "roofConditionScore": -1,
+              "roofConditionConfidence": 0.77,
+              "roofConditionReasons": "Missing shingles; ponding",
+              "roofShape": "Gable",
+              "roofCovering": "Asphalt shingle",
+              "treeOverhang": "Heavy",
+              "solarPanels": "No",
+              "skylights": 0,
+              "hvacUnits": 0,
+              "latitude": 47.325488,
+              "longitude": -122.246551,
+              "photo": "docimage:CPP123456700/moodys/2026-09-29/b3f1e2a0-5c1d-4a7e-9f10-2d3c4b5a6e7f/002/B3.jpg",
+              "photoDate": "2026-06-12",
+              "wildfire": {
+                "riskLevel": "Low",
+                "riskScore": 24,
+                "vegetation0to5ft": 0.1,
+                "vegetation5to30ft": 0.28,
+                "vegetation30to100ft": 0.47,
+                "nearestStructureDistance": 22,
+                "emberResistantRoof": "No"
+              }
+            },
+            {
+              "buildingNum": "B4",
+              "footprint": 1450,
+              "yearBuilt": 2008,
+              "propertyUse": "Office",
+              "construction": "Frame",
+              "exterior": "Stucco",
+              "foundation": "Slab",
+              "stories": 2,
+              "roofCondition": "Good",
+              "roofConditionScore": 1,
+              "roofConditionConfidence": 0.88,
+              "roofConditionReasons": "Minor granule loss",
+              "roofShape": "Hip",
+              "roofCovering": "Asphalt shingle",
+              "treeOverhang": "Low",
+              "solarPanels": "Yes",
+              "skylights": 0,
+              "hvacUnits": 2,
+              "latitude": 47.325934,
+              "longitude": -122.245788,
+              "photo": "docimage:CPP123456700/moodys/2026-09-29/b3f1e2a0-5c1d-4a7e-9f10-2d3c4b5a6e7f/002/B4.jpg",
+              "photoDate": "2026-06-12",
+              "wildfire": {
+                "riskLevel": "Low",
+                "riskScore": 14,
+                "vegetation0to5ft": 0.03,
+                "vegetation5to30ft": 0.12,
+                "vegetation30to100ft": 0.3,
+                "nearestStructureDistance": 41,
+                "emberResistantRoof": "No"
+              }
+            }
+          ]
+        },
+        {
+          "locNum": "003",
+          "address": "1102 N 1st St Yakima WA 98901",
+          "street": "1102 N 1st St",
+          "city": "Yakima",
+          "state": "WA",
+          "postalCode": "98901",
+          "county": "Yakima County",
+          "riskLevel": "Watch",
+          "fireScore": "C",
+          "hailScore": "C",
+          "totalInsuredValue": 14250000,
+          "notes": "Fruit packing and controlled-atmosphere cold storage; ammonia refrigeration.",
+          "tivs": [
+            {
+              "insLine": "CF",
+              "tiv": 12800000
+            },
+            {
+              "insLine": "IM",
+              "tiv": 1450000
+            }
+          ],
+          "photo": "docimage:CPP123456700/moodys/2026-09-29/b3f1e2a0-5c1d-4a7e-9f10-2d3c4b5a6e7f/003/parcel.jpg",
+          "photoDate": "2026-04-18",
+          "propertySummary": {
+            "status": "ok",
+            "statusMessage": "",
+            "capturedDate": "2026-04-18",
+            "matchedAddress": "1102 N 1ST ST, YAKIMA, WA 98901",
+            "parcelId": "181313-24403",
+            "latitude": 46.612418,
+            "longitude": -120.506277,
+            "structureCount": 5,
+            "roofConditionWorst": "Fair",
+            "roofConditionWorstBuilding": "B4",
+            "roofConditionWeighted": "Good",
+            "propertyArea": 412300,
+            "poolCount": 1,
+            "poolArea": 610,
+            "poolPhoto": "docimage:CPP123456700/moodys/2026-09-29/b3f1e2a0-5c1d-4a7e-9f10-2d3c4b5a6e7f/003/site-pools.jpg",
+            "parkingPavedArea": 121500,
+            "parkingDeterioration": 0.35,
+            "parkingIllumination": 0.52,
+            "parkingPhoto": "docimage:CPP123456700/moodys/2026-09-29/b3f1e2a0-5c1d-4a7e-9f10-2d3c4b5a6e7f/003/site-parking.jpg",
+            "lotDebrisArea": 310,
+            "lotDebrisCoverage": 0.0008,
+            "lotDebrisPhoto": "docimage:CPP123456700/moodys/2026-09-29/b3f1e2a0-5c1d-4a7e-9f10-2d3c4b5a6e7f/003/site-lot-debris.jpg",
+            "wildfire": {
+              "riskLevel": "Moderate",
+              "riskScore": 38,
+              "distanceToWildland": 2600,
+              "structuresExposed": 2
+            }
+          },
+          "buildings": [
+            {
+              "buildingNum": "B1",
+              "footprint": 42000,
+              "yearBuilt": 1979,
+              "propertyUse": "Cold storage",
+              "construction": "Insulated metal panel",
+              "exterior": "Metal panel",
+              "foundation": "Slab",
+              "stories": 1,
+              "roofCondition": "Good",
+              "roofConditionScore": 1,
+              "roofConditionConfidence": 0.86,
+              "roofConditionReasons": "Minor ponding",
+              "roofShape": "Low slope",
+              "roofCovering": "Membrane",
+              "treeOverhang": "None",
+              "solarPanels": "No",
+              "skylights": 0,
+              "hvacUnits": 12,
+              "latitude": 46.612603,
+              "longitude": -120.506511,
+              "photo": "docimage:CPP123456700/moodys/2026-09-29/b3f1e2a0-5c1d-4a7e-9f10-2d3c4b5a6e7f/003/B1.jpg",
+              "photoDate": "2026-04-18",
+              "wildfire": {
+                "riskLevel": "Low",
+                "riskScore": 19,
+                "vegetation0to5ft": 0,
+                "vegetation5to30ft": 0.05,
+                "vegetation30to100ft": 0.19,
+                "nearestStructureDistance": 60,
+                "emberResistantRoof": "Yes"
+              }
+            },
+            {
+              "buildingNum": "B2",
+              "footprint": 28500,
+              "yearBuilt": 1985,
+              "propertyUse": "Packing house",
+              "construction": "Masonry",
+              "exterior": "Concrete block",
+              "foundation": "Slab",
+              "stories": 1,
+              "roofCondition": "Good",
+              "roofConditionScore": 1,
+              "roofConditionConfidence": 0.8,
+              "roofConditionReasons": "Patched seams",
+              "roofShape": "Low slope",
+              "roofCovering": "Built-up",
+              "treeOverhang": "None",
+              "solarPanels": "Yes",
+              "skylights": 8,
+              "hvacUnits": 6,
+              "latitude": 46.612302,
+              "longitude": -120.505902,
+              "photo": "docimage:CPP123456700/moodys/2026-09-29/b3f1e2a0-5c1d-4a7e-9f10-2d3c4b5a6e7f/003/B2.jpg",
+              "photoDate": "2026-04-18",
+              "wildfire": {
+                "riskLevel": "Low",
+                "riskScore": 21,
+                "vegetation0to5ft": 0.01,
+                "vegetation5to30ft": 0.06,
+                "vegetation30to100ft": 0.22,
+                "nearestStructureDistance": 48,
+                "emberResistantRoof": "Yes"
+              }
+            },
+            {
+              "buildingNum": "B3",
+              "footprint": 9600,
+              "yearBuilt": 2001,
+              "propertyUse": "Warehouse",
+              "construction": "Metal",
+              "exterior": "Metal panel",
+              "foundation": "Slab",
+              "stories": 1,
+              "roofCondition": "Excellent",
+              "roofConditionScore": 2,
+              "roofConditionConfidence": 0.93,
+              "roofConditionReasons": "No issues detected",
+              "roofShape": "Gable",
+              "roofCovering": "Metal",
+              "treeOverhang": "None",
+              "solarPanels": "Yes",
+              "skylights": 4,
+              "hvacUnits": 2,
+              "latitude": 46.612155,
+              "longitude": -120.506734,
+              "photo": "docimage:CPP123456700/moodys/2026-09-29/b3f1e2a0-5c1d-4a7e-9f10-2d3c4b5a6e7f/003/B3.jpg",
+              "photoDate": "2026-04-18",
+              "wildfire": {
+                "riskLevel": "Low",
+                "riskScore": 17,
+                "vegetation0to5ft": 0.01,
+                "vegetation5to30ft": 0.07,
+                "vegetation30to100ft": 0.25,
+                "nearestStructureDistance": 52,
+                "emberResistantRoof": "Yes"
+              }
+            },
+            {
+              "buildingNum": "B4",
+              "footprint": 3800,
+              "yearBuilt": 1962,
+              "propertyUse": "Storage",
+              "construction": "Frame",
+              "exterior": "Wood siding",
+              "foundation": "Wood (unspecified)",
+              "stories": 1,
+              "roofCondition": "Fair",
+              "roofConditionScore": 0,
+              "roofConditionConfidence": 0.61,
+              "roofConditionReasons": "Roof patching; granule loss",
+              "roofShape": "Gable",
+              "roofCovering": "Asphalt shingle",
+              "treeOverhang": "Moderate",
+              "solarPanels": "No",
+              "skylights": 0,
+              "hvacUnits": 0,
+              "latitude": 46.612044,
+              "longitude": -120.505781,
+              "photo": "docimage:CPP123456700/moodys/2026-09-29/b3f1e2a0-5c1d-4a7e-9f10-2d3c4b5a6e7f/003/B4.jpg",
+              "photoDate": "2026-04-18",
+              "wildfire": {
+                "riskLevel": "Moderate",
+                "riskScore": 44,
+                "vegetation0to5ft": 0.12,
+                "vegetation5to30ft": 0.31,
+                "vegetation30to100ft": 0.58,
+                "nearestStructureDistance": 30,
+                "emberResistantRoof": "No"
+              }
+            },
+            {
+              "buildingNum": "B5",
+              "footprint": 1200,
+              "yearBuilt": 1998,
+              "propertyUse": "Office",
+              "construction": "Frame",
+              "exterior": "Vinyl siding",
+              "foundation": "Slab",
+              "stories": 1,
+              "roofCondition": "Good",
+              "roofConditionScore": 1,
+              "roofConditionConfidence": 0.79,
+              "roofConditionReasons": "Minor moss growth",
+              "roofShape": "Hip",
+              "roofCovering": "Asphalt shingle",
+              "treeOverhang": "Low",
+              "solarPanels": "No",
+              "skylights": 0,
+              "hvacUnits": 1,
+              "latitude": 46.612711,
+              "longitude": -120.505655,
+              "photo": "docimage:CPP123456700/moodys/2026-09-29/b3f1e2a0-5c1d-4a7e-9f10-2d3c4b5a6e7f/003/B5.jpg",
+              "photoDate": "2026-04-18",
+              "wildfire": {
+                "riskLevel": "Low",
+                "riskScore": 26,
+                "vegetation0to5ft": 0.06,
+                "vegetation5to30ft": 0.2,
+                "vegetation30to100ft": 0.41,
+                "nearestStructureDistance": 38,
+                "emberResistantRoof": "No"
+              }
+            }
+          ]
+        },
+        {
+          "locNum": "004",
+          "address": "63020 NE 18th St Bend OR 97701",
+          "street": "63020 NE 18th St",
+          "city": "Bend",
+          "state": "OR",
+          "postalCode": "97701",
+          "county": "Deschutes County",
+          "riskLevel": "High",
+          "fireScore": "E",
+          "hailScore": "A",
+          "totalInsuredValue": 3920000,
+          "notes": "Farm and ranch retail store in the wildland-urban interface.",
+          "tivs": [
+            {
+              "insLine": "CF",
+              "tiv": 3400000
+            },
+            {
+              "insLine": "IM",
+              "tiv": 520000
+            }
+          ],
+          "photo": "docimage:CPP123456700/moodys/2026-09-29/b3f1e2a0-5c1d-4a7e-9f10-2d3c4b5a6e7f/004/parcel.jpg",
+          "photoDate": "2026-07-02",
+          "propertySummary": {
+            "status": "ok",
+            "statusMessage": "",
+            "capturedDate": "2026-07-02",
+            "matchedAddress": "63020 NE 18TH ST, BEND, OR 97701",
+            "parcelId": "171224C000300",
+            "latitude": 44.093105,
+            "longitude": -121.282517,
+            "structureCount": 2,
+            "roofConditionWorst": "Fair",
+            "roofConditionWorstBuilding": "B2",
+            "roofConditionWeighted": "Good",
+            "propertyArea": 96800,
+            "poolCount": 1,
+            "poolArea": 450,
+            "poolPhoto": "docimage:CPP123456700/moodys/2026-09-29/b3f1e2a0-5c1d-4a7e-9f10-2d3c4b5a6e7f/004/site-pools.jpg",
+            "parkingPavedArea": 41200,
+            "parkingDeterioration": 0.22,
+            "parkingIllumination": 0.67,
+            "parkingPhoto": "docimage:CPP123456700/moodys/2026-09-29/b3f1e2a0-5c1d-4a7e-9f10-2d3c4b5a6e7f/004/site-parking.jpg",
+            "lotDebrisArea": 180,
+            "lotDebrisCoverage": 0.0019,
+            "lotDebrisPhoto": "docimage:CPP123456700/moodys/2026-09-29/b3f1e2a0-5c1d-4a7e-9f10-2d3c4b5a6e7f/004/site-lot-debris.jpg",
+            "wildfire": {
+              "riskLevel": "High",
+              "riskScore": 78,
+              "distanceToWildland": 420,
+              "structuresExposed": 2
+            }
+          },
+          "buildings": [
+            {
+              "buildingNum": "B1",
+              "footprint": 14800,
+              "yearBuilt": 2006,
+              "propertyUse": "Retail",
+              "construction": "Frame",
+              "exterior": "Stucco",
+              "foundation": "Slab",
+              "stories": 1,
+              "roofCondition": "Good",
+              "roofConditionScore": 1,
+              "roofConditionConfidence": 0.87,
+              "roofConditionReasons": "Minor ponding near drains",
+              "roofShape": "Low slope",
+              "roofCovering": "Membrane",
+              "treeOverhang": "None",
+              "solarPanels": "Yes",
+              "skylights": 6,
+              "hvacUnits": 5,
+              "latitude": 44.093188,
+              "longitude": -121.282702,
+              "photo": "docimage:CPP123456700/moodys/2026-09-29/b3f1e2a0-5c1d-4a7e-9f10-2d3c4b5a6e7f/004/B1.jpg",
+              "photoDate": "2026-07-02",
+              "wildfire": {
+                "riskLevel": "High",
+                "riskScore": 74,
+                "vegetation0to5ft": 0.08,
+                "vegetation5to30ft": 0.42,
+                "vegetation30to100ft": 0.81,
+                "nearestStructureDistance": 95,
+                "emberResistantRoof": "Yes"
+              }
+            },
+            {
+              "buildingNum": "B2",
+              "footprint": 4200,
+              "yearBuilt": 1999,
+              "propertyUse": "Storage",
+              "construction": "Metal",
+              "exterior": "Metal panel",
+              "foundation": "Slab",
+              "stories": 1,
+              "roofCondition": "Fair",
+              "roofConditionScore": 0,
+              "roofConditionConfidence": 0.66,
+              "roofConditionReasons": "Rust staining; debris on roof",
+              "roofShape": "Gable",
+              "roofCovering": "Metal",
+              "treeOverhang": "Moderate",
+              "solarPanels": "No",
+              "skylights": 0,
+              "hvacUnits": 0,
+              "latitude": 44.092987,
+              "longitude": -121.282311,
+              "photo": "docimage:CPP123456700/moodys/2026-09-29/b3f1e2a0-5c1d-4a7e-9f10-2d3c4b5a6e7f/004/B2.jpg",
+              "photoDate": "2026-07-02",
+              "wildfire": {
+                "riskLevel": "High",
+                "riskScore": 81,
+                "vegetation0to5ft": 0.21,
+                "vegetation5to30ft": 0.55,
+                "vegetation30to100ft": 0.88,
+                "nearestStructureDistance": 40,
+                "emberResistantRoof": "Yes"
+              }
+            }
+          ]
+        },
+        {
+          "locNum": "005",
+          "address": "5850 W Franklin Rd Boise ID 83709",
+          "street": "5850 W Franklin Rd",
+          "city": "Boise",
+          "state": "ID",
+          "postalCode": "83709",
+          "county": "Ada County",
+          "riskLevel": "Low",
+          "fireScore": "B",
+          "hailScore": "C",
+          "totalInsuredValue": 5150000,
+          "notes": "Regional distribution center; ESFR sprinklers throughout.",
+          "tivs": [
+            {
+              "insLine": "CF",
+              "tiv": 4700000
+            },
+            {
+              "insLine": "IM",
+              "tiv": 450000
+            }
+          ],
+          "photo": "docimage:CPP123456700/moodys/2026-09-29/b3f1e2a0-5c1d-4a7e-9f10-2d3c4b5a6e7f/005/parcel.jpg",
+          "photoDate": "2026-06-21",
+          "propertySummary": {
+            "status": "ok",
+            "statusMessage": "",
+            "capturedDate": "2026-06-21",
+            "matchedAddress": "5850 W FRANKLIN RD, BOISE, ID 83709",
+            "parcelId": "R7334560120",
+            "latitude": 43.589804,
+            "longitude": -116.263811,
+            "structureCount": 3,
+            "roofConditionWorst": "Good",
+            "roofConditionWorstBuilding": "B3",
+            "roofConditionWeighted": "Excellent",
+            "propertyArea": 264000,
+            "poolCount": 2,
+            "poolArea": 1180,
+            "poolPhoto": "docimage:CPP123456700/moodys/2026-09-29/b3f1e2a0-5c1d-4a7e-9f10-2d3c4b5a6e7f/005/site-pools.jpg",
+            "parkingPavedArea": 88300,
+            "parkingDeterioration": 0.14,
+            "parkingIllumination": 0.74,
+            "parkingPhoto": "docimage:CPP123456700/moodys/2026-09-29/b3f1e2a0-5c1d-4a7e-9f10-2d3c4b5a6e7f/005/site-parking.jpg",
+            "lotDebrisArea": 95,
+            "lotDebrisCoverage": 0.0004,
+            "lotDebrisPhoto": "docimage:CPP123456700/moodys/2026-09-29/b3f1e2a0-5c1d-4a7e-9f10-2d3c4b5a6e7f/005/site-lot-debris.jpg",
+            "wildfire": {
+              "riskLevel": "Low",
+              "riskScore": 22,
+              "distanceToWildland": 3900,
+              "structuresExposed": 1
+            }
+          },
+          "buildings": [
+            {
+              "buildingNum": "B1",
+              "footprint": 36000,
+              "yearBuilt": 2015,
+              "propertyUse": "Warehouse",
+              "construction": "Tilt-up concrete",
+              "exterior": "Concrete panel",
+              "foundation": "Slab",
+              "stories": 1,
+              "roofCondition": "Excellent",
+              "roofConditionScore": 2,
+              "roofConditionConfidence": 0.94,
+              "roofConditionReasons": "No issues detected",
+              "roofShape": "Flat",
+              "roofCovering": "Membrane",
+              "treeOverhang": "None",
+              "solarPanels": "Yes",
+              "skylights": 10,
+              "hvacUnits": 4,
+              "latitude": 43.589921,
+              "longitude": -116.264102,
+              "photo": "docimage:CPP123456700/moodys/2026-09-29/b3f1e2a0-5c1d-4a7e-9f10-2d3c4b5a6e7f/005/B1.jpg",
+              "photoDate": "2026-06-21",
+              "wildfire": {
+                "riskLevel": "Low",
+                "riskScore": 15,
+                "vegetation0to5ft": 0,
+                "vegetation5to30ft": 0.03,
+                "vegetation30to100ft": 0.14,
+                "nearestStructureDistance": 85,
+                "emberResistantRoof": "Yes"
+              }
+            },
+            {
+              "buildingNum": "B2",
+              "footprint": 5400,
+              "yearBuilt": 2015,
+              "propertyUse": "Office",
+              "construction": "Tilt-up concrete",
+              "exterior": "Concrete panel",
+              "foundation": "Slab",
+              "stories": 2,
+              "roofCondition": "Excellent",
+              "roofConditionScore": 2,
+              "roofConditionConfidence": 0.9,
+              "roofConditionReasons": "No issues detected",
+              "roofShape": "Flat",
+              "roofCovering": "Membrane",
+              "treeOverhang": "None",
+              "solarPanels": "No",
+              "skylights": 0,
+              "hvacUnits": 3,
+              "latitude": 43.589702,
+              "longitude": -116.263577,
+              "photo": "docimage:CPP123456700/moodys/2026-09-29/b3f1e2a0-5c1d-4a7e-9f10-2d3c4b5a6e7f/005/B2.jpg",
+              "photoDate": "2026-06-21",
+              "wildfire": {
+                "riskLevel": "Low",
+                "riskScore": 13,
+                "vegetation0to5ft": 0,
+                "vegetation5to30ft": 0.02,
+                "vegetation30to100ft": 0.12,
+                "nearestStructureDistance": 85,
+                "emberResistantRoof": "Yes"
+              }
+            },
+            {
+              "buildingNum": "B3",
+              "footprint": 2200,
+              "yearBuilt": 2003,
+              "propertyUse": "Maintenance",
+              "construction": "Metal",
+              "exterior": "Metal panel",
+              "foundation": "Slab",
+              "stories": 1,
+              "roofCondition": "Good",
+              "roofConditionScore": 1,
+              "roofConditionConfidence": 0.83,
+              "roofConditionReasons": "Minor rust staining",
+              "roofShape": "Gable",
+              "roofCovering": "Metal",
+              "treeOverhang": "None",
+              "solarPanels": "No",
+              "skylights": 1,
+              "hvacUnits": 1,
+              "latitude": 43.589588,
+              "longitude": -116.264233,
+              "photo": "docimage:CPP123456700/moodys/2026-09-29/b3f1e2a0-5c1d-4a7e-9f10-2d3c4b5a6e7f/005/B3.jpg",
+              "photoDate": "2026-06-21",
+              "wildfire": {
+                "riskLevel": "Low",
+                "riskScore": 28,
+                "vegetation0to5ft": 0.04,
+                "vegetation5to30ft": 0.18,
+                "vegetation30to100ft": 0.39,
+                "nearestStructureDistance": 55,
+                "emberResistantRoof": "Yes"
+              }
+            }
+          ]
+        },
+        {
+          "locNum": "006",
+          "address": "2645 Pringle Rd SE Salem OR 97302",
+          "street": "2645 Pringle Rd SE",
+          "city": "Salem",
+          "state": "OR",
+          "postalCode": "97302",
+          "county": "Marion County",
+          "riskLevel": "Watch",
+          "fireScore": "C",
+          "hailScore": "B",
+          "totalInsuredValue": 1875000,
+          "notes": "Farm supply store with hay barn and caretaker residence. Hay stored within 30 ft of the retail building.",
+          "tivs": [
+            {
+              "insLine": "CF",
+              "tiv": 1650000
+            },
+            {
+              "insLine": "IM",
+              "tiv": 225000
+            }
+          ],
+          "photo": "docimage:CPP123456700/moodys/2026-09-29/b3f1e2a0-5c1d-4a7e-9f10-2d3c4b5a6e7f/006/parcel.jpg",
+          "photoDate": "2026-05-11",
+          "propertySummary": {
+            "status": "ok",
+            "statusMessage": "",
+            "capturedDate": "2026-05-11",
+            "matchedAddress": "2645 PRINGLE RD SE, SALEM, OR 97302",
+            "parcelId": "083W03BC01200",
+            "latitude": 44.908712,
+            "longitude": -123.026934,
+            "structureCount": 4,
+            "roofConditionWorst": "Severe",
+            "roofConditionWorstBuilding": "B3",
+            "roofConditionWeighted": "Fair",
+            "propertyArea": 142500,
+            "poolCount": 1,
+            "poolArea": 380,
+            "poolPhoto": "docimage:CPP123456700/moodys/2026-09-29/b3f1e2a0-5c1d-4a7e-9f10-2d3c4b5a6e7f/006/site-pools.jpg",
+            "parkingPavedArea": 22100,
+            "parkingDeterioration": 0.48,
+            "parkingIllumination": 0.19,
+            "parkingPhoto": "docimage:CPP123456700/moodys/2026-09-29/b3f1e2a0-5c1d-4a7e-9f10-2d3c4b5a6e7f/006/site-parking.jpg",
+            "lotDebrisArea": 860,
+            "lotDebrisCoverage": 0.006,
+            "lotDebrisPhoto": "docimage:CPP123456700/moodys/2026-09-29/b3f1e2a0-5c1d-4a7e-9f10-2d3c4b5a6e7f/006/site-lot-debris.jpg",
+            "wildfire": {
+              "riskLevel": "Moderate",
+              "riskScore": 34,
+              "distanceToWildland": 1500,
+              "structuresExposed": 3
+            }
+          },
+          "buildings": [
+            {
+              "buildingNum": "B1",
+              "footprint": 8200,
+              "yearBuilt": 1976,
+              "propertyUse": "Retail",
+              "construction": "Frame",
+              "exterior": "Wood siding",
+              "foundation": "Slab",
+              "stories": 1,
+              "roofCondition": "Fair",
+              "roofConditionScore": 0,
+              "roofConditionConfidence": 0.7,
+              "roofConditionReasons": "Moss growth",
+              "roofShape": "Gable",
+              "roofCovering": "Asphalt shingle",
+              "treeOverhang": "Moderate",
+              "solarPanels": "No",
+              "skylights": 2,
+              "hvacUnits": 2,
+              "latitude": 44.908804,
+              "longitude": -123.027155,
+              "photo": "docimage:CPP123456700/moodys/2026-09-29/b3f1e2a0-5c1d-4a7e-9f10-2d3c4b5a6e7f/006/B1.jpg",
+              "photoDate": "2026-05-11",
+              "wildfire": {
+                "riskLevel": "Moderate",
+                "riskScore": 36,
+                "vegetation0to5ft": 0.09,
+                "vegetation5to30ft": 0.33,
+                "vegetation30to100ft": 0.52,
+                "nearestStructureDistance": 28,
+                "emberResistantRoof": "No"
+              }
+            },
+            {
+              "buildingNum": "B2",
+              "footprint": 6400,
+              "yearBuilt": 1958,
+              "propertyUse": "Barn",
+              "construction": "Frame",
+              "exterior": "Wood siding",
+              "foundation": "Pier",
+              "stories": 1,
+              "roofCondition": "Poor",
+              "roofConditionScore": -1,
+              "roofConditionConfidence": 0.74,
+              "roofConditionReasons": "Sagging ridge; missing panels",
+              "roofShape": "Gambrel",
+              "roofCovering": "Metal",
+              "treeOverhang": "Heavy",
+              "solarPanels": "No",
+              "skylights": 0,
+              "hvacUnits": 0,
+              "latitude": 44.908598,
+              "longitude": -123.026702,
+              "photo": "docimage:CPP123456700/moodys/2026-09-29/b3f1e2a0-5c1d-4a7e-9f10-2d3c4b5a6e7f/006/B2.jpg",
+              "photoDate": "2026-05-11",
+              "wildfire": {
+                "riskLevel": "Moderate",
+                "riskScore": 49,
+                "vegetation0to5ft": 0.2,
+                "vegetation5to30ft": 0.46,
+                "vegetation30to100ft": 0.7,
+                "nearestStructureDistance": 28,
+                "emberResistantRoof": "No"
+              }
+            },
+            {
+              "buildingNum": "B3",
+              "footprint": 900,
+              "yearBuilt": 1949,
+              "propertyUse": "Storage",
+              "construction": "Frame",
+              "exterior": "Wood siding",
+              "foundation": "Wood (unspecified)",
+              "stories": 1,
+              "roofCondition": "Severe",
+              "roofConditionScore": -2,
+              "roofConditionConfidence": 0.81,
+              "roofConditionReasons": "Structural damage; tarp on roof",
+              "roofShape": "Shed",
+              "roofCovering": "Asphalt shingle",
+              "treeOverhang": "Heavy",
+              "solarPanels": "No",
+              "skylights": 0,
+              "hvacUnits": 0,
+              "latitude": 44.908511,
+              "longitude": -123.027288,
+              "photo": "docimage:CPP123456700/moodys/2026-09-29/b3f1e2a0-5c1d-4a7e-9f10-2d3c4b5a6e7f/006/B3.jpg",
+              "photoDate": "2026-05-11",
+              "wildfire": {
+                "riskLevel": "High",
+                "riskScore": 63,
+                "vegetation0to5ft": 0.35,
+                "vegetation5to30ft": 0.6,
+                "vegetation30to100ft": 0.74,
+                "nearestStructureDistance": 12,
+                "emberResistantRoof": "No"
+              }
+            },
+            {
+              "buildingNum": "B4",
+              "footprint": 1850,
+              "yearBuilt": 1992,
+              "propertyUse": "Residence",
+              "construction": "Frame",
+              "exterior": "Vinyl siding",
+              "foundation": "Crawlspace",
+              "stories": 2,
+              "roofCondition": "Good",
+              "roofConditionScore": 1,
+              "roofConditionConfidence": 0.85,
+              "roofConditionReasons": "Minor moss growth",
+              "roofShape": "Hip",
+              "roofCovering": "Asphalt shingle",
+              "treeOverhang": "Low",
+              "solarPanels": "Yes",
+              "skylights": 1,
+              "hvacUnits": 1,
+              "latitude": 44.908921,
+              "longitude": -123.026611,
+              "photo": "docimage:CPP123456700/moodys/2026-09-29/b3f1e2a0-5c1d-4a7e-9f10-2d3c4b5a6e7f/006/B4.jpg",
+              "photoDate": "2026-05-11",
+              "wildfire": {
+                "riskLevel": "Low",
+                "riskScore": 23,
+                "vegetation0to5ft": 0.05,
+                "vegetation5to30ft": 0.16,
+                "vegetation30to100ft": 0.37,
+                "nearestStructureDistance": 40,
+                "emberResistantRoof": "No"
+              }
+            }
+          ]
+        },
+        {
+          "locNum": "007",
+          "address": "2201 Cole St Enumclaw WA 98022",
+          "street": "2201 Cole St",
+          "city": "Enumclaw",
+          "state": "WA",
+          "postalCode": "98022",
+          "county": "King County",
+          "riskLevel": "Watch",
+          "fireScore": "B",
+          "hailScore": "A",
+          "totalInsuredValue": 1125000,
+          "notes": "Retail storefront in a new development; address not yet in parcel records.",
+          "tivs": [
+            {
+              "insLine": "CF",
+              "tiv": 1125000
+            }
+          ],
+          "photo": "",
+          "photoDate": "",
+          "propertySummary": {
+            "status": "no_match",
+            "statusMessage": "Moody\u0027s could not match this address.",
+            "wildfire": null
+          },
+          "buildings": []
+        }
+      ]
+    },
+    "details": {
+      "title": "CG2988-1093",
+      "formCode": "CG 29 88",
+      "edition": "10/93",
+      "type": null,
+      "category": null
+    }
+  }
+]

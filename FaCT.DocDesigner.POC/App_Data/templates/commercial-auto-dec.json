@@ -1,0 +1,3383 @@
+[
+  {
+    "version": 1,
+    "status": "Draft",
+    "savedUtc": "2026-10-05T22:16:41.4424093+00:00",
+    "publishedUtc": null,
+    "retiredUtc": null,
+    "project": {
+      "dataSources": [],
+      "assets": [],
+      "styles": [
+        {
+          "selectors": [
+            "dec-head"
+          ],
+          "style": {
+            "display": "flex",
+            "justify-content": "space-between",
+            "align-items": "flex-start",
+            "border-bottom-width": "2px",
+            "border-bottom-style": "solid",
+            "border-bottom-color": "rgb(0, 87, 63)",
+            "padding-bottom": "6pt",
+            "margin-bottom": "6pt",
+            "font-size": "9pt"
+          }
+        },
+        {
+          "selectors": [
+            "dec-carrier-name"
+          ],
+          "style": {
+            "font-size": "13pt",
+            "font-weight": "700",
+            "color": "rgb(0, 87, 63)"
+          }
+        },
+        {
+          "selectors": [
+            "dec-policyno"
+          ],
+          "style": {
+            "text-align": "right"
+          }
+        },
+        {
+          "selectors": [
+            "dec-label"
+          ],
+          "style": {
+            "font-size": "7.5pt",
+            "text-transform": "uppercase",
+            "letter-spacing": "0.4pt",
+            "color": "rgb(85, 85, 85)",
+            "font-weight": "600"
+          }
+        },
+        {
+          "selectors": [
+            "dec-policyno-value"
+          ],
+          "style": {
+            "font-size": "12pt",
+            "font-weight": "700"
+          }
+        },
+        {
+          "selectors": [
+            "dec-title"
+          ],
+          "style": {
+            "font-size": "15pt",
+            "text-align": "center",
+            "margin-top": "6pt",
+            "margin-right": "0px",
+            "margin-bottom": "0px",
+            "margin-left": "0px",
+            "text-transform": "uppercase",
+            "letter-spacing": "0.6pt"
+          }
+        },
+        {
+          "selectors": [
+            "dec-sub"
+          ],
+          "style": {
+            "text-align": "center",
+            "font-size": "8.5pt",
+            "color": "rgb(85, 85, 85)",
+            "margin-bottom": "6pt"
+          }
+        },
+        {
+          "selectors": [
+            "dec-item"
+          ],
+          "style": {
+            "font-size": "9.5pt",
+            "font-weight": "700",
+            "background-image": "initial",
+            "background-position-x": "initial",
+            "background-position-y": "initial",
+            "background-size": "initial",
+            "background-repeat": "initial",
+            "background-attachment": "initial",
+            "background-origin": "initial",
+            "background-clip": "initial",
+            "background-color": "rgb(230, 239, 234)",
+            "color": "rgb(0, 64, 46)",
+            "padding-top": "3pt",
+            "padding-right": "6pt",
+            "padding-bottom": "3pt",
+            "padding-left": "6pt",
+            "margin-top": "10pt",
+            "margin-right": "0px",
+            "margin-bottom": "4pt",
+            "margin-left": "0px",
+            "text-transform": "uppercase"
+          }
+        },
+        {
+          "selectors": [
+            "dec-note"
+          ],
+          "style": {
+            "font-size": "8pt",
+            "margin-top": "0px",
+            "margin-right": "0px",
+            "margin-bottom": "4pt",
+            "margin-left": "0px"
+          }
+        },
+        {
+          "selectors": [
+            "dec-closing"
+          ],
+          "style": {
+            "margin-top": "12pt",
+            "font-style": "italic"
+          }
+        },
+        {
+          "selectors": [],
+          "selectorsAdd": "table.dec-grid, table.dec-cov, table.dec-list",
+          "style": {
+            "width": "100%",
+            "border-collapse": "collapse",
+            "font-size": "8.5pt"
+          }
+        },
+        {
+          "selectors": [],
+          "selectorsAdd": "table.dec-grid th",
+          "style": {
+            "width": "15%",
+            "text-align": "left",
+            "vertical-align": "top",
+            "color": "rgb(85, 85, 85)",
+            "font-weight": "600",
+            "padding-top": "2pt",
+            "padding-right": "4pt",
+            "padding-bottom": "2pt",
+            "padding-left": "4pt"
+          }
+        },
+        {
+          "selectors": [],
+          "selectorsAdd": "table.dec-grid td",
+          "style": {
+            "width": "35%",
+            "vertical-align": "top",
+            "padding-top": "2pt",
+            "padding-right": "4pt",
+            "padding-bottom": "2pt",
+            "padding-left": "4pt"
+          }
+        },
+        {
+          "selectors": [],
+          "selectorsAdd": "table.dec-cov th, table.dec-cov td, table.dec-list th, table.dec-list td",
+          "style": {
+            "border-bottom-width": "1px",
+            "border-bottom-style": "solid",
+            "border-bottom-color": "rgb(208, 208, 208)",
+            "padding-top": "3pt",
+            "padding-right": "4pt",
+            "padding-bottom": "3pt",
+            "padding-left": "4pt",
+            "text-align": "left",
+            "vertical-align": "top"
+          }
+        },
+        {
+          "selectors": [],
+          "selectorsAdd": "table.dec-cov th, table.dec-list th",
+          "style": {
+            "background-image": "initial",
+            "background-position-x": "initial",
+            "background-position-y": "initial",
+            "background-size": "initial",
+            "background-repeat": "initial",
+            "background-attachment": "initial",
+            "background-origin": "initial",
+            "background-clip": "initial",
+            "background-color": "rgb(242, 242, 242)",
+            "font-size": "7.5pt",
+            "text-transform": "uppercase"
+          }
+        },
+        {
+          "selectors": [],
+          "selectorsAdd": "table.dec-cov .num, table.dec-list .num",
+          "style": {
+            "text-align": "right",
+            "white-space-collapse": "collapse",
+            "text-wrap-mode": "nowrap"
+          }
+        },
+        {
+          "selectors": [],
+          "selectorsAdd": "table.dec-cov .dec-sym",
+          "style": {
+            "text-align": "center",
+            "width": "12%"
+          }
+        },
+        {
+          "selectors": [],
+          "selectorsAdd": "tr.dec-total td",
+          "style": {
+            "font-weight": "700",
+            "border-top-width": "1.5px",
+            "border-top-style": "solid",
+            "border-top-color": "rgb(51, 51, 51)",
+            "border-bottom-width": "medium",
+            "border-bottom-style": "none",
+            "border-bottom-color": "currentcolor"
+          }
+        },
+        {
+          "selectors": [
+            "dec-addl"
+          ],
+          "style": {
+            "font-size": "8.5pt",
+            "margin-top": "4pt",
+            "margin-right": "0px",
+            "margin-bottom": "0px",
+            "margin-left": "4pt"
+          }
+        },
+        {
+          "selectors": [
+            "dec-addl-list"
+          ],
+          "style": {
+            "margin-top": "2pt",
+            "margin-right": "0px",
+            "margin-bottom": "0px",
+            "margin-left": "14pt",
+            "padding-top": "0px",
+            "padding-right": "0px",
+            "padding-bottom": "0px",
+            "padding-left": "0px"
+          }
+        }
+      ],
+      "pages": [
+        {
+          "frames": [
+            {
+              "component": {
+                "type": "wrapper",
+                "stylable": [
+                  "background",
+                  "background-color",
+                  "background-image",
+                  "background-repeat",
+                  "background-attachment",
+                  "background-position",
+                  "background-size"
+                ],
+                "components": [
+                  {
+                    "classes": [
+                      "dec-head"
+                    ],
+                    "components": [
+                      {
+                        "classes": [
+                          "dec-carrier"
+                        ],
+                        "components": [
+                          {
+                            "classes": [
+                              "dec-carrier-name"
+                            ],
+                            "components": [
+                              {
+                                "type": "data-field",
+                                "classes": [
+                                  "df"
+                                ],
+                                "field": "carrier.name",
+                                "components": [
+                                  {
+                                    "type": "textnode",
+                                    "content": "{{ carrier.name }}"
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "components": [
+                              {
+                                "type": "data-field",
+                                "classes": [
+                                  "df"
+                                ],
+                                "field": "carrier.address.street",
+                                "components": [
+                                  {
+                                    "type": "textnode",
+                                    "content": "{{ carrier.address.street }}"
+                                  }
+                                ]
+                              },
+                              {
+                                "tagName": "br",
+                                "void": true
+                              },
+                              {
+                                "type": "data-field",
+                                "classes": [
+                                  "df"
+                                ],
+                                "field": "carrier.address.city",
+                                "components": [
+                                  {
+                                    "type": "textnode",
+                                    "content": "{{ carrier.address.city }}"
+                                  }
+                                ]
+                              },
+                              {
+                                "tagName": "span",
+                                "type": "text",
+                                "content": ", "
+                              },
+                              {
+                                "type": "data-field",
+                                "classes": [
+                                  "df"
+                                ],
+                                "field": "carrier.address.state",
+                                "components": [
+                                  {
+                                    "type": "textnode",
+                                    "content": "{{ carrier.address.state }}"
+                                  }
+                                ]
+                              },
+                              {
+                                "tagName": "span",
+                                "type": "text",
+                                "content": " "
+                              },
+                              {
+                                "type": "data-field",
+                                "classes": [
+                                  "df"
+                                ],
+                                "field": "carrier.address.zip",
+                                "components": [
+                                  {
+                                    "type": "textnode",
+                                    "content": "{{ carrier.address.zip }}"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "classes": [
+                          "dec-policyno"
+                        ],
+                        "components": [
+                          {
+                            "type": "text",
+                            "content": "Policy No.",
+                            "classes": [
+                              "dec-label"
+                            ]
+                          },
+                          {
+                            "classes": [
+                              "dec-policyno-value"
+                            ],
+                            "components": [
+                              {
+                                "type": "data-field",
+                                "classes": [
+                                  "df"
+                                ],
+                                "field": "policy.displayNumber",
+                                "components": [
+                                  {
+                                    "type": "textnode",
+                                    "content": "{{ policy.displayNumber }}"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "tagName": "h1",
+                    "type": "text",
+                    "content": "Business Auto Declarations",
+                    "classes": [
+                      "dec-title"
+                    ]
+                  },
+                  {
+                    "classes": [
+                      "dec-sub"
+                    ],
+                    "components": [
+                      {
+                        "type": "data-field",
+                        "classes": [
+                          "df"
+                        ],
+                        "field": "policy.transaction",
+                        "components": [
+                          {
+                            "type": "textnode",
+                            "content": "{{ policy.transaction }}"
+                          }
+                        ]
+                      },
+                      {
+                        "tagName": "span",
+                        "type": "text",
+                        "content": " \u2022 Issued "
+                      },
+                      {
+                        "type": "data-field",
+                        "classes": [
+                          "df"
+                        ],
+                        "field": "policy.issueDate",
+                        "format": "shortdate",
+                        "components": [
+                          {
+                            "type": "textnode",
+                            "content": "{{ policy.issueDate | shortdate }}"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "tagName": "h2",
+                    "type": "text",
+                    "content": "Item One \u2013 Named Insured And Policy Period",
+                    "classes": [
+                      "dec-item"
+                    ]
+                  },
+                  {
+                    "type": "table",
+                    "droppable": [
+                      "tbody",
+                      "thead",
+                      "tfoot"
+                    ],
+                    "classes": [
+                      "dec-grid"
+                    ],
+                    "components": [
+                      {
+                        "type": "tbody",
+                        "draggable": [
+                          "table"
+                        ],
+                        "droppable": [
+                          "tr"
+                        ],
+                        "components": [
+                          {
+                            "type": "row",
+                            "draggable": [
+                              "thead",
+                              "tbody",
+                              "tfoot"
+                            ],
+                            "droppable": [
+                              "th",
+                              "td"
+                            ],
+                            "components": [
+                              {
+                                "tagName": "th",
+                                "type": "cell",
+                                "draggable": [
+                                  "tr"
+                                ],
+                                "components": [
+                                  {
+                                    "tagName": "span",
+                                    "type": "text",
+                                    "content": "Named Insured"
+                                  }
+                                ],
+                                "cellBorders": "",
+                                "shade": "",
+                                "valign": ""
+                              },
+                              {
+                                "type": "cell",
+                                "draggable": [
+                                  "tr"
+                                ],
+                                "components": [
+                                  {
+                                    "type": "data-field",
+                                    "classes": [
+                                      "df"
+                                    ],
+                                    "field": "quote.namedInsured.name",
+                                    "components": [
+                                      {
+                                        "type": "textnode",
+                                        "content": "{{ quote.namedInsured.name }}"
+                                      }
+                                    ]
+                                  }
+                                ],
+                                "cellBorders": "",
+                                "shade": "",
+                                "valign": ""
+                              },
+                              {
+                                "tagName": "th",
+                                "type": "cell",
+                                "draggable": [
+                                  "tr"
+                                ],
+                                "components": [
+                                  {
+                                    "tagName": "span",
+                                    "type": "text",
+                                    "content": "Policy Period"
+                                  }
+                                ],
+                                "cellBorders": "",
+                                "shade": "",
+                                "valign": ""
+                              },
+                              {
+                                "type": "cell",
+                                "draggable": [
+                                  "tr"
+                                ],
+                                "components": [
+                                  {
+                                    "tagName": "span",
+                                    "type": "text",
+                                    "content": "From "
+                                  },
+                                  {
+                                    "type": "data-field",
+                                    "classes": [
+                                      "df"
+                                    ],
+                                    "field": "quote.effectiveDate",
+                                    "format": "shortdate",
+                                    "components": [
+                                      {
+                                        "type": "textnode",
+                                        "content": "{{ quote.effectiveDate | shortdate }}"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "tagName": "span",
+                                    "type": "text",
+                                    "content": " to "
+                                  },
+                                  {
+                                    "type": "data-field",
+                                    "classes": [
+                                      "df"
+                                    ],
+                                    "field": "quote.expirationDate",
+                                    "format": "shortdate",
+                                    "components": [
+                                      {
+                                        "type": "textnode",
+                                        "content": "{{ quote.expirationDate | shortdate }}"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "tagName": "span",
+                                    "type": "text",
+                                    "content": " at 12:01 A.M. standard time at the address of the Named Insured"
+                                  }
+                                ],
+                                "cellBorders": "",
+                                "shade": "",
+                                "valign": ""
+                              }
+                            ]
+                          },
+                          {
+                            "type": "row",
+                            "draggable": [
+                              "thead",
+                              "tbody",
+                              "tfoot"
+                            ],
+                            "droppable": [
+                              "th",
+                              "td"
+                            ],
+                            "components": [
+                              {
+                                "tagName": "th",
+                                "type": "cell",
+                                "draggable": [
+                                  "tr"
+                                ],
+                                "components": [
+                                  {
+                                    "tagName": "span",
+                                    "type": "text",
+                                    "content": "Mailing Address"
+                                  }
+                                ],
+                                "cellBorders": "",
+                                "shade": "",
+                                "valign": ""
+                              },
+                              {
+                                "type": "cell",
+                                "draggable": [
+                                  "tr"
+                                ],
+                                "components": [
+                                  {
+                                    "type": "data-field",
+                                    "classes": [
+                                      "df"
+                                    ],
+                                    "field": "quote.namedInsured.address.street",
+                                    "components": [
+                                      {
+                                        "type": "textnode",
+                                        "content": "{{ quote.namedInsured.address.street }}"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "tagName": "br",
+                                    "void": true
+                                  },
+                                  {
+                                    "type": "data-field",
+                                    "classes": [
+                                      "df"
+                                    ],
+                                    "field": "quote.namedInsured.address.city",
+                                    "components": [
+                                      {
+                                        "type": "textnode",
+                                        "content": "{{ quote.namedInsured.address.city }}"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "tagName": "span",
+                                    "type": "text",
+                                    "content": ", "
+                                  },
+                                  {
+                                    "type": "data-field",
+                                    "classes": [
+                                      "df"
+                                    ],
+                                    "field": "quote.namedInsured.address.state",
+                                    "components": [
+                                      {
+                                        "type": "textnode",
+                                        "content": "{{ quote.namedInsured.address.state }}"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "tagName": "span",
+                                    "type": "text",
+                                    "content": " "
+                                  },
+                                  {
+                                    "type": "data-field",
+                                    "classes": [
+                                      "df"
+                                    ],
+                                    "field": "quote.namedInsured.address.zip",
+                                    "components": [
+                                      {
+                                        "type": "textnode",
+                                        "content": "{{ quote.namedInsured.address.zip }}"
+                                      }
+                                    ]
+                                  }
+                                ],
+                                "cellBorders": "",
+                                "shade": "",
+                                "valign": ""
+                              },
+                              {
+                                "tagName": "th",
+                                "type": "cell",
+                                "draggable": [
+                                  "tr"
+                                ],
+                                "components": [
+                                  {
+                                    "tagName": "span",
+                                    "type": "text",
+                                    "content": "Form Of Business"
+                                  }
+                                ],
+                                "cellBorders": "",
+                                "shade": "",
+                                "valign": ""
+                              },
+                              {
+                                "type": "cell",
+                                "draggable": [
+                                  "tr"
+                                ],
+                                "components": [
+                                  {
+                                    "type": "data-field",
+                                    "classes": [
+                                      "df"
+                                    ],
+                                    "field": "quote.namedInsured.entityType",
+                                    "format": "upcase",
+                                    "components": [
+                                      {
+                                        "type": "textnode",
+                                        "content": "{{ quote.namedInsured.entityType | upcase }}"
+                                      }
+                                    ]
+                                  }
+                                ],
+                                "cellBorders": "",
+                                "shade": "",
+                                "valign": ""
+                              }
+                            ]
+                          },
+                          {
+                            "type": "row",
+                            "draggable": [
+                              "thead",
+                              "tbody",
+                              "tfoot"
+                            ],
+                            "droppable": [
+                              "th",
+                              "td"
+                            ],
+                            "components": [
+                              {
+                                "tagName": "th",
+                                "type": "cell",
+                                "draggable": [
+                                  "tr"
+                                ],
+                                "components": [
+                                  {
+                                    "tagName": "span",
+                                    "type": "text",
+                                    "content": "Agent"
+                                  }
+                                ],
+                                "cellBorders": "",
+                                "shade": "",
+                                "valign": ""
+                              },
+                              {
+                                "type": "cell",
+                                "draggable": [
+                                  "tr"
+                                ],
+                                "components": [
+                                  {
+                                    "type": "data-field",
+                                    "classes": [
+                                      "df"
+                                    ],
+                                    "field": "agency.name",
+                                    "components": [
+                                      {
+                                        "type": "textnode",
+                                        "content": "{{ agency.name }}"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "tagName": "br",
+                                    "void": true
+                                  },
+                                  {
+                                    "type": "data-field",
+                                    "classes": [
+                                      "df"
+                                    ],
+                                    "field": "agency.address.street",
+                                    "components": [
+                                      {
+                                        "type": "textnode",
+                                        "content": "{{ agency.address.street }}"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "tagName": "br",
+                                    "void": true
+                                  },
+                                  {
+                                    "type": "data-field",
+                                    "classes": [
+                                      "df"
+                                    ],
+                                    "field": "agency.address.city",
+                                    "components": [
+                                      {
+                                        "type": "textnode",
+                                        "content": "{{ agency.address.city }}"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "tagName": "span",
+                                    "type": "text",
+                                    "content": ", "
+                                  },
+                                  {
+                                    "type": "data-field",
+                                    "classes": [
+                                      "df"
+                                    ],
+                                    "field": "agency.address.state",
+                                    "components": [
+                                      {
+                                        "type": "textnode",
+                                        "content": "{{ agency.address.state }}"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "tagName": "span",
+                                    "type": "text",
+                                    "content": " "
+                                  },
+                                  {
+                                    "type": "data-field",
+                                    "classes": [
+                                      "df"
+                                    ],
+                                    "field": "agency.address.zip",
+                                    "components": [
+                                      {
+                                        "type": "textnode",
+                                        "content": "{{ agency.address.zip }}"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "tagName": "br",
+                                    "void": true
+                                  },
+                                  {
+                                    "type": "data-field",
+                                    "classes": [
+                                      "df"
+                                    ],
+                                    "field": "agency.phone",
+                                    "components": [
+                                      {
+                                        "type": "textnode",
+                                        "content": "{{ agency.phone }}"
+                                      }
+                                    ]
+                                  }
+                                ],
+                                "cellBorders": "",
+                                "shade": "",
+                                "valign": ""
+                              },
+                              {
+                                "tagName": "th",
+                                "type": "cell",
+                                "draggable": [
+                                  "tr"
+                                ],
+                                "components": [
+                                  {
+                                    "tagName": "span",
+                                    "type": "text",
+                                    "content": "Agent Code"
+                                  }
+                                ],
+                                "cellBorders": "",
+                                "shade": "",
+                                "valign": ""
+                              },
+                              {
+                                "type": "cell",
+                                "draggable": [
+                                  "tr"
+                                ],
+                                "components": [
+                                  {
+                                    "type": "data-field",
+                                    "classes": [
+                                      "df"
+                                    ],
+                                    "field": "agency.code",
+                                    "components": [
+                                      {
+                                        "type": "textnode",
+                                        "content": "{{ agency.code }}"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "tagName": "span",
+                                    "type": "text",
+                                    "content": " / "
+                                  },
+                                  {
+                                    "type": "data-field",
+                                    "classes": [
+                                      "df"
+                                    ],
+                                    "field": "agency.agentCode",
+                                    "components": [
+                                      {
+                                        "type": "textnode",
+                                        "content": "{{ agency.agentCode }}"
+                                      }
+                                    ]
+                                  }
+                                ],
+                                "cellBorders": "",
+                                "shade": "",
+                                "valign": ""
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ],
+                    "borders": ""
+                  },
+                  {
+                    "type": "conditional",
+                    "classes": [
+                      "dec-addl"
+                    ],
+                    "attributes": {
+                      "data-show-if": "quote.namedInsured.additionalInsureds has a value / is not empty"
+                    },
+                    "field": "quote.namedInsured.additionalInsureds",
+                    "components": [
+                      {
+                        "type": "text",
+                        "content": "Additional Named Insureds",
+                        "classes": [
+                          "dec-label"
+                        ]
+                      },
+                      {
+                        "tagName": "ul",
+                        "type": "repeat",
+                        "classes": [
+                          "dec-addl-list"
+                        ],
+                        "attributes": {
+                          "data-repeat": "additionalInsured in quote.namedInsured.additionalInsureds"
+                        },
+                        "collection": "quote.namedInsured.additionalInsureds",
+                        "alias": "additionalInsured",
+                        "components": [
+                          {
+                            "tagName": "li",
+                            "components": [
+                              {
+                                "type": "data-field",
+                                "classes": [
+                                  "df"
+                                ],
+                                "field": "additionalInsured.name",
+                                "components": [
+                                  {
+                                    "type": "textnode",
+                                    "content": "{{ additionalInsured.name }}"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "tagName": "h2",
+                    "type": "text",
+                    "content": "Item Two \u2013 Schedule Of Coverages And Covered Autos",
+                    "classes": [
+                      "dec-item"
+                    ]
+                  },
+                  {
+                    "tagName": "p",
+                    "type": "text",
+                    "content": "This policy provides only those coverages where a charge is shown in the premium column below. Each of these coverages applies only to those \u0022autos\u0022 shown as covered \u0022autos\u0022 by the symbols from the Covered Autos section of the Business Auto Coverage Form.",
+                    "classes": [
+                      "dec-note"
+                    ]
+                  },
+                  {
+                    "type": "table",
+                    "droppable": [
+                      "tbody",
+                      "thead",
+                      "tfoot"
+                    ],
+                    "classes": [
+                      "dec-cov"
+                    ],
+                    "components": [
+                      {
+                        "type": "thead",
+                        "draggable": [
+                          "table"
+                        ],
+                        "droppable": [
+                          "tr"
+                        ],
+                        "components": [
+                          {
+                            "type": "row",
+                            "draggable": [
+                              "thead",
+                              "tbody",
+                              "tfoot"
+                            ],
+                            "droppable": [
+                              "th",
+                              "td"
+                            ],
+                            "components": [
+                              {
+                                "tagName": "th",
+                                "type": "cell",
+                                "draggable": [
+                                  "tr"
+                                ],
+                                "components": [
+                                  {
+                                    "tagName": "span",
+                                    "type": "text",
+                                    "content": "Coverages"
+                                  }
+                                ],
+                                "cellBorders": "",
+                                "shade": "",
+                                "valign": ""
+                              },
+                              {
+                                "tagName": "th",
+                                "type": "cell",
+                                "draggable": [
+                                  "tr"
+                                ],
+                                "classes": [
+                                  "dec-sym"
+                                ],
+                                "components": [
+                                  {
+                                    "tagName": "span",
+                                    "type": "text",
+                                    "content": "Covered Autos"
+                                  }
+                                ],
+                                "cellBorders": "",
+                                "shade": "",
+                                "valign": ""
+                              },
+                              {
+                                "tagName": "th",
+                                "type": "cell",
+                                "draggable": [
+                                  "tr"
+                                ],
+                                "components": [
+                                  {
+                                    "tagName": "span",
+                                    "type": "text",
+                                    "content": "Limit \u2013 the most we will pay for any one accident or loss"
+                                  }
+                                ],
+                                "cellBorders": "",
+                                "shade": "",
+                                "valign": ""
+                              },
+                              {
+                                "tagName": "th",
+                                "type": "cell",
+                                "draggable": [
+                                  "tr"
+                                ],
+                                "classes": [
+                                  "num"
+                                ],
+                                "components": [
+                                  {
+                                    "tagName": "span",
+                                    "type": "text",
+                                    "content": "Premium"
+                                  }
+                                ],
+                                "cellBorders": "",
+                                "shade": "",
+                                "valign": ""
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "tagName": "tbody",
+                        "type": "conditional",
+                        "attributes": {
+                          "data-show-if": "rating.coverages.liability.premium has a value / is not empty"
+                        },
+                        "field": "rating.coverages.liability.premium",
+                        "components": [
+                          {
+                            "type": "row",
+                            "draggable": [
+                              "thead",
+                              "tbody",
+                              "tfoot"
+                            ],
+                            "droppable": [
+                              "th",
+                              "td"
+                            ],
+                            "components": [
+                              {
+                                "type": "cell",
+                                "draggable": [
+                                  "tr"
+                                ],
+                                "components": [
+                                  {
+                                    "tagName": "span",
+                                    "type": "text",
+                                    "content": "Covered Autos Liability"
+                                  }
+                                ],
+                                "cellBorders": "",
+                                "shade": "",
+                                "valign": ""
+                              },
+                              {
+                                "type": "cell",
+                                "draggable": [
+                                  "tr"
+                                ],
+                                "classes": [
+                                  "dec-sym"
+                                ],
+                                "components": [
+                                  {
+                                    "type": "data-field",
+                                    "classes": [
+                                      "df"
+                                    ],
+                                    "field": "rating.coverages.liability.symbols",
+                                    "components": [
+                                      {
+                                        "type": "textnode",
+                                        "content": "{{ rating.coverages.liability.symbols }}"
+                                      }
+                                    ]
+                                  }
+                                ],
+                                "cellBorders": "",
+                                "shade": "",
+                                "valign": ""
+                              },
+                              {
+                                "type": "cell",
+                                "draggable": [
+                                  "tr"
+                                ],
+                                "components": [
+                                  {
+                                    "type": "data-field",
+                                    "classes": [
+                                      "df"
+                                    ],
+                                    "field": "quote.commercialAuto.liabilityLimit",
+                                    "format": "dollars",
+                                    "components": [
+                                      {
+                                        "type": "textnode",
+                                        "content": "{{ quote.commercialAuto.liabilityLimit | dollars }}"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "tagName": "span",
+                                    "type": "text",
+                                    "content": " each accident"
+                                  }
+                                ],
+                                "cellBorders": "",
+                                "shade": "",
+                                "valign": ""
+                              },
+                              {
+                                "type": "cell",
+                                "draggable": [
+                                  "tr"
+                                ],
+                                "classes": [
+                                  "num"
+                                ],
+                                "components": [
+                                  {
+                                    "type": "data-field",
+                                    "classes": [
+                                      "df"
+                                    ],
+                                    "field": "rating.coverages.liability.premium",
+                                    "format": "dollars",
+                                    "components": [
+                                      {
+                                        "type": "textnode",
+                                        "content": "{{ rating.coverages.liability.premium | dollars }}"
+                                      }
+                                    ]
+                                  }
+                                ],
+                                "cellBorders": "",
+                                "shade": "",
+                                "valign": ""
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "tagName": "tbody",
+                        "type": "conditional",
+                        "attributes": {
+                          "data-show-if": "rating.coverages.medicalPayments.premium has a value / is not empty"
+                        },
+                        "field": "rating.coverages.medicalPayments.premium",
+                        "components": [
+                          {
+                            "type": "row",
+                            "draggable": [
+                              "thead",
+                              "tbody",
+                              "tfoot"
+                            ],
+                            "droppable": [
+                              "th",
+                              "td"
+                            ],
+                            "components": [
+                              {
+                                "type": "cell",
+                                "draggable": [
+                                  "tr"
+                                ],
+                                "components": [
+                                  {
+                                    "tagName": "span",
+                                    "type": "text",
+                                    "content": "Auto Medical Payments"
+                                  }
+                                ],
+                                "cellBorders": "",
+                                "shade": "",
+                                "valign": ""
+                              },
+                              {
+                                "type": "cell",
+                                "draggable": [
+                                  "tr"
+                                ],
+                                "classes": [
+                                  "dec-sym"
+                                ],
+                                "components": [
+                                  {
+                                    "type": "data-field",
+                                    "classes": [
+                                      "df"
+                                    ],
+                                    "field": "rating.coverages.medicalPayments.symbols",
+                                    "components": [
+                                      {
+                                        "type": "textnode",
+                                        "content": "{{ rating.coverages.medicalPayments.symbols }}"
+                                      }
+                                    ]
+                                  }
+                                ],
+                                "cellBorders": "",
+                                "shade": "",
+                                "valign": ""
+                              },
+                              {
+                                "type": "cell",
+                                "draggable": [
+                                  "tr"
+                                ],
+                                "components": [
+                                  {
+                                    "type": "data-field",
+                                    "classes": [
+                                      "df"
+                                    ],
+                                    "field": "quote.commercialAuto.medicalPaymentsLimit",
+                                    "format": "dollars",
+                                    "components": [
+                                      {
+                                        "type": "textnode",
+                                        "content": "{{ quote.commercialAuto.medicalPaymentsLimit | dollars }}"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "tagName": "span",
+                                    "type": "text",
+                                    "content": " each insured"
+                                  }
+                                ],
+                                "cellBorders": "",
+                                "shade": "",
+                                "valign": ""
+                              },
+                              {
+                                "type": "cell",
+                                "draggable": [
+                                  "tr"
+                                ],
+                                "classes": [
+                                  "num"
+                                ],
+                                "components": [
+                                  {
+                                    "type": "data-field",
+                                    "classes": [
+                                      "df"
+                                    ],
+                                    "field": "rating.coverages.medicalPayments.premium",
+                                    "format": "dollars",
+                                    "components": [
+                                      {
+                                        "type": "textnode",
+                                        "content": "{{ rating.coverages.medicalPayments.premium | dollars }}"
+                                      }
+                                    ]
+                                  }
+                                ],
+                                "cellBorders": "",
+                                "shade": "",
+                                "valign": ""
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "tagName": "tbody",
+                        "type": "conditional",
+                        "attributes": {
+                          "data-show-if": "rating.coverages.uninsuredMotorists.premium has a value / is not empty"
+                        },
+                        "field": "rating.coverages.uninsuredMotorists.premium",
+                        "components": [
+                          {
+                            "type": "row",
+                            "draggable": [
+                              "thead",
+                              "tbody",
+                              "tfoot"
+                            ],
+                            "droppable": [
+                              "th",
+                              "td"
+                            ],
+                            "components": [
+                              {
+                                "type": "cell",
+                                "draggable": [
+                                  "tr"
+                                ],
+                                "components": [
+                                  {
+                                    "tagName": "span",
+                                    "type": "text",
+                                    "content": "Uninsured Motorists"
+                                  }
+                                ],
+                                "cellBorders": "",
+                                "shade": "",
+                                "valign": ""
+                              },
+                              {
+                                "type": "cell",
+                                "draggable": [
+                                  "tr"
+                                ],
+                                "classes": [
+                                  "dec-sym"
+                                ],
+                                "components": [
+                                  {
+                                    "type": "data-field",
+                                    "classes": [
+                                      "df"
+                                    ],
+                                    "field": "rating.coverages.uninsuredMotorists.symbols",
+                                    "components": [
+                                      {
+                                        "type": "textnode",
+                                        "content": "{{ rating.coverages.uninsuredMotorists.symbols }}"
+                                      }
+                                    ]
+                                  }
+                                ],
+                                "cellBorders": "",
+                                "shade": "",
+                                "valign": ""
+                              },
+                              {
+                                "type": "cell",
+                                "draggable": [
+                                  "tr"
+                                ],
+                                "components": [
+                                  {
+                                    "type": "data-field",
+                                    "classes": [
+                                      "df"
+                                    ],
+                                    "field": "quote.commercialAuto.uninsuredMotoristsCombinedSingleLimit",
+                                    "format": "dollars",
+                                    "components": [
+                                      {
+                                        "type": "textnode",
+                                        "content": "{{ quote.commercialAuto.uninsuredMotoristsCombinedSingleLimit | dollars }}"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "tagName": "span",
+                                    "type": "text",
+                                    "content": " each accident"
+                                  }
+                                ],
+                                "cellBorders": "",
+                                "shade": "",
+                                "valign": ""
+                              },
+                              {
+                                "type": "cell",
+                                "draggable": [
+                                  "tr"
+                                ],
+                                "classes": [
+                                  "num"
+                                ],
+                                "components": [
+                                  {
+                                    "type": "data-field",
+                                    "classes": [
+                                      "df"
+                                    ],
+                                    "field": "rating.coverages.uninsuredMotorists.premium",
+                                    "format": "dollars",
+                                    "components": [
+                                      {
+                                        "type": "textnode",
+                                        "content": "{{ rating.coverages.uninsuredMotorists.premium | dollars }}"
+                                      }
+                                    ]
+                                  }
+                                ],
+                                "cellBorders": "",
+                                "shade": "",
+                                "valign": ""
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "tagName": "tbody",
+                        "type": "conditional",
+                        "attributes": {
+                          "data-show-if": "rating.coverages.comprehensive.premium has a value / is not empty"
+                        },
+                        "field": "rating.coverages.comprehensive.premium",
+                        "components": [
+                          {
+                            "type": "row",
+                            "draggable": [
+                              "thead",
+                              "tbody",
+                              "tfoot"
+                            ],
+                            "droppable": [
+                              "th",
+                              "td"
+                            ],
+                            "components": [
+                              {
+                                "type": "cell",
+                                "draggable": [
+                                  "tr"
+                                ],
+                                "components": [
+                                  {
+                                    "tagName": "span",
+                                    "type": "text",
+                                    "content": "Physical Damage \u2013 Comprehensive"
+                                  }
+                                ],
+                                "cellBorders": "",
+                                "shade": "",
+                                "valign": ""
+                              },
+                              {
+                                "type": "cell",
+                                "draggable": [
+                                  "tr"
+                                ],
+                                "classes": [
+                                  "dec-sym"
+                                ],
+                                "components": [
+                                  {
+                                    "type": "data-field",
+                                    "classes": [
+                                      "df"
+                                    ],
+                                    "field": "rating.coverages.comprehensive.symbols",
+                                    "components": [
+                                      {
+                                        "type": "textnode",
+                                        "content": "{{ rating.coverages.comprehensive.symbols }}"
+                                      }
+                                    ]
+                                  }
+                                ],
+                                "cellBorders": "",
+                                "shade": "",
+                                "valign": ""
+                              },
+                              {
+                                "type": "cell",
+                                "draggable": [
+                                  "tr"
+                                ],
+                                "components": [
+                                  {
+                                    "tagName": "span",
+                                    "type": "text",
+                                    "content": "Actual cash value or cost of repair, whichever is less, minus the deductible shown in ITEM THREE for each covered auto"
+                                  }
+                                ],
+                                "cellBorders": "",
+                                "shade": "",
+                                "valign": ""
+                              },
+                              {
+                                "type": "cell",
+                                "draggable": [
+                                  "tr"
+                                ],
+                                "classes": [
+                                  "num"
+                                ],
+                                "components": [
+                                  {
+                                    "type": "data-field",
+                                    "classes": [
+                                      "df"
+                                    ],
+                                    "field": "rating.coverages.comprehensive.premium",
+                                    "format": "dollars",
+                                    "components": [
+                                      {
+                                        "type": "textnode",
+                                        "content": "{{ rating.coverages.comprehensive.premium | dollars }}"
+                                      }
+                                    ]
+                                  }
+                                ],
+                                "cellBorders": "",
+                                "shade": "",
+                                "valign": ""
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "tagName": "tbody",
+                        "type": "conditional",
+                        "attributes": {
+                          "data-show-if": "rating.coverages.collision.premium has a value / is not empty"
+                        },
+                        "field": "rating.coverages.collision.premium",
+                        "components": [
+                          {
+                            "type": "row",
+                            "draggable": [
+                              "thead",
+                              "tbody",
+                              "tfoot"
+                            ],
+                            "droppable": [
+                              "th",
+                              "td"
+                            ],
+                            "components": [
+                              {
+                                "type": "cell",
+                                "draggable": [
+                                  "tr"
+                                ],
+                                "components": [
+                                  {
+                                    "tagName": "span",
+                                    "type": "text",
+                                    "content": "Physical Damage \u2013 Collision"
+                                  }
+                                ],
+                                "cellBorders": "",
+                                "shade": "",
+                                "valign": ""
+                              },
+                              {
+                                "type": "cell",
+                                "draggable": [
+                                  "tr"
+                                ],
+                                "classes": [
+                                  "dec-sym"
+                                ],
+                                "components": [
+                                  {
+                                    "type": "data-field",
+                                    "classes": [
+                                      "df"
+                                    ],
+                                    "field": "rating.coverages.collision.symbols",
+                                    "components": [
+                                      {
+                                        "type": "textnode",
+                                        "content": "{{ rating.coverages.collision.symbols }}"
+                                      }
+                                    ]
+                                  }
+                                ],
+                                "cellBorders": "",
+                                "shade": "",
+                                "valign": ""
+                              },
+                              {
+                                "type": "cell",
+                                "draggable": [
+                                  "tr"
+                                ],
+                                "components": [
+                                  {
+                                    "tagName": "span",
+                                    "type": "text",
+                                    "content": "Actual cash value or cost of repair, whichever is less, minus the deductible shown in ITEM THREE for each covered auto"
+                                  }
+                                ],
+                                "cellBorders": "",
+                                "shade": "",
+                                "valign": ""
+                              },
+                              {
+                                "type": "cell",
+                                "draggable": [
+                                  "tr"
+                                ],
+                                "classes": [
+                                  "num"
+                                ],
+                                "components": [
+                                  {
+                                    "type": "data-field",
+                                    "classes": [
+                                      "df"
+                                    ],
+                                    "field": "rating.coverages.collision.premium",
+                                    "format": "dollars",
+                                    "components": [
+                                      {
+                                        "type": "textnode",
+                                        "content": "{{ rating.coverages.collision.premium | dollars }}"
+                                      }
+                                    ]
+                                  }
+                                ],
+                                "cellBorders": "",
+                                "shade": "",
+                                "valign": ""
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "tagName": "tbody",
+                        "type": "conditional",
+                        "attributes": {
+                          "data-show-if": "rating.coverages.towingAndLabor.premium has a value / is not empty"
+                        },
+                        "field": "rating.coverages.towingAndLabor.premium",
+                        "components": [
+                          {
+                            "type": "row",
+                            "draggable": [
+                              "thead",
+                              "tbody",
+                              "tfoot"
+                            ],
+                            "droppable": [
+                              "th",
+                              "td"
+                            ],
+                            "components": [
+                              {
+                                "type": "cell",
+                                "draggable": [
+                                  "tr"
+                                ],
+                                "components": [
+                                  {
+                                    "tagName": "span",
+                                    "type": "text",
+                                    "content": "Towing And Labor"
+                                  }
+                                ],
+                                "cellBorders": "",
+                                "shade": "",
+                                "valign": ""
+                              },
+                              {
+                                "type": "cell",
+                                "draggable": [
+                                  "tr"
+                                ],
+                                "classes": [
+                                  "dec-sym"
+                                ],
+                                "components": [
+                                  {
+                                    "type": "data-field",
+                                    "classes": [
+                                      "df"
+                                    ],
+                                    "field": "rating.coverages.towingAndLabor.symbols",
+                                    "components": [
+                                      {
+                                        "type": "textnode",
+                                        "content": "{{ rating.coverages.towingAndLabor.symbols }}"
+                                      }
+                                    ]
+                                  }
+                                ],
+                                "cellBorders": "",
+                                "shade": "",
+                                "valign": ""
+                              },
+                              {
+                                "type": "cell",
+                                "draggable": [
+                                  "tr"
+                                ],
+                                "components": [
+                                  {
+                                    "type": "data-field",
+                                    "classes": [
+                                      "df"
+                                    ],
+                                    "field": "quote.commercialAuto.towingAndLaborLimit",
+                                    "format": "dollars",
+                                    "components": [
+                                      {
+                                        "type": "textnode",
+                                        "content": "{{ quote.commercialAuto.towingAndLaborLimit | dollars }}"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "tagName": "span",
+                                    "type": "text",
+                                    "content": " for each disablement of a private passenger auto"
+                                  }
+                                ],
+                                "cellBorders": "",
+                                "shade": "",
+                                "valign": ""
+                              },
+                              {
+                                "type": "cell",
+                                "draggable": [
+                                  "tr"
+                                ],
+                                "classes": [
+                                  "num"
+                                ],
+                                "components": [
+                                  {
+                                    "type": "data-field",
+                                    "classes": [
+                                      "df"
+                                    ],
+                                    "field": "rating.coverages.towingAndLabor.premium",
+                                    "format": "dollars",
+                                    "components": [
+                                      {
+                                        "type": "textnode",
+                                        "content": "{{ rating.coverages.towingAndLabor.premium | dollars }}"
+                                      }
+                                    ]
+                                  }
+                                ],
+                                "cellBorders": "",
+                                "shade": "",
+                                "valign": ""
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "tagName": "tbody",
+                        "type": "conditional",
+                        "attributes": {
+                          "data-show-if": "rating.coverages.hiredAuto.premium has a value / is not empty"
+                        },
+                        "field": "rating.coverages.hiredAuto.premium",
+                        "components": [
+                          {
+                            "type": "row",
+                            "draggable": [
+                              "thead",
+                              "tbody",
+                              "tfoot"
+                            ],
+                            "droppable": [
+                              "th",
+                              "td"
+                            ],
+                            "components": [
+                              {
+                                "type": "cell",
+                                "draggable": [
+                                  "tr"
+                                ],
+                                "components": [
+                                  {
+                                    "tagName": "span",
+                                    "type": "text",
+                                    "content": "Hired Auto Liability"
+                                  }
+                                ],
+                                "cellBorders": "",
+                                "shade": "",
+                                "valign": ""
+                              },
+                              {
+                                "type": "cell",
+                                "draggable": [
+                                  "tr"
+                                ],
+                                "classes": [
+                                  "dec-sym"
+                                ],
+                                "components": [
+                                  {
+                                    "type": "data-field",
+                                    "classes": [
+                                      "df"
+                                    ],
+                                    "field": "rating.coverages.hiredAuto.symbols",
+                                    "components": [
+                                      {
+                                        "type": "textnode",
+                                        "content": "{{ rating.coverages.hiredAuto.symbols }}"
+                                      }
+                                    ]
+                                  }
+                                ],
+                                "cellBorders": "",
+                                "shade": "",
+                                "valign": ""
+                              },
+                              {
+                                "type": "cell",
+                                "draggable": [
+                                  "tr"
+                                ],
+                                "components": [
+                                  {
+                                    "type": "data-field",
+                                    "classes": [
+                                      "df"
+                                    ],
+                                    "field": "quote.commercialAuto.liabilityLimit",
+                                    "format": "dollars",
+                                    "components": [
+                                      {
+                                        "type": "textnode",
+                                        "content": "{{ quote.commercialAuto.liabilityLimit | dollars }}"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "tagName": "span",
+                                    "type": "text",
+                                    "content": " each accident"
+                                  }
+                                ],
+                                "cellBorders": "",
+                                "shade": "",
+                                "valign": ""
+                              },
+                              {
+                                "type": "cell",
+                                "draggable": [
+                                  "tr"
+                                ],
+                                "classes": [
+                                  "num"
+                                ],
+                                "components": [
+                                  {
+                                    "type": "data-field",
+                                    "classes": [
+                                      "df"
+                                    ],
+                                    "field": "rating.coverages.hiredAuto.premium",
+                                    "format": "dollars",
+                                    "components": [
+                                      {
+                                        "type": "textnode",
+                                        "content": "{{ rating.coverages.hiredAuto.premium | dollars }}"
+                                      }
+                                    ]
+                                  }
+                                ],
+                                "cellBorders": "",
+                                "shade": "",
+                                "valign": ""
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "tagName": "tbody",
+                        "type": "conditional",
+                        "attributes": {
+                          "data-show-if": "rating.coverages.nonOwnedAuto.premium has a value / is not empty"
+                        },
+                        "field": "rating.coverages.nonOwnedAuto.premium",
+                        "components": [
+                          {
+                            "type": "row",
+                            "draggable": [
+                              "thead",
+                              "tbody",
+                              "tfoot"
+                            ],
+                            "droppable": [
+                              "th",
+                              "td"
+                            ],
+                            "components": [
+                              {
+                                "type": "cell",
+                                "draggable": [
+                                  "tr"
+                                ],
+                                "components": [
+                                  {
+                                    "tagName": "span",
+                                    "type": "text",
+                                    "content": "Non-Owned Auto Liability"
+                                  }
+                                ],
+                                "cellBorders": "",
+                                "shade": "",
+                                "valign": ""
+                              },
+                              {
+                                "type": "cell",
+                                "draggable": [
+                                  "tr"
+                                ],
+                                "classes": [
+                                  "dec-sym"
+                                ],
+                                "components": [
+                                  {
+                                    "type": "data-field",
+                                    "classes": [
+                                      "df"
+                                    ],
+                                    "field": "rating.coverages.nonOwnedAuto.symbols",
+                                    "components": [
+                                      {
+                                        "type": "textnode",
+                                        "content": "{{ rating.coverages.nonOwnedAuto.symbols }}"
+                                      }
+                                    ]
+                                  }
+                                ],
+                                "cellBorders": "",
+                                "shade": "",
+                                "valign": ""
+                              },
+                              {
+                                "type": "cell",
+                                "draggable": [
+                                  "tr"
+                                ],
+                                "components": [
+                                  {
+                                    "type": "data-field",
+                                    "classes": [
+                                      "df"
+                                    ],
+                                    "field": "quote.commercialAuto.liabilityLimit",
+                                    "format": "dollars",
+                                    "components": [
+                                      {
+                                        "type": "textnode",
+                                        "content": "{{ quote.commercialAuto.liabilityLimit | dollars }}"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "tagName": "span",
+                                    "type": "text",
+                                    "content": " each accident"
+                                  }
+                                ],
+                                "cellBorders": "",
+                                "shade": "",
+                                "valign": ""
+                              },
+                              {
+                                "type": "cell",
+                                "draggable": [
+                                  "tr"
+                                ],
+                                "classes": [
+                                  "num"
+                                ],
+                                "components": [
+                                  {
+                                    "type": "data-field",
+                                    "classes": [
+                                      "df"
+                                    ],
+                                    "field": "rating.coverages.nonOwnedAuto.premium",
+                                    "format": "dollars",
+                                    "components": [
+                                      {
+                                        "type": "textnode",
+                                        "content": "{{ rating.coverages.nonOwnedAuto.premium | dollars }}"
+                                      }
+                                    ]
+                                  }
+                                ],
+                                "cellBorders": "",
+                                "shade": "",
+                                "valign": ""
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "tbody",
+                        "draggable": [
+                          "table"
+                        ],
+                        "droppable": [
+                          "tr"
+                        ],
+                        "components": [
+                          {
+                            "type": "row",
+                            "draggable": [
+                              "thead",
+                              "tbody",
+                              "tfoot"
+                            ],
+                            "droppable": [
+                              "th",
+                              "td"
+                            ],
+                            "components": [
+                              {
+                                "type": "cell",
+                                "draggable": [
+                                  "tr"
+                                ],
+                                "components": [
+                                  {
+                                    "tagName": "span",
+                                    "type": "text",
+                                    "content": "Premium for endorsements"
+                                  }
+                                ],
+                                "cellBorders": "",
+                                "shade": "",
+                                "valign": ""
+                              },
+                              {
+                                "type": "cell",
+                                "draggable": [
+                                  "tr"
+                                ],
+                                "cellBorders": "",
+                                "shade": "",
+                                "valign": ""
+                              },
+                              {
+                                "type": "cell",
+                                "draggable": [
+                                  "tr"
+                                ],
+                                "cellBorders": "",
+                                "shade": "",
+                                "valign": ""
+                              },
+                              {
+                                "type": "cell",
+                                "draggable": [
+                                  "tr"
+                                ],
+                                "classes": [
+                                  "num"
+                                ],
+                                "components": [
+                                  {
+                                    "type": "data-field",
+                                    "classes": [
+                                      "df"
+                                    ],
+                                    "field": "rating.endorsementsPremium",
+                                    "format": "dollars",
+                                    "components": [
+                                      {
+                                        "type": "textnode",
+                                        "content": "{{ rating.endorsementsPremium | dollars }}"
+                                      }
+                                    ]
+                                  }
+                                ],
+                                "cellBorders": "",
+                                "shade": "",
+                                "valign": ""
+                              }
+                            ]
+                          },
+                          {
+                            "type": "row",
+                            "draggable": [
+                              "thead",
+                              "tbody",
+                              "tfoot"
+                            ],
+                            "droppable": [
+                              "th",
+                              "td"
+                            ],
+                            "classes": [
+                              "dec-total"
+                            ],
+                            "components": [
+                              {
+                                "type": "cell",
+                                "draggable": [
+                                  "tr"
+                                ],
+                                "components": [
+                                  {
+                                    "tagName": "span",
+                                    "type": "text",
+                                    "content": "Total estimated premium"
+                                  }
+                                ],
+                                "cellBorders": "",
+                                "shade": "",
+                                "valign": ""
+                              },
+                              {
+                                "type": "cell",
+                                "draggable": [
+                                  "tr"
+                                ],
+                                "cellBorders": "",
+                                "shade": "",
+                                "valign": ""
+                              },
+                              {
+                                "type": "cell",
+                                "draggable": [
+                                  "tr"
+                                ],
+                                "cellBorders": "",
+                                "shade": "",
+                                "valign": ""
+                              },
+                              {
+                                "type": "cell",
+                                "draggable": [
+                                  "tr"
+                                ],
+                                "classes": [
+                                  "num"
+                                ],
+                                "components": [
+                                  {
+                                    "type": "data-field",
+                                    "classes": [
+                                      "df"
+                                    ],
+                                    "field": "rating.totalPremium",
+                                    "format": "dollars",
+                                    "components": [
+                                      {
+                                        "type": "textnode",
+                                        "content": "{{ rating.totalPremium | dollars }}"
+                                      }
+                                    ]
+                                  }
+                                ],
+                                "cellBorders": "",
+                                "shade": "",
+                                "valign": ""
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ],
+                    "borders": ""
+                  },
+                  {
+                    "tagName": "h2",
+                    "type": "text",
+                    "content": "Item Three \u2013 Schedule Of Covered Autos You Own",
+                    "classes": [
+                      "dec-item"
+                    ]
+                  },
+                  {
+                    "type": "data-table",
+                    "droppable": [
+                      "tbody",
+                      "thead",
+                      "tfoot"
+                    ],
+                    "classes": [
+                      "dec-list"
+                    ],
+                    "collection": "autos",
+                    "alias": "auto",
+                    "components": [
+                      {
+                        "type": "thead",
+                        "draggable": [
+                          "table"
+                        ],
+                        "droppable": [
+                          "tr"
+                        ],
+                        "components": [
+                          {
+                            "type": "row",
+                            "draggable": [
+                              "thead",
+                              "tbody",
+                              "tfoot"
+                            ],
+                            "droppable": [
+                              "th",
+                              "td"
+                            ],
+                            "components": [
+                              {
+                                "tagName": "th",
+                                "type": "cell",
+                                "draggable": [
+                                  "tr"
+                                ],
+                                "components": [
+                                  {
+                                    "tagName": "span",
+                                    "type": "text",
+                                    "content": "Auto"
+                                  }
+                                ],
+                                "cellBorders": "",
+                                "shade": "",
+                                "valign": ""
+                              },
+                              {
+                                "tagName": "th",
+                                "type": "cell",
+                                "draggable": [
+                                  "tr"
+                                ],
+                                "components": [
+                                  {
+                                    "tagName": "span",
+                                    "type": "text",
+                                    "content": "Year / Make / Model"
+                                  }
+                                ],
+                                "cellBorders": "",
+                                "shade": "",
+                                "valign": ""
+                              },
+                              {
+                                "tagName": "th",
+                                "type": "cell",
+                                "draggable": [
+                                  "tr"
+                                ],
+                                "components": [
+                                  {
+                                    "tagName": "span",
+                                    "type": "text",
+                                    "content": "VIN"
+                                  }
+                                ],
+                                "cellBorders": "",
+                                "shade": "",
+                                "valign": ""
+                              },
+                              {
+                                "tagName": "th",
+                                "type": "cell",
+                                "draggable": [
+                                  "tr"
+                                ],
+                                "components": [
+                                  {
+                                    "tagName": "span",
+                                    "type": "text",
+                                    "content": "Class"
+                                  }
+                                ],
+                                "cellBorders": "",
+                                "shade": "",
+                                "valign": ""
+                              },
+                              {
+                                "tagName": "th",
+                                "type": "cell",
+                                "draggable": [
+                                  "tr"
+                                ],
+                                "components": [
+                                  {
+                                    "tagName": "span",
+                                    "type": "text",
+                                    "content": "Garaged At"
+                                  }
+                                ],
+                                "cellBorders": "",
+                                "shade": "",
+                                "valign": ""
+                              },
+                              {
+                                "tagName": "th",
+                                "type": "cell",
+                                "draggable": [
+                                  "tr"
+                                ],
+                                "classes": [
+                                  "num"
+                                ],
+                                "components": [
+                                  {
+                                    "tagName": "span",
+                                    "type": "text",
+                                    "content": "Comp. Ded."
+                                  }
+                                ],
+                                "cellBorders": "",
+                                "shade": "",
+                                "valign": ""
+                              },
+                              {
+                                "tagName": "th",
+                                "type": "cell",
+                                "draggable": [
+                                  "tr"
+                                ],
+                                "classes": [
+                                  "num"
+                                ],
+                                "components": [
+                                  {
+                                    "tagName": "span",
+                                    "type": "text",
+                                    "content": "Coll. Ded."
+                                  }
+                                ],
+                                "cellBorders": "",
+                                "shade": "",
+                                "valign": ""
+                              },
+                              {
+                                "tagName": "th",
+                                "type": "cell",
+                                "draggable": [
+                                  "tr"
+                                ],
+                                "classes": [
+                                  "num"
+                                ],
+                                "components": [
+                                  {
+                                    "tagName": "span",
+                                    "type": "text",
+                                    "content": "Premium"
+                                  }
+                                ],
+                                "cellBorders": "",
+                                "shade": "",
+                                "valign": ""
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "tbody",
+                        "draggable": [
+                          "table"
+                        ],
+                        "droppable": [
+                          "tr"
+                        ],
+                        "components": [
+                          {
+                            "type": "repeat-row",
+                            "droppable": [
+                              "th",
+                              "td"
+                            ],
+                            "attributes": {
+                              "data-repeat": "auto in autos"
+                            },
+                            "components": [
+                              {
+                                "type": "cell",
+                                "draggable": [
+                                  "tr"
+                                ],
+                                "components": [
+                                  {
+                                    "type": "data-field",
+                                    "classes": [
+                                      "df"
+                                    ],
+                                    "field": "auto.number",
+                                    "components": [
+                                      {
+                                        "type": "textnode",
+                                        "content": "{{ auto.number }}"
+                                      }
+                                    ]
+                                  }
+                                ],
+                                "cellBorders": "",
+                                "shade": "",
+                                "valign": ""
+                              },
+                              {
+                                "type": "cell",
+                                "draggable": [
+                                  "tr"
+                                ],
+                                "components": [
+                                  {
+                                    "type": "data-field",
+                                    "classes": [
+                                      "df"
+                                    ],
+                                    "field": "auto.vehicle.year",
+                                    "components": [
+                                      {
+                                        "type": "textnode",
+                                        "content": "{{ auto.vehicle.year }}"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "tagName": "span",
+                                    "type": "text",
+                                    "content": " "
+                                  },
+                                  {
+                                    "type": "data-field",
+                                    "classes": [
+                                      "df"
+                                    ],
+                                    "field": "auto.vehicle.make",
+                                    "components": [
+                                      {
+                                        "type": "textnode",
+                                        "content": "{{ auto.vehicle.make }}"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "tagName": "span",
+                                    "type": "text",
+                                    "content": " "
+                                  },
+                                  {
+                                    "type": "data-field",
+                                    "classes": [
+                                      "df"
+                                    ],
+                                    "field": "auto.vehicle.model",
+                                    "components": [
+                                      {
+                                        "type": "textnode",
+                                        "content": "{{ auto.vehicle.model }}"
+                                      }
+                                    ]
+                                  }
+                                ],
+                                "cellBorders": "",
+                                "shade": "",
+                                "valign": ""
+                              },
+                              {
+                                "type": "cell",
+                                "draggable": [
+                                  "tr"
+                                ],
+                                "components": [
+                                  {
+                                    "type": "data-field",
+                                    "classes": [
+                                      "df"
+                                    ],
+                                    "field": "auto.vehicle.vin",
+                                    "ifEmpty": "Not provided",
+                                    "components": [
+                                      {
+                                        "type": "textnode",
+                                        "content": "{{ auto.vehicle.vin | default: \u0022Not provided\u0022 }}"
+                                      }
+                                    ]
+                                  }
+                                ],
+                                "cellBorders": "",
+                                "shade": "",
+                                "valign": ""
+                              },
+                              {
+                                "type": "cell",
+                                "draggable": [
+                                  "tr"
+                                ],
+                                "components": [
+                                  {
+                                    "type": "data-field",
+                                    "classes": [
+                                      "df"
+                                    ],
+                                    "field": "auto.vehicle.classCode",
+                                    "components": [
+                                      {
+                                        "type": "textnode",
+                                        "content": "{{ auto.vehicle.classCode }}"
+                                      }
+                                    ]
+                                  }
+                                ],
+                                "cellBorders": "",
+                                "shade": "",
+                                "valign": ""
+                              },
+                              {
+                                "type": "cell",
+                                "draggable": [
+                                  "tr"
+                                ],
+                                "components": [
+                                  {
+                                    "type": "data-field",
+                                    "classes": [
+                                      "df"
+                                    ],
+                                    "field": "auto.garaging.city",
+                                    "components": [
+                                      {
+                                        "type": "textnode",
+                                        "content": "{{ auto.garaging.city }}"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "tagName": "span",
+                                    "type": "text",
+                                    "content": ", "
+                                  },
+                                  {
+                                    "type": "data-field",
+                                    "classes": [
+                                      "df"
+                                    ],
+                                    "field": "auto.garaging.state",
+                                    "components": [
+                                      {
+                                        "type": "textnode",
+                                        "content": "{{ auto.garaging.state }}"
+                                      }
+                                    ]
+                                  }
+                                ],
+                                "cellBorders": "",
+                                "shade": "",
+                                "valign": ""
+                              },
+                              {
+                                "type": "cell",
+                                "draggable": [
+                                  "tr"
+                                ],
+                                "classes": [
+                                  "num"
+                                ],
+                                "components": [
+                                  {
+                                    "type": "data-field",
+                                    "classes": [
+                                      "df"
+                                    ],
+                                    "field": "auto.vehicle.comprehensiveDeductible",
+                                    "format": "dollars",
+                                    "components": [
+                                      {
+                                        "type": "textnode",
+                                        "content": "{{ auto.vehicle.comprehensiveDeductible | dollars }}"
+                                      }
+                                    ]
+                                  }
+                                ],
+                                "cellBorders": "",
+                                "shade": "",
+                                "valign": ""
+                              },
+                              {
+                                "type": "cell",
+                                "draggable": [
+                                  "tr"
+                                ],
+                                "classes": [
+                                  "num"
+                                ],
+                                "components": [
+                                  {
+                                    "type": "data-field",
+                                    "classes": [
+                                      "df"
+                                    ],
+                                    "field": "auto.vehicle.collisionDeductible",
+                                    "format": "dollars",
+                                    "components": [
+                                      {
+                                        "type": "textnode",
+                                        "content": "{{ auto.vehicle.collisionDeductible | dollars }}"
+                                      }
+                                    ]
+                                  }
+                                ],
+                                "cellBorders": "",
+                                "shade": "",
+                                "valign": ""
+                              },
+                              {
+                                "type": "cell",
+                                "draggable": [
+                                  "tr"
+                                ],
+                                "classes": [
+                                  "num"
+                                ],
+                                "components": [
+                                  {
+                                    "type": "data-field",
+                                    "classes": [
+                                      "df"
+                                    ],
+                                    "field": "auto.premiums.total",
+                                    "format": "dollars",
+                                    "components": [
+                                      {
+                                        "type": "textnode",
+                                        "content": "{{ auto.premiums.total | dollars }}"
+                                      }
+                                    ]
+                                  }
+                                ],
+                                "cellBorders": "",
+                                "shade": "",
+                                "valign": ""
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ],
+                    "tableStyle": ""
+                  },
+                  {
+                    "tagName": "h2",
+                    "type": "text",
+                    "content": "Forms And Endorsements Attached At Inception",
+                    "classes": [
+                      "dec-item"
+                    ]
+                  },
+                  {
+                    "type": "data-table",
+                    "droppable": [
+                      "tbody",
+                      "thead",
+                      "tfoot"
+                    ],
+                    "classes": [
+                      "dec-list"
+                    ],
+                    "collection": "forms",
+                    "alias": "form",
+                    "components": [
+                      {
+                        "type": "thead",
+                        "draggable": [
+                          "table"
+                        ],
+                        "droppable": [
+                          "tr"
+                        ],
+                        "components": [
+                          {
+                            "type": "row",
+                            "draggable": [
+                              "thead",
+                              "tbody",
+                              "tfoot"
+                            ],
+                            "droppable": [
+                              "th",
+                              "td"
+                            ],
+                            "components": [
+                              {
+                                "tagName": "th",
+                                "type": "cell",
+                                "draggable": [
+                                  "tr"
+                                ],
+                                "components": [
+                                  {
+                                    "tagName": "span",
+                                    "type": "text",
+                                    "content": "Form"
+                                  }
+                                ],
+                                "cellBorders": "",
+                                "shade": "",
+                                "valign": ""
+                              },
+                              {
+                                "tagName": "th",
+                                "type": "cell",
+                                "draggable": [
+                                  "tr"
+                                ],
+                                "components": [
+                                  {
+                                    "tagName": "span",
+                                    "type": "text",
+                                    "content": "Edition"
+                                  }
+                                ],
+                                "cellBorders": "",
+                                "shade": "",
+                                "valign": ""
+                              },
+                              {
+                                "tagName": "th",
+                                "type": "cell",
+                                "draggable": [
+                                  "tr"
+                                ],
+                                "components": [
+                                  {
+                                    "tagName": "span",
+                                    "type": "text",
+                                    "content": "Title"
+                                  }
+                                ],
+                                "cellBorders": "",
+                                "shade": "",
+                                "valign": ""
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "tbody",
+                        "draggable": [
+                          "table"
+                        ],
+                        "droppable": [
+                          "tr"
+                        ],
+                        "components": [
+                          {
+                            "type": "repeat-row",
+                            "droppable": [
+                              "th",
+                              "td"
+                            ],
+                            "attributes": {
+                              "data-repeat": "form in forms"
+                            },
+                            "components": [
+                              {
+                                "type": "cell",
+                                "draggable": [
+                                  "tr"
+                                ],
+                                "components": [
+                                  {
+                                    "type": "data-field",
+                                    "classes": [
+                                      "df"
+                                    ],
+                                    "field": "form.number",
+                                    "components": [
+                                      {
+                                        "type": "textnode",
+                                        "content": "{{ form.number }}"
+                                      }
+                                    ]
+                                  }
+                                ],
+                                "cellBorders": "",
+                                "shade": "",
+                                "valign": ""
+                              },
+                              {
+                                "type": "cell",
+                                "draggable": [
+                                  "tr"
+                                ],
+                                "components": [
+                                  {
+                                    "type": "data-field",
+                                    "classes": [
+                                      "df"
+                                    ],
+                                    "field": "form.edition",
+                                    "components": [
+                                      {
+                                        "type": "textnode",
+                                        "content": "{{ form.edition }}"
+                                      }
+                                    ]
+                                  }
+                                ],
+                                "cellBorders": "",
+                                "shade": "",
+                                "valign": ""
+                              },
+                              {
+                                "type": "cell",
+                                "draggable": [
+                                  "tr"
+                                ],
+                                "components": [
+                                  {
+                                    "type": "data-field",
+                                    "classes": [
+                                      "df"
+                                    ],
+                                    "field": "form.title",
+                                    "components": [
+                                      {
+                                        "type": "textnode",
+                                        "content": "{{ form.title }}"
+                                      }
+                                    ]
+                                  }
+                                ],
+                                "cellBorders": "",
+                                "shade": "",
+                                "valign": ""
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ],
+                    "tableStyle": ""
+                  },
+                  {
+                    "tagName": "p",
+                    "type": "text",
+                    "content": "These declarations, together with the Common Policy Conditions, the coverage form(s) and the forms and endorsements listed above, complete the above numbered policy.",
+                    "classes": [
+                      "dec-note",
+                      "dec-closing"
+                    ]
+                  }
+                ],
+                "head": {
+                  "type": "head"
+                },
+                "docEl": {
+                  "tagName": "html"
+                }
+              },
+              "id": "pTtIFUUUQfVBUru6"
+            }
+          ],
+          "type": "main",
+          "id": "cIOzXE6xwgrhMRSD"
+        }
+      ],
+      "symbols": []
+    },
+    "html": "\u003Cbody\u003E\u003Cdiv class=\u0022dec-head\u0022\u003E\u003Cdiv class=\u0022dec-carrier\u0022\u003E\u003Cdiv class=\u0022dec-carrier-name\u0022\u003E\u003Cspan class=\u0022df\u0022\u003E{{ carrier.name }}\u003C/span\u003E\u003C/div\u003E\u003Cdiv\u003E\u003Cspan class=\u0022df\u0022\u003E{{ carrier.address.street }}\u003C/span\u003E\u003Cbr/\u003E\u003Cspan class=\u0022df\u0022\u003E{{ carrier.address.city }}\u003C/span\u003E\u003Cspan\u003E, \u003C/span\u003E\u003Cspan class=\u0022df\u0022\u003E{{ carrier.address.state }}\u003C/span\u003E\u003Cspan\u003E \u003C/span\u003E\u003Cspan class=\u0022df\u0022\u003E{{ carrier.address.zip }}\u003C/span\u003E\u003C/div\u003E\u003C/div\u003E\u003Cdiv class=\u0022dec-policyno\u0022\u003E\u003Cdiv class=\u0022dec-label\u0022\u003EPolicy No.\u003C/div\u003E\u003Cdiv class=\u0022dec-policyno-value\u0022\u003E\u003Cspan class=\u0022df\u0022\u003E{{ policy.displayNumber }}\u003C/span\u003E\u003C/div\u003E\u003C/div\u003E\u003C/div\u003E\u003Ch1 class=\u0022dec-title\u0022\u003EBusiness Auto Declarations\u003C/h1\u003E\u003Cdiv class=\u0022dec-sub\u0022\u003E\u003Cspan class=\u0022df\u0022\u003E{{ policy.transaction }}\u003C/span\u003E\u003Cspan\u003E \u2022 Issued \u003C/span\u003E\u003Cspan class=\u0022df\u0022\u003E{{ policy.issueDate | shortdate }}\u003C/span\u003E\u003C/div\u003E\u003Ch2 class=\u0022dec-item\u0022\u003EItem One \u2013 Named Insured And Policy Period\u003C/h2\u003E\u003Ctable class=\u0022dec-grid\u0022\u003E\u003Ctbody\u003E\u003Ctr\u003E\u003Cth\u003E\u003Cspan\u003ENamed Insured\u003C/span\u003E\u003C/th\u003E\u003Ctd\u003E\u003Cspan class=\u0022df\u0022\u003E{{ quote.namedInsured.name }}\u003C/span\u003E\u003C/td\u003E\u003Cth\u003E\u003Cspan\u003EPolicy Period\u003C/span\u003E\u003C/th\u003E\u003Ctd\u003E\u003Cspan\u003EFrom \u003C/span\u003E\u003Cspan class=\u0022df\u0022\u003E{{ quote.effectiveDate | shortdate }}\u003C/span\u003E\u003Cspan\u003E to \u003C/span\u003E\u003Cspan class=\u0022df\u0022\u003E{{ quote.expirationDate | shortdate }}\u003C/span\u003E\u003Cspan\u003E at 12:01 A.M. standard time at the address of the Named Insured\u003C/span\u003E\u003C/td\u003E\u003C/tr\u003E\u003Ctr\u003E\u003Cth\u003E\u003Cspan\u003EMailing Address\u003C/span\u003E\u003C/th\u003E\u003Ctd\u003E\u003Cspan class=\u0022df\u0022\u003E{{ quote.namedInsured.address.street }}\u003C/span\u003E\u003Cbr/\u003E\u003Cspan class=\u0022df\u0022\u003E{{ quote.namedInsured.address.city }}\u003C/span\u003E\u003Cspan\u003E, \u003C/span\u003E\u003Cspan class=\u0022df\u0022\u003E{{ quote.namedInsured.address.state }}\u003C/span\u003E\u003Cspan\u003E \u003C/span\u003E\u003Cspan class=\u0022df\u0022\u003E{{ quote.namedInsured.address.zip }}\u003C/span\u003E\u003C/td\u003E\u003Cth\u003E\u003Cspan\u003EForm Of Business\u003C/span\u003E\u003C/th\u003E\u003Ctd\u003E\u003Cspan class=\u0022df\u0022\u003E{{ quote.namedInsured.entityType | upcase }}\u003C/span\u003E\u003C/td\u003E\u003C/tr\u003E\u003Ctr\u003E\u003Cth\u003E\u003Cspan\u003EAgent\u003C/span\u003E\u003C/th\u003E\u003Ctd\u003E\u003Cspan class=\u0022df\u0022\u003E{{ agency.name }}\u003C/span\u003E\u003Cbr/\u003E\u003Cspan class=\u0022df\u0022\u003E{{ agency.address.street }}\u003C/span\u003E\u003Cbr/\u003E\u003Cspan class=\u0022df\u0022\u003E{{ agency.address.city }}\u003C/span\u003E\u003Cspan\u003E, \u003C/span\u003E\u003Cspan class=\u0022df\u0022\u003E{{ agency.address.state }}\u003C/span\u003E\u003Cspan\u003E \u003C/span\u003E\u003Cspan class=\u0022df\u0022\u003E{{ agency.address.zip }}\u003C/span\u003E\u003Cbr/\u003E\u003Cspan class=\u0022df\u0022\u003E{{ agency.phone }}\u003C/span\u003E\u003C/td\u003E\u003Cth\u003E\u003Cspan\u003EAgent Code\u003C/span\u003E\u003C/th\u003E\u003Ctd\u003E\u003Cspan class=\u0022df\u0022\u003E{{ agency.code }}\u003C/span\u003E\u003Cspan\u003E / \u003C/span\u003E\u003Cspan class=\u0022df\u0022\u003E{{ agency.agentCode }}\u003C/span\u003E\u003C/td\u003E\u003C/tr\u003E\u003C/tbody\u003E\u003C/table\u003E\u003Cdiv data-show-if=\u0022quote.namedInsured.additionalInsureds has a value / is not empty\u0022 class=\u0022dec-addl\u0022\u003E{% if quote.namedInsured.additionalInsureds != blank %}\u003Cdiv class=\u0022dec-label\u0022\u003EAdditional Named Insureds\u003C/div\u003E\u003Cul data-repeat=\u0022additionalInsured in quote.namedInsured.additionalInsureds\u0022 class=\u0022dec-addl-list\u0022\u003E{% for additionalInsured in quote.namedInsured.additionalInsureds %}\u003Cli\u003E\u003Cspan class=\u0022df\u0022\u003E{{ additionalInsured.name }}\u003C/span\u003E\u003C/li\u003E{% endfor %}\u003C/ul\u003E{% endif %}\u003C/div\u003E\u003Ch2 class=\u0022dec-item\u0022\u003EItem Two \u2013 Schedule Of Coverages And Covered Autos\u003C/h2\u003E\u003Cp class=\u0022dec-note\u0022\u003EThis policy provides only those coverages where a charge is shown in the premium column below. Each of these coverages applies only to those \u0022autos\u0022 shown as covered \u0022autos\u0022 by the symbols from the Covered Autos section of the Business Auto Coverage Form.\u003C/p\u003E\u003Ctable class=\u0022dec-cov\u0022\u003E\u003Cthead\u003E\u003Ctr\u003E\u003Cth\u003E\u003Cspan\u003ECoverages\u003C/span\u003E\u003C/th\u003E\u003Cth class=\u0022dec-sym\u0022\u003E\u003Cspan\u003ECovered Autos\u003C/span\u003E\u003C/th\u003E\u003Cth\u003E\u003Cspan\u003ELimit \u2013 the most we will pay for any one accident or loss\u003C/span\u003E\u003C/th\u003E\u003Cth class=\u0022num\u0022\u003E\u003Cspan\u003EPremium\u003C/span\u003E\u003C/th\u003E\u003C/tr\u003E\u003C/thead\u003E\u003Ctbody data-show-if=\u0022rating.coverages.liability.premium has a value / is not empty\u0022\u003E{% if rating.coverages.liability.premium != blank %}\u003Ctr\u003E\u003Ctd\u003E\u003Cspan\u003ECovered Autos Liability\u003C/span\u003E\u003C/td\u003E\u003Ctd class=\u0022dec-sym\u0022\u003E\u003Cspan class=\u0022df\u0022\u003E{{ rating.coverages.liability.symbols }}\u003C/span\u003E\u003C/td\u003E\u003Ctd\u003E\u003Cspan class=\u0022df\u0022\u003E{{ quote.commercialAuto.liabilityLimit | dollars }}\u003C/span\u003E\u003Cspan\u003E each accident\u003C/span\u003E\u003C/td\u003E\u003Ctd class=\u0022num\u0022\u003E\u003Cspan class=\u0022df\u0022\u003E{{ rating.coverages.liability.premium | dollars }}\u003C/span\u003E\u003C/td\u003E\u003C/tr\u003E{% endif %}\u003C/tbody\u003E\u003Ctbody data-show-if=\u0022rating.coverages.medicalPayments.premium has a value / is not empty\u0022\u003E{% if rating.coverages.medicalPayments.premium != blank %}\u003Ctr\u003E\u003Ctd\u003E\u003Cspan\u003EAuto Medical Payments\u003C/span\u003E\u003C/td\u003E\u003Ctd class=\u0022dec-sym\u0022\u003E\u003Cspan class=\u0022df\u0022\u003E{{ rating.coverages.medicalPayments.symbols }}\u003C/span\u003E\u003C/td\u003E\u003Ctd\u003E\u003Cspan class=\u0022df\u0022\u003E{{ quote.commercialAuto.medicalPaymentsLimit | dollars }}\u003C/span\u003E\u003Cspan\u003E each insured\u003C/span\u003E\u003C/td\u003E\u003Ctd class=\u0022num\u0022\u003E\u003Cspan class=\u0022df\u0022\u003E{{ rating.coverages.medicalPayments.premium | dollars }}\u003C/span\u003E\u003C/td\u003E\u003C/tr\u003E{% endif %}\u003C/tbody\u003E\u003Ctbody data-show-if=\u0022rating.coverages.uninsuredMotorists.premium has a value / is not empty\u0022\u003E{% if rating.coverages.uninsuredMotorists.premium != blank %}\u003Ctr\u003E\u003Ctd\u003E\u003Cspan\u003EUninsured Motorists\u003C/span\u003E\u003C/td\u003E\u003Ctd class=\u0022dec-sym\u0022\u003E\u003Cspan class=\u0022df\u0022\u003E{{ rating.coverages.uninsuredMotorists.symbols }}\u003C/span\u003E\u003C/td\u003E\u003Ctd\u003E\u003Cspan class=\u0022df\u0022\u003E{{ quote.commercialAuto.uninsuredMotoristsCombinedSingleLimit | dollars }}\u003C/span\u003E\u003Cspan\u003E each accident\u003C/span\u003E\u003C/td\u003E\u003Ctd class=\u0022num\u0022\u003E\u003Cspan class=\u0022df\u0022\u003E{{ rating.coverages.uninsuredMotorists.premium | dollars }}\u003C/span\u003E\u003C/td\u003E\u003C/tr\u003E{% endif %}\u003C/tbody\u003E\u003Ctbody data-show-if=\u0022rating.coverages.comprehensive.premium has a value / is not empty\u0022\u003E{% if rating.coverages.comprehensive.premium != blank %}\u003Ctr\u003E\u003Ctd\u003E\u003Cspan\u003EPhysical Damage \u2013 Comprehensive\u003C/span\u003E\u003C/td\u003E\u003Ctd class=\u0022dec-sym\u0022\u003E\u003Cspan class=\u0022df\u0022\u003E{{ rating.coverages.comprehensive.symbols }}\u003C/span\u003E\u003C/td\u003E\u003Ctd\u003E\u003Cspan\u003EActual cash value or cost of repair, whichever is less, minus the deductible shown in ITEM THREE for each covered auto\u003C/span\u003E\u003C/td\u003E\u003Ctd class=\u0022num\u0022\u003E\u003Cspan class=\u0022df\u0022\u003E{{ rating.coverages.comprehensive.premium | dollars }}\u003C/span\u003E\u003C/td\u003E\u003C/tr\u003E{% endif %}\u003C/tbody\u003E\u003Ctbody data-show-if=\u0022rating.coverages.collision.premium has a value / is not empty\u0022\u003E{% if rating.coverages.collision.premium != blank %}\u003Ctr\u003E\u003Ctd\u003E\u003Cspan\u003EPhysical Damage \u2013 Collision\u003C/span\u003E\u003C/td\u003E\u003Ctd class=\u0022dec-sym\u0022\u003E\u003Cspan class=\u0022df\u0022\u003E{{ rating.coverages.collision.symbols }}\u003C/span\u003E\u003C/td\u003E\u003Ctd\u003E\u003Cspan\u003EActual cash value or cost of repair, whichever is less, minus the deductible shown in ITEM THREE for each covered auto\u003C/span\u003E\u003C/td\u003E\u003Ctd class=\u0022num\u0022\u003E\u003Cspan class=\u0022df\u0022\u003E{{ rating.coverages.collision.premium | dollars }}\u003C/span\u003E\u003C/td\u003E\u003C/tr\u003E{% endif %}\u003C/tbody\u003E\u003Ctbody data-show-if=\u0022rating.coverages.towingAndLabor.premium has a value / is not empty\u0022\u003E{% if rating.coverages.towingAndLabor.premium != blank %}\u003Ctr\u003E\u003Ctd\u003E\u003Cspan\u003ETowing And Labor\u003C/span\u003E\u003C/td\u003E\u003Ctd class=\u0022dec-sym\u0022\u003E\u003Cspan class=\u0022df\u0022\u003E{{ rating.coverages.towingAndLabor.symbols }}\u003C/span\u003E\u003C/td\u003E\u003Ctd\u003E\u003Cspan class=\u0022df\u0022\u003E{{ quote.commercialAuto.towingAndLaborLimit | dollars }}\u003C/span\u003E\u003Cspan\u003E for each disablement of a private passenger auto\u003C/span\u003E\u003C/td\u003E\u003Ctd class=\u0022num\u0022\u003E\u003Cspan class=\u0022df\u0022\u003E{{ rating.coverages.towingAndLabor.premium | dollars }}\u003C/span\u003E\u003C/td\u003E\u003C/tr\u003E{% endif %}\u003C/tbody\u003E\u003Ctbody data-show-if=\u0022rating.coverages.hiredAuto.premium has a value / is not empty\u0022\u003E{% if rating.coverages.hiredAuto.premium != blank %}\u003Ctr\u003E\u003Ctd\u003E\u003Cspan\u003EHired Auto Liability\u003C/span\u003E\u003C/td\u003E\u003Ctd class=\u0022dec-sym\u0022\u003E\u003Cspan class=\u0022df\u0022\u003E{{ rating.coverages.hiredAuto.symbols }}\u003C/span\u003E\u003C/td\u003E\u003Ctd\u003E\u003Cspan class=\u0022df\u0022\u003E{{ quote.commercialAuto.liabilityLimit | dollars }}\u003C/span\u003E\u003Cspan\u003E each accident\u003C/span\u003E\u003C/td\u003E\u003Ctd class=\u0022num\u0022\u003E\u003Cspan class=\u0022df\u0022\u003E{{ rating.coverages.hiredAuto.premium | dollars }}\u003C/span\u003E\u003C/td\u003E\u003C/tr\u003E{% endif %}\u003C/tbody\u003E\u003Ctbody data-show-if=\u0022rating.coverages.nonOwnedAuto.premium has a value / is not empty\u0022\u003E{% if rating.coverages.nonOwnedAuto.premium != blank %}\u003Ctr\u003E\u003Ctd\u003E\u003Cspan\u003ENon-Owned Auto Liability\u003C/span\u003E\u003C/td\u003E\u003Ctd class=\u0022dec-sym\u0022\u003E\u003Cspan class=\u0022df\u0022\u003E{{ rating.coverages.nonOwnedAuto.symbols }}\u003C/span\u003E\u003C/td\u003E\u003Ctd\u003E\u003Cspan class=\u0022df\u0022\u003E{{ quote.commercialAuto.liabilityLimit | dollars }}\u003C/span\u003E\u003Cspan\u003E each accident\u003C/span\u003E\u003C/td\u003E\u003Ctd class=\u0022num\u0022\u003E\u003Cspan class=\u0022df\u0022\u003E{{ rating.coverages.nonOwnedAuto.premium | dollars }}\u003C/span\u003E\u003C/td\u003E\u003C/tr\u003E{% endif %}\u003C/tbody\u003E\u003Ctbody\u003E\u003Ctr\u003E\u003Ctd\u003E\u003Cspan\u003EPremium for endorsements\u003C/span\u003E\u003C/td\u003E\u003Ctd\u003E\u003C/td\u003E\u003Ctd\u003E\u003C/td\u003E\u003Ctd class=\u0022num\u0022\u003E\u003Cspan class=\u0022df\u0022\u003E{{ rating.endorsementsPremium | dollars }}\u003C/span\u003E\u003C/td\u003E\u003C/tr\u003E\u003Ctr class=\u0022dec-total\u0022\u003E\u003Ctd\u003E\u003Cspan\u003ETotal estimated premium\u003C/span\u003E\u003C/td\u003E\u003Ctd\u003E\u003C/td\u003E\u003Ctd\u003E\u003C/td\u003E\u003Ctd class=\u0022num\u0022\u003E\u003Cspan class=\u0022df\u0022\u003E{{ rating.totalPremium | dollars }}\u003C/span\u003E\u003C/td\u003E\u003C/tr\u003E\u003C/tbody\u003E\u003C/table\u003E\u003Ch2 class=\u0022dec-item\u0022\u003EItem Three \u2013 Schedule Of Covered Autos You Own\u003C/h2\u003E\u003Ctable class=\u0022dec-list\u0022\u003E\u003Cthead\u003E\u003Ctr\u003E\u003Cth\u003E\u003Cspan\u003EAuto\u003C/span\u003E\u003C/th\u003E\u003Cth\u003E\u003Cspan\u003EYear / Make / Model\u003C/span\u003E\u003C/th\u003E\u003Cth\u003E\u003Cspan\u003EVIN\u003C/span\u003E\u003C/th\u003E\u003Cth\u003E\u003Cspan\u003EClass\u003C/span\u003E\u003C/th\u003E\u003Cth\u003E\u003Cspan\u003EGaraged At\u003C/span\u003E\u003C/th\u003E\u003Cth class=\u0022num\u0022\u003E\u003Cspan\u003EComp. Ded.\u003C/span\u003E\u003C/th\u003E\u003Cth class=\u0022num\u0022\u003E\u003Cspan\u003EColl. Ded.\u003C/span\u003E\u003C/th\u003E\u003Cth class=\u0022num\u0022\u003E\u003Cspan\u003EPremium\u003C/span\u003E\u003C/th\u003E\u003C/tr\u003E\u003C/thead\u003E\u003Ctbody\u003E{% for auto in autos %}\u003Ctr data-repeat=\u0022auto in autos\u0022\u003E\u003Ctd\u003E\u003Cspan class=\u0022df\u0022\u003E{{ auto.number }}\u003C/span\u003E\u003C/td\u003E\u003Ctd\u003E\u003Cspan class=\u0022df\u0022\u003E{{ auto.vehicle.year }}\u003C/span\u003E\u003Cspan\u003E \u003C/span\u003E\u003Cspan class=\u0022df\u0022\u003E{{ auto.vehicle.make }}\u003C/span\u003E\u003Cspan\u003E \u003C/span\u003E\u003Cspan class=\u0022df\u0022\u003E{{ auto.vehicle.model }}\u003C/span\u003E\u003C/td\u003E\u003Ctd\u003E\u003Cspan class=\u0022df\u0022\u003E{{ auto.vehicle.vin | default: \u0022Not provided\u0022 }}\u003C/span\u003E\u003C/td\u003E\u003Ctd\u003E\u003Cspan class=\u0022df\u0022\u003E{{ auto.vehicle.classCode }}\u003C/span\u003E\u003C/td\u003E\u003Ctd\u003E\u003Cspan class=\u0022df\u0022\u003E{{ auto.garaging.city }}\u003C/span\u003E\u003Cspan\u003E, \u003C/span\u003E\u003Cspan class=\u0022df\u0022\u003E{{ auto.garaging.state }}\u003C/span\u003E\u003C/td\u003E\u003Ctd class=\u0022num\u0022\u003E\u003Cspan class=\u0022df\u0022\u003E{{ auto.vehicle.comprehensiveDeductible | dollars }}\u003C/span\u003E\u003C/td\u003E\u003Ctd class=\u0022num\u0022\u003E\u003Cspan class=\u0022df\u0022\u003E{{ auto.vehicle.collisionDeductible | dollars }}\u003C/span\u003E\u003C/td\u003E\u003Ctd class=\u0022num\u0022\u003E\u003Cspan class=\u0022df\u0022\u003E{{ auto.premiums.total | dollars }}\u003C/span\u003E\u003C/td\u003E\u003C/tr\u003E{% endfor %}\u003C/tbody\u003E\u003C/table\u003E\u003Ch2 class=\u0022dec-item\u0022\u003EForms And Endorsements Attached At Inception\u003C/h2\u003E\u003Ctable class=\u0022dec-list\u0022\u003E\u003Cthead\u003E\u003Ctr\u003E\u003Cth\u003E\u003Cspan\u003EForm\u003C/span\u003E\u003C/th\u003E\u003Cth\u003E\u003Cspan\u003EEdition\u003C/span\u003E\u003C/th\u003E\u003Cth\u003E\u003Cspan\u003ETitle\u003C/span\u003E\u003C/th\u003E\u003C/tr\u003E\u003C/thead\u003E\u003Ctbody\u003E{% for form in forms %}\u003Ctr data-repeat=\u0022form in forms\u0022\u003E\u003Ctd\u003E\u003Cspan class=\u0022df\u0022\u003E{{ form.number }}\u003C/span\u003E\u003C/td\u003E\u003Ctd\u003E\u003Cspan class=\u0022df\u0022\u003E{{ form.edition }}\u003C/span\u003E\u003C/td\u003E\u003Ctd\u003E\u003Cspan class=\u0022df\u0022\u003E{{ form.title }}\u003C/span\u003E\u003C/td\u003E\u003C/tr\u003E{% endfor %}\u003C/tbody\u003E\u003C/table\u003E\u003Cp class=\u0022dec-note dec-closing\u0022\u003EThese declarations, together with the Common Policy Conditions, the coverage form(s) and the forms and endorsements listed above, complete the above numbered policy.\u003C/p\u003E\u003C/body\u003E",
+    "css": "* { box-sizing: border-box; } body {margin: 0;}.dec-head{display:flex;justify-content:space-between;align-items:flex-start;border-bottom-width:2px;border-bottom-style:solid;border-bottom-color:rgb(0, 87, 63);padding-bottom:6pt;margin-bottom:6pt;font-size:9pt;}.dec-carrier-name{font-size:13pt;font-weight:700;color:rgb(0, 87, 63);}.dec-policyno{text-align:right;}.dec-label{font-size:7.5pt;text-transform:uppercase;letter-spacing:0.4pt;color:rgb(85, 85, 85);font-weight:600;}.dec-policyno-value{font-size:12pt;font-weight:700;}.dec-title{font-size:15pt;text-align:center;margin-top:6pt;margin-right:0px;margin-bottom:0px;margin-left:0px;text-transform:uppercase;letter-spacing:0.6pt;}.dec-sub{text-align:center;font-size:8.5pt;color:rgb(85, 85, 85);margin-bottom:6pt;}.dec-item{font-size:9.5pt;font-weight:700;background-image:initial;background-position-x:initial;background-position-y:initial;background-size:initial;background-repeat:initial;background-attachment:initial;background-origin:initial;background-clip:initial;background-color:rgb(230, 239, 234);color:rgb(0, 64, 46);padding-top:3pt;padding-right:6pt;padding-bottom:3pt;padding-left:6pt;margin-top:10pt;margin-right:0px;margin-bottom:4pt;margin-left:0px;text-transform:uppercase;}.dec-note{font-size:8pt;margin-top:0px;margin-right:0px;margin-bottom:4pt;margin-left:0px;}.dec-closing{margin-top:12pt;font-style:italic;}table.dec-grid, table.dec-cov, table.dec-list{width:100%;border-collapse:collapse;font-size:8.5pt;}table.dec-grid th{width:15%;text-align:left;vertical-align:top;color:rgb(85, 85, 85);font-weight:600;padding-top:2pt;padding-right:4pt;padding-bottom:2pt;padding-left:4pt;}table.dec-grid td{width:35%;vertical-align:top;padding-top:2pt;padding-right:4pt;padding-bottom:2pt;padding-left:4pt;}table.dec-cov th, table.dec-cov td, table.dec-list th, table.dec-list td{border-bottom-width:1px;border-bottom-style:solid;border-bottom-color:rgb(208, 208, 208);padding-top:3pt;padding-right:4pt;padding-bottom:3pt;padding-left:4pt;text-align:left;vertical-align:top;}table.dec-cov th, table.dec-list th{background-image:initial;background-position-x:initial;background-position-y:initial;background-size:initial;background-repeat:initial;background-attachment:initial;background-origin:initial;background-clip:initial;background-color:rgb(242, 242, 242);font-size:7.5pt;text-transform:uppercase;}table.dec-cov .num, table.dec-list .num{text-align:right;white-space-collapse:collapse;text-wrap-mode:nowrap;}table.dec-cov .dec-sym{text-align:center;width:12%;}tr.dec-total td{font-weight:700;border-top-width:1.5px;border-top-style:solid;border-top-color:rgb(51, 51, 51);border-bottom-width:medium;border-bottom-style:none;border-bottom-color:currentcolor;}.dec-addl{font-size:8.5pt;margin-top:4pt;margin-right:0px;margin-bottom:0px;margin-left:4pt;}.dec-addl-list{margin-top:2pt;margin-right:0px;margin-bottom:0px;margin-left:14pt;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;}",
+    "model": {
+      "documentType": "commercial-auto-declarations",
+      "generatedAt": "2026-10-05T09:00:00-07:00",
+      "policy": {
+        "symbol": "CAP",
+        "number": "0501396",
+        "module": "00",
+        "displayNumber": "CAP 0501396 00",
+        "quoteNumber": "CAQ0501396",
+        "transaction": "New Business",
+        "issueDate": "2026-09-15",
+        "termMonths": 12
+      },
+      "carrier": {
+        "name": "Mutual of Enumclaw Insurance Company",
+        "address": {
+          "street": "1460 Wells Street",
+          "city": "Enumclaw",
+          "state": "WA",
+          "zip": "98022"
+        },
+        "phone": "(800) 366-5551"
+      },
+      "agency": {
+        "code": "A10293",
+        "agentCode": "B77021",
+        "name": "Cascade Commercial Insurance Agency",
+        "address": {
+          "street": "1200 112th Ave NE, Suite 300",
+          "city": "Bellevue",
+          "state": "WA",
+          "zip": "98004"
+        },
+        "phone": "(425) 555-0142"
+      },
+      "rating": {
+        "coverages": {
+          "liability": {
+            "symbols": "7",
+            "premium": 1417
+          },
+          "medicalPayments": {
+            "symbols": "7",
+            "premium": 27
+          },
+          "uninsuredMotorists": {
+            "symbols": "2",
+            "premium": 182
+          },
+          "comprehensive": {
+            "symbols": "7",
+            "premium": 139
+          },
+          "collision": {
+            "symbols": "7",
+            "premium": 552
+          },
+          "towingAndLabor": {
+            "symbols": "7",
+            "premium": 2
+          },
+          "hiredAuto": {
+            "symbols": "8",
+            "premium": 45
+          },
+          "nonOwnedAuto": {
+            "symbols": "9",
+            "premium": 38
+          }
+        },
+        "endorsementsPremium": 60,
+        "totalPremium": 2462
+      },
+      "autos": [
+        {
+          "number": 1,
+          "vehicle": {
+            "vehicleId": "0195d3a3-8e2f-7a53-b164-7d3b0c6d0001",
+            "vin": "1FTFW1ET5DFA12345",
+            "year": 2019,
+            "make": "Ford",
+            "model": "F-250",
+            "classCode": "01234",
+            "costNew": 48000,
+            "leasingArrangement": "owned",
+            "collisionDeductible": "500",
+            "comprehensiveDeductible": "500"
+          },
+          "garaging": {
+            "street": "4200 Industrial Way",
+            "city": "Bellevue",
+            "state": "WA",
+            "zip": "98004"
+          },
+          "premiums": {
+            "liability": 690,
+            "medicalPayments": 13,
+            "uninsuredMotorists": 88,
+            "comprehensive": 61,
+            "collision": 254,
+            "towingAndLabor": 1,
+            "total": 1107
+          }
+        },
+        {
+          "number": 2,
+          "vehicle": {
+            "vehicleId": "0195d3a3-8e2f-7a53-b164-7d3b0c6d0002",
+            "vin": "",
+            "year": 2022,
+            "make": "Isuzu",
+            "model": "NPR",
+            "classCode": "01235",
+            "costNew": 62000,
+            "leasingArrangement": "leasedWithAdditionalInsured",
+            "collisionDeductible": "500",
+            "comprehensiveDeductible": "500"
+          },
+          "garaging": {
+            "street": "4200 Industrial Way",
+            "city": "Bellevue",
+            "state": "WA",
+            "zip": "98004"
+          },
+          "premiums": {
+            "liability": 727,
+            "medicalPayments": 14,
+            "uninsuredMotorists": 94,
+            "comprehensive": 78,
+            "collision": 298,
+            "towingAndLabor": 1,
+            "total": 1212
+          }
+        }
+      ],
+      "forms": [
+        {
+          "number": "DA 00 93",
+          "edition": "12 24",
+          "title": "Business Auto Coverage Form Declarations"
+        },
+        {
+          "number": "CA 00 01",
+          "edition": "11 20",
+          "title": "Business Auto Coverage Form"
+        },
+        {
+          "number": "IL 00 17",
+          "edition": "11 98",
+          "title": "Common Policy Conditions"
+        },
+        {
+          "number": "IL 00 21",
+          "edition": "09 08",
+          "title": "Nuclear Energy Liability Exclusion Endorsement (Broad Form)"
+        },
+        {
+          "number": "CA 20 01",
+          "edition": "11 20",
+          "title": "Lessor - Additional Insured And Loss Payee"
+        },
+        {
+          "number": "CA 99 23",
+          "edition": "10 13",
+          "title": "Rental Reimbursement Coverage"
+        }
+      ],
+      "quote": {
+        "quoteReference": "NO-2026-00417",
+        "effectiveDate": "2026-10-01",
+        "expirationDate": "2027-10-01",
+        "state": "WA",
+        "agencyOfRecord": {
+          "code": "A10293",
+          "agentCode": "B77021"
+        },
+        "namedInsured": {
+          "name": "Apex Plumbing LLC",
+          "entityType": "llc",
+          "additionalInsureds": [
+            {
+              "name": "Apex Holdings Inc",
+              "address": {
+                "street": "4200 Industrial Way",
+                "city": "Bellevue",
+                "state": "WA",
+                "zip": "98004"
+              }
+            }
+          ],
+          "address": {
+            "street": "4200 Industrial Way",
+            "city": "Bellevue",
+            "state": "WA",
+            "zip": "98004"
+          }
+        },
+        "locations": [
+          {
+            "locationId": "0195d3a1-4f6c-7c31-9b2e-5a1d8e4f0001",
+            "description": "Main yard and dispatch",
+            "address": {
+              "street": "4200 Industrial Way",
+              "city": "Bellevue",
+              "state": "WA",
+              "zip": "98004"
+            }
+          }
+        ],
+        "commercialAuto": {
+          "declarationType": "commercialAuto",
+          "hiredAutoBasis": "withHoldHarmless",
+          "nonOwnedAutoBasis": "otherThanSocialService",
+          "nonOwnedIncludesEmployees": true,
+          "autoEnhancement": "special",
+          "packageModClass": "notApplicable",
+          "driveOtherCar": {
+            "namedIndividualCount": 2,
+            "territory": "001",
+            "includesLiability": true,
+            "includesComprehensive": true,
+            "includesCollision": true,
+            "medicalPaymentsLimit": "5000",
+            "uninsuredMotoristsLimit": "none",
+            "underinsuredMotoristsLimit": "oneHundredTwentyFiveThousandSingleLimit",
+            "underinsuredMotoristsLimitBasis": "singleLimit",
+            "underinsuredMotoristsInsuredType": "individualOrMarried"
+          },
+          "liabilityLimit": 1000000,
+          "liabilityDeductible": "none",
+          "liabilityDeductibleBasis": "none",
+          "medicalPaymentsLimit": "5000",
+          "towingAndLaborLimit": 75,
+          "uninsuredMotoristsLimitBasis": "combinedSingle",
+          "uninsuredMotoristsCombinedSingleLimit": 1000000,
+          "uninsuredMotoristsPropertyDamageLimit": 25000,
+          "uninsuredMotoristsInsuredType": "individualOrMarried",
+          "hiredAutoCollisionDeductible": "500",
+          "hiredAutoComprehensiveDeductible": "100",
+          "coverages": [
+            {
+              "code": "TRLCOL",
+              "attrs": {
+                "trailerLimit": 25000,
+                "deductible": "500",
+                "radiusClass": "INT",
+                "trailerCount": 12
+              }
+            },
+            {
+              "code": "OPBI",
+              "attrs": {
+                "limit": 500
+              },
+              "schedule": [
+                {
+                  "code": "OPBI",
+                  "attrs": {
+                    "itemLimit": 500
+                  }
+                },
+                {
+                  "code": "OPBI",
+                  "attrs": {
+                    "itemLimit": 600
+                  }
+                }
+              ]
+            },
+            {
+              "code": "DOCUMP",
+              "attrs": {
+                "propertyDamageLimit": 25000
+              }
+            }
+          ],
+          "vehicles": [
+            {
+              "vehicleId": "0195d3a3-8e2f-7a53-b164-7d3b0c6d0001",
+              "vin": "1FTFW1ET5DFA12345",
+              "year": 2019,
+              "make": "Ford",
+              "model": "F-250",
+              "classCode": "01234",
+              "bodyType": "pickup",
+              "grossVehicleWeight": 10000,
+              "costNew": 48000,
+              "radiusOfOperation": 50,
+              "garagingLocationId": "0195d3a1-4f6c-7c31-9b2e-5a1d8e4f0001",
+              "leasingArrangement": "owned",
+              "carriesAmusementDevice": false,
+              "personalInjuryProtection": "none",
+              "hasLiability": true,
+              "hasMedicalPayments": true,
+              "hasTowingAndLabor": true,
+              "hasUninsuredMotorists": true,
+              "hasFullGlass": false,
+              "includesPassengerHazard": false,
+              "collisionDeductible": "500",
+              "comprehensiveDeductible": "500",
+              "uninsuredMotoristsLimitBasis": "combinedSingle",
+              "coverages": [
+                {
+                  "code": "RENTAL",
+                  "attrs": {
+                    "maximumAmountPerDay": 50,
+                    "numberOfDays": 30
+                  }
+                },
+                {
+                  "code": "UN",
+                  "attrs": {
+                    "limitType": "SL",
+                    "singleLimit": 100000
+                  }
+                },
+                {
+                  "code": "UMPD",
+                  "attrs": {
+                    "limit": 25000
+                  }
+                }
+              ]
+            },
+            {
+              "vehicleId": "0195d3a3-8e2f-7a53-b164-7d3b0c6d0002",
+              "year": 2022,
+              "make": "Isuzu",
+              "model": "NPR",
+              "classCode": "01235",
+              "bodyType": "box truck",
+              "grossVehicleWeight": 14500,
+              "costNew": 62000,
+              "radiusOfOperation": 200,
+              "garagingLocationId": "0195d3a1-4f6c-7c31-9b2e-5a1d8e4f0001",
+              "leasingArrangement": "leasedWithAdditionalInsured",
+              "hasLiability": true,
+              "hasMedicalPayments": true,
+              "hasTowingAndLabor": true,
+              "hasUninsuredMotorists": true,
+              "hasFullGlass": false,
+              "collisionDeductible": "500",
+              "comprehensiveDeductible": "500",
+              "uninsuredMotoristsLimitBasis": "combinedSingle",
+              "coverages": [
+                {
+                  "code": "UN",
+                  "attrs": {
+                    "limitType": "SL",
+                    "singleLimit": 100000
+                  }
+                }
+              ]
+            }
+          ],
+          "drivers": [
+            {
+              "driverId": "0195d3a4-5c9a-7b64-9275-8e4c1d7e0001",
+              "firstName": "Dana",
+              "lastName": "Reyes",
+              "dateOfBirth": "1984-03-11",
+              "licenseNumber": "REYESD842K1",
+              "licenseState": "WA",
+              "dateFirstLicensed": "2002-06-01",
+              "assignedVehicleId": "0195d3a3-8e2f-7a53-b164-7d3b0c6d0001"
+            }
+          ]
+        },
+        "modifiers": {
+          "irpm": 0.92,
+          "expenseReduction": 0.97,
+          "byGroup": [
+            {
+              "group": "liability",
+              "scheduleMod": 0.9,
+              "experienceMod": 1.05
+            },
+            {
+              "group": "physicalDamage",
+              "scheduleMod": 0.95,
+              "experienceMod": 1
+            }
+          ]
+        }
+      }
+    }
+  }
+]
