@@ -415,6 +415,21 @@
 		const value = cleanCheckValue(when);
 		return '{{ ' + path + ' | checkmark' + (value ? ': "' + value + '"' : '') + ' }}';
 	}
+
+	// WIP form fields the user types in: one template for both uses. Filling in the form (data "interactive": true) shows
+	// an input named after the field; printing shows the typed value (data "entry") like any other field.
+	function isManualEntry(model) {
+		const entry = model.get('entry');
+		return !model.get('check') && (entry === 'manual' || entry === true);
+	}
+	function entryKey(name) {
+		const key = String(name || '').replace(/[^A-Za-z0-9_]/g, '_').slice(0, 60);
+		return /^[A-Za-z_]/.test(key) ? key : 'f_' + key;
+	}
+	function entryExpression(key, maxLength, format) {
+		return '{% if interactive %}<input class="wip-input" name="' + key + '"' + (maxLength > 0 ? ' maxlength="' + maxLength + '"' : '') +
+			' value="{{ entry.' + key + ' }}">{% else %}' + liquidExpression('entry.' + key, format) + '{% endif %}';
+	}
 	const CHECK_YES = ['true', 't', 'yes', 'y', 'x', 'on', 'checked', '1', 's\u00ed', 'si', 'oui'];
 	function isChecked(value, when) {
 		const target = cleanCheckValue(when).toLowerCase();
@@ -1071,7 +1086,7 @@
 			function fieldView(describe) {
 				return {
 					init: function () {
-						this.listenTo(this.model, 'change:field change:format change:legacyName change:ifEmpty change:checkedWhen', this.paintField);
+						this.listenTo(this.model, 'change:field change:format change:legacyName change:ifEmpty change:checkedWhen change:entry', this.paintField);
 					},
 					renderChildren: function () {
 						this.paintField();
@@ -1123,6 +1138,14 @@
 					fallback: fallbackText(model.get('ifEmpty')),
 					name: labelFor(path)
 				};
+			}
+
+			// A field the user types in shows its Documaker name with a pencil: there's no sample value to show.
+			function describeEntry(model) {
+				const path = model.get('field') || '';
+				const name = '\u270e ' + (model.get('legacyName') || path.slice('entry.'.length));
+				return { liquid: path ? entryExpression(path.slice('entry.'.length), parseInt(model.getAttributes()['data-maxlen'], 10), model.get('format')) : '',
+					sample: '', name: name, hint: 'Filled in by the user' };
 			}
 
 			// A check box shows X (or stays empty: a no-break space, so the sample isn't replaced by the name) as the PDF prints it.
@@ -2672,20 +2695,48 @@
 				model: { defaults: Object.assign({ name: 'Form text', tagName: 'span', classes: ['abs'] }, legacyItem) }
 			});
 
+			// A text area holding a field: moved as one. Its lines are blocks of inline runs and fields (moe-document.css
+			// .flow), so the words after a field move along as it widens to its value, wrap, and push the lines below down.
+			dc.addType('legacy-flow', {
+				isComponent: function (el) { return el.tagName === 'DIV' && el.classList.contains('abs') && el.classList.contains('flow-area'); },
+				model: { defaults: Object.assign({ name: 'Form text area', tagName: 'div', classes: ['abs', 'flow-area'], droppable: false }, legacyItem) }
+			});
+
+			dc.addType('legacy-flow-line', {
+				isComponent: function (el) {
+					return el.tagName === 'DIV' && el.classList.contains('flow') && !!el.parentElement && el.parentElement.classList.contains('flow-area');
+				},
+				model: { defaults: { name: 'Form line', tagName: 'div', classes: ['flow'], draggable: false, droppable: false } }
+			});
+
+			dc.addType('legacy-run', {
+				extend: 'text',
+				isComponent: function (el) {
+					return el.tagName === 'SPAN' && el.classList.contains('run') && !!el.parentElement && el.parentElement.classList.contains('flow');
+				},
+				model: { defaults: { name: 'Form text', tagName: 'span', classes: ['run'], draggable: false, droppable: false } }
+			});
+
 			// A fill-in field of the legacy form. Unmapped until a model property is chosen; then it prints {{ path | format }}.
+			// A field the user types in on a WIP form (Documaker "powtype", entry 'manual') is bound to entry.<name> instead:
+			// filling in the form (interactive) shows an input there, the printed document what was typed.
 			dc.addType('legacy-field', {
 				isComponent: function (el) {
 					if (el.tagName !== 'SPAN' || !el.classList.contains('field')) return false;
-					return { type: 'legacy-field', legacyName: el.getAttribute('data-legacy-field') || '', check: el.classList.contains('field-check'),
+					const props = { type: 'legacy-field', legacyName: el.getAttribute('data-legacy-field') || '', check: el.classList.contains('field-check'),
+						entry: el.getAttribute('data-entry') === 'manual' ? 'manual' : '',
 						formLabel: el.getAttribute('data-label') || '', components: [] };
+					// inline in a flowed line: placed by the line, not dragged on its own
+					return el.classList.contains('abs') ? props : Object.assign(props, { draggable: false, dmode: '', resizable: false });
 				},
 				model: {
 					defaults: Object.assign({
 						name: 'Form field', tagName: 'span', classes: ['abs', 'field'], editable: false, resizable: true,
-						legacyName: '', field: '', format: '', check: false, checkedWhen: '', formLabel: '',
+						legacyName: '', field: '', format: '', check: false, checkedWhen: '', formLabel: '', entry: '',
 						traits: [
 							{ type: 'binding', name: 'field', label: 'Field', changeProp: true, hint: 'Select a property in the Model panel to map this form field.' },
 							{ type: 'format', name: 'format', label: 'Format', changeProp: true },
+							{ type: 'checkbox', name: 'entry', label: 'Filled in by user', changeProp: true, valueTrue: 'manual', valueFalse: '' },
 							{ type: 'binding', name: 'legacyName', label: 'Documaker field', changeProp: true, hint: 'Name in the legacy form.' }
 						]
 					}, legacyItem),
@@ -2703,23 +2754,46 @@
 							]);
 						}
 						this.on('change:field change:format change:checkedWhen', this.syncExpression);
-						this.on('change:field change:format change:checkedWhen', countChange);
+						this.on('change:field change:format change:checkedWhen change:entry', countChange);
+						this.on('change:entry', this.syncEntry);
+						// mapped to a model property: no longer typed in by the user
+						this.on('change:field', function () {
+							if (isManualEntry(this) && this.get('field') && !/^entry\./.test(this.get('field'))) this.set('entry', '');
+						});
+						if (isManualEntry(this) && !this.get('field')) this.set('field', 'entry.' + entryKey(this.get('legacyName')), { silent: true });
 						this.syncExpression();
+					},
+					// Turning "Filled in by user" on binds the field to entry.<name>; off leaves it to be mapped to the model.
+					syncEntry: function () {
+						const manual = isManualEntry(this);
+						const field = this.get('field') || '';
+						if (manual && !/^entry\./.test(field)) this.set('field', 'entry.' + entryKey(this.get('legacyName')));
+						else if (!manual && /^entry\./.test(field)) this.set('field', '');
+						else this.syncExpression();
 					},
 					expression: function () {
 						const path = this.get('field');
 						if (!path) return '';
+						if (isManualEntry(this) && /^entry\./.test(path)) {
+							return entryExpression(path.slice('entry.'.length), parseInt(this.getAttributes()['data-maxlen'], 10), this.get('format'));
+						}
 						return this.get('check') ? checkExpression(path, this.get('checkedWhen')) : liquidExpression(path, this.get('format'));
 					},
 					syncExpression: function () {
 						this.addAttributes({ 'data-legacy-field': this.get('legacyName') });
-						this.components(this.expression());
+						if (isManualEntry(this)) this.addAttributes({ 'data-entry': 'manual' });
+						else if (this.getAttributes()['data-entry'] !== undefined) this.removeAttributes('data-entry');
+						// The input of the interactive branch is only in the export (getInnerHTML), never a canvas component.
+						const path = this.get('field');
+						this.components(isManualEntry(this) && path ? liquidExpression(path, this.get('format')) : this.expression());
 					},
 					getInnerHTML: function () {
 						return this.expression();
 					}
 				},
-				view: fieldView(function (model) { return model.get('check') ? describeCheck(model) : describeField(model); })
+				view: fieldView(function (model) {
+					return model.get('check') ? describeCheck(model) : isManualEntry(model) ? describeEntry(model) : describeField(model);
+				})
 			});
 
 			// A GhostDraft text box on a form page: positioned like the sheet's text, holds flowing paragraphs/tables.
@@ -4078,7 +4152,8 @@
 		const gaps = { fields: [], emptyLists: [] };
 		if (!wrapper) return gaps;
 		const paths = [];
-		wrapper.findType('data-field').concat(wrapper.findType('data-image'), wrapper.findType('legacy-field')).forEach(function (c) {
+		wrapper.findType('data-field').concat(wrapper.findType('data-image'),
+			wrapper.findType('legacy-field').filter(function (c) { return !isManualEntry(c); })).forEach(function (c) {
 			const path = c.get('field');
 			if (path && paths.indexOf(path) < 0) paths.push(path);
 		});
@@ -4549,7 +4624,8 @@
 		if (!wrapper) return [];
 		const problems = [];
 		// Unmapped legacy form fields are expected after an import: listed as to-do, not flagged as errors.
-		const legacyFields = wrapper.findType('legacy-field');
+		// Fields the user fills in are bound to what they type (entry.*), not to the model.
+		const legacyFields = wrapper.findType('legacy-field').filter(function (c) { return !isManualEntry(c); });
 		const unmapped = legacyFields.filter(function (c) { return !c.get('field'); });
 		unmapped.forEach(function (component) {
 			const el = component.getEl();
@@ -5551,7 +5627,9 @@
 		{ name: 'abs', insert: 'abs(|)', title: 'The value without its minus sign' },
 		{ name: 'concat', insert: "concat(|, ' ', )", title: 'Join text and values, e.g. concat(insured.first, \' \', insured.last)' },
 		{ name: 'default', insert: "default(|, 'Not applicable')", title: 'A value, or a replacement when it is empty' },
-		{ name: 'days_between', insert: 'days_between(|, )', title: 'Whole days from the first date to the second' }
+		{ name: 'days_between', insert: 'days_between(|, )', title: 'Whole days from the first date to the second' },
+		{ name: 'premium', insert: "premium(rating.premiumSummary, 'CA', |, 'LIAB')", title: "Premium of coverage codes on a vehicle (its vehicleId), '' the line, '*' everything; codes '*' the rated total. E.g. premium(rating.premiumSummary, 'CA', vehicle.vehicleId, 'UM,UN')" },
+		{ name: 'lookup', insert: "lookup(|, 'vehicleId', vehicle.vehicleId, )", title: "A property of the list item whose key matches, e.g. lookup(vehicleDetails, 'vehicleId', vehicle.vehicleId, 'ageGroup')" }
 	];
 	const CALC_OPERATORS = ['+', '\u2212', '\u00d7', '\u00f7', '(', ')'];
 
@@ -6227,7 +6305,7 @@
 		const kind = document.createElement('select');
 		kind.id = 'galleryKind';
 		if (!featureOn('Clauses')) kind.classList.add('feature-off');
-		[['', 'Templates and clauses'], ['templates', 'Templates'], ['clauses', 'Clauses']].forEach(function (o) {
+		[['', 'Templates and clauses'], ['templates', 'Templates'], ['wip', 'WIP forms (filled in by the user)'], ['clauses', 'Clauses']].forEach(function (o) {
 			const option = document.createElement('option');
 			option.value = o[0];
 			option.textContent = o[1];
@@ -6251,7 +6329,10 @@
 		function paint() {
 			const q = filter.value.trim().toLowerCase();
 			const shown = entries
-				.filter(function (e) { return (!kind.value || e.kind === kind.value) && (!q || e.name.toLowerCase().indexOf(q) >= 0); })
+				.filter(function (e) {
+					const ofKind = !kind.value || (kind.value === 'wip' ? e.filledIn : e.kind === kind.value);
+					return ofKind && (!q || e.name.toLowerCase().indexOf(q) >= 0);
+				})
 				.sort(function (a, b) {
 					return sort.value === 'recent' ? Date.parse(b.savedUtc) - Date.parse(a.savedUtc) : a.name.localeCompare(b.name);
 				});
@@ -6283,6 +6364,14 @@
 				const kindLabel = document.createElement('span');
 				kindLabel.className = 'gallery-kind';
 				kindLabel.textContent = entry.kind === 'clauses' ? 'Clause' : 'Template';
+				// a WIP form: some of its fields are filled in by the user (Fill In Form)
+				if (entry.filledIn) {
+					const wip = document.createElement('span');
+					wip.className = 'gallery-wip';
+					wip.textContent = 'WIP form';
+					wip.title = 'Some fields are filled in by the user';
+					kindLabel.appendChild(wip);
+				}
 				const status = document.createElement('div');
 				status.className = 'gallery-status';
 				status.textContent = statusLine(entry);
@@ -6300,6 +6389,13 @@
 				duplicate.addEventListener('click', function () { openDuplicate(entry, names); });
 				actions.appendChild(open);
 				if (featureOn('Duplicate')) actions.appendChild(duplicate);
+				if (entry.filledIn) {
+					const fill = modalButton('Fill In', null, 'gallery-fill');
+					fill.addEventListener('click', function () {
+						window.open('/api/templates/' + encodeURIComponent(entry.name) + '/fill.html?version=' + entry.latestVersion, '_blank', 'noopener');
+					});
+					actions.appendChild(fill);
+				}
 				[thumb, kindLabel, title, status, meta, actions].forEach(function (el) { card.appendChild(el); });
 				grid.appendChild(card);
 			});
@@ -8195,7 +8291,7 @@
 		if (!header) return [];
 		try { return JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(header), function (c) { return c.charCodeAt(0); }))); } catch (err) { return []; }
 	}
-	function showExportWarnings(fileName, warnings) {
+	function showExportWarnings(fileName, warnings, title, introText) {
 		const list = document.createElement('ul');
 		warnings.forEach(function (w) {
 			const item = document.createElement('li');
@@ -8204,10 +8300,11 @@
 		});
 		const wrap = document.createElement('div');
 		const intro = document.createElement('p');
-		intro.textContent = fileName + ' was downloaded. These parts of the design could not be carried into the Word template, so check them in the file:';
+		intro.textContent = fileName + ' was downloaded. ' +
+			(introText || 'These parts of the design could not be carried into the Word template, so check them in the file:');
 		wrap.appendChild(intro);
 		wrap.appendChild(list);
-		editor.Modal.open({ title: 'Word export notes', content: wrap });
+		editor.Modal.open({ title: title || 'Word export notes', content: wrap });
 		editor.Modal.onceClose(function () { wrap.remove(); });
 	}
 	function exportRequest(path, fileName, withData) {
@@ -8239,6 +8336,35 @@
 	document.getElementById('btnExportHtmlData').addEventListener('click', function () {
 		const name = exportName();
 		exportRequest('/api/export/html?withData=true&name=' + encodeURIComponent(name), name + '.html', true);
+	});
+	// DocGen bundle: made from the saved version (its number is the bundle's version), not from the canvas.
+	document.getElementById('btnExportDocGen').addEventListener('click', function () {
+		run('Exporting the DocGen bundle', async function () {
+			if (isClause()) throw new Error('A clause prints inside the templates that include it: export the template.');
+			const name = templateName();
+			if (!current) throw new Error('Save the template first: a DocGen bundle is made from a saved version.');
+			const version = current.version;
+			const response = await fetch('/api/templates/' + encodeURIComponent(name) + '/export.docgen.zip?version=' + version + langQuery(true));
+			if (!response.ok) {
+				let detail = '';
+				try { detail = (await response.json()).error; } catch (err) { /* not JSON */ }
+				throw new Error('Export failed' + (detail ? ': ' + detail : '.'));
+			}
+			const warnings = exportWarnings(response);
+			const fileName = name + (docLang() ? '-' + docLang() : '') + '-' + version + '.0.0.docgen.zip';
+			downloadBlob(await response.blob(), fileName);
+			if (warnings.length) showExportWarnings(fileName, warnings, 'DocGen bundle notes', 'DocGen prints these parts of the design differently:');
+			return fileName + ' exported from saved version ' + version + (isDirty() ? ' (unsaved changes are not in it)' : '') +
+				(warnings.length ? ', ' + warnings.length + ' note' + (warnings.length === 1 ? '' : 's') + '.' : '.');
+		});
+	});
+
+	// WIP forms: the saved version as a form to fill in (fields "Filled in by user" are text boxes), printed from there.
+	document.getElementById('btnFillIn').addEventListener('click', function () {
+		if (isClause()) { setStatus('A clause is filled in inside the templates that include it.', true); return; }
+		if (!current) { setStatus('Save the template first: the form to fill in is made from a saved version.', true); return; }
+		window.open('/api/templates/' + encodeURIComponent(templateName()) + '/fill.html?version=' + current.version, '_blank', 'noopener');
+		setStatus('Opened saved version ' + current.version + ' to fill in' + (isDirty() ? ' (unsaved changes are not in it).' : '.'));
 	});
 
 	document.getElementById('btnLiquid').addEventListener('click', function () {
@@ -8285,7 +8411,8 @@
 			await afterLoad();
 			// Nothing is saved yet.
 			editor.getModel().set('changesCount', 1);
-			return 'Imported ' + result.pages + ' page(s): ' + result.texts + ' text, ' + result.fields + ' fields, ' +
+			return 'Imported ' + result.pages + ' page(s): ' + result.texts + ' text, ' + result.fields + ' fields' +
+				(result.manualFields ? ' (' + result.manualFields + ' filled in by the user)' : '') + ', ' +
 				result.shapes + ' lines/boxes, ' + result.images + ' image(s).' +
 				(result.missingFonts.length ? ' Fonts not in the file (substituted): ' + result.missingFonts.join(', ') + '.' : '') +
 				(versions.length ? ' "' + nameInput.value + '" already has saved versions; Save Draft adds a draft.' : '');
@@ -8451,7 +8578,7 @@
 		applyModel(result.model, false);
 		editor.setStyle(result.css);
 		editor.setComponents(upgradeLayout(result.components));
-		setDetails({ title: result.title });
+		setDetails({ title: result.title, formCode: result.formCode, edition: result.edition });
 		await afterLoad();
 		// Nothing is saved yet.
 		modelDirty = true;

@@ -18,7 +18,8 @@ public sealed record LegacyImportResult(
 	IReadOnlyList<string> Fonts,
 	IReadOnlyList<string> MissingFonts,
 	int Skipped,
-	int CheckBoxes = 0);
+	int CheckBoxes = 0,
+	int ManualFields = 0);
 
 /// <summary>
 /// Imports a legacy form converted by fact-pdf-tools (<c>demo emit-html</c>, "Layer A": fixed Letter pages with every
@@ -59,12 +60,40 @@ public sealed partial class LegacyFormImporter(LegacyAssetStore assets)
 
 		var html = new StringBuilder();
 		var usedFamilies = new HashSet<string>();
-		int pages = 0, texts = 0, fields = 0, shapes = 0, images = 0, skipped = 0, checkBoxes = 0;
+		int pages = 0, texts = 0, fields = 0, shapes = 0, images = 0, skipped = 0, checkBoxes = 0, manualFields = 0;
+
+		void AppendField(IElement element, string classNames, string style)
+		{
+			fields++;
+			// check boxes (from fillable PDFs) are fields too, shown and printed as a mark
+			var check = element.GetAttribute("data-kind") == "checkbox";
+			if (check) checkBoxes++;
+			html.Append("<span class=\"").Append(classNames).Append(check ? " field-check\"" : "\"")
+				.Append(" data-legacy-field=\"").Append(Encode(element.GetAttribute("data-field") ?? string.Empty)).Append('"');
+			// typed in by a person on a WIP form (Documaker powtype): becomes an input instead of a policy binding
+			if (!check && element.GetAttribute("data-entry") == "manual")
+			{
+				manualFields++;
+				html.Append(" data-entry=\"manual\"");
+			}
+			if (int.TryParse(element.GetAttribute("data-maxlen"), NumberStyles.None, CultureInfo.InvariantCulture, out var maxLength))
+			{
+				html.Append(" data-maxlen=\"").Append(maxLength).Append('"');
+			}
+			// the words printed next to the field on the form (for Suggest mappings)
+			if (element.GetAttribute("data-label") is { Length: > 0 } rawLabel &&
+				FieldLabels.Clean(rawLabel) is { } label)
+			{
+				html.Append(" data-label=\"").Append(Encode(label)).Append('"');
+			}
+			html.Append(" style=\"").Append(style).Append("\"></span>");
+		}
 
 		foreach (var page in document.QuerySelectorAll("section.form-page"))
 		{
 			pages++;
-			html.Append("<section class=\"form-page\">");
+			// a landscape Documaker page (an 11 x 8.5in sheet) keeps its orientation
+			html.Append(page.GetAttribute("data-orient") == "landscape" ? "<section class=\"form-page form-page-landscape\">" : "<section class=\"form-page\">");
 			foreach (var element in page.Children)
 			{
 				var style = CleanStyle(element.GetAttribute("style"), usedFamilies);
@@ -72,23 +101,43 @@ public sealed partial class LegacyFormImporter(LegacyAssetStore assets)
 
 				if (element.LocalName == "span" && classes.Contains("abs") && classes.Contains("field"))
 				{
-					fields++;
-					// check boxes (from fillable PDFs) are fields too, shown and printed as a mark
-					var check = element.GetAttribute("data-kind") == "checkbox";
-					if (check) checkBoxes++;
-					html.Append(check ? "<span class=\"abs field field-check\"" : "<span class=\"abs field\"")
-						.Append(" data-legacy-field=\"").Append(Encode(element.GetAttribute("data-field") ?? string.Empty)).Append('"');
-					if (int.TryParse(element.GetAttribute("data-maxlen"), NumberStyles.None, CultureInfo.InvariantCulture, out var maxLength))
+					AppendField(element, "abs field", style);
+				}
+				else if (element.LocalName == "div" && classes.Contains("abs") && classes.Contains("flow-area"))
+				{
+					// A text area holding a field: its lines are blocks of inline runs and fields, so the words after a field
+					// move along as the field widens to fit its value, wrap when the line is full and push the lines below
+					// down (as Documaker re-flows the paragraph).
+					html.Append("<div class=\"abs flow-area\" style=\"").Append(style).Append("\">");
+					foreach (var line in element.Children)
 					{
-						html.Append(" data-maxlen=\"").Append(maxLength).Append('"');
+						if (line.LocalName != "div" || !line.ClassList.Contains("flow"))
+						{
+							skipped++;
+							continue;
+						}
+						html.Append("<div class=\"flow\" style=\"").Append(CleanStyle(line.GetAttribute("style"), usedFamilies, inline: true)).Append("\">");
+						foreach (var part in line.Children)
+						{
+							var partStyle = CleanStyle(part.GetAttribute("style"), usedFamilies, inline: true);
+							if (part.LocalName == "span" && part.ClassList.Contains("field"))
+							{
+								AppendField(part, "field", partStyle);
+							}
+							else if (part.LocalName == "span" && part.ClassList.Contains("run"))
+							{
+								texts++;
+								html.Append("<span class=\"run\" style=\"").Append(partStyle).Append("\">")
+									.Append(DocumentImport.EncodeText(part.TextContent)).Append("</span>");
+							}
+							else
+							{
+								skipped++;
+							}
+						}
+						html.Append("</div>");
 					}
-					// the words printed next to the field on the form (for Suggest mappings)
-					if (element.GetAttribute("data-label") is { Length: > 0 } rawLabel &&
-						FieldLabels.Clean(rawLabel) is { } label)
-					{
-						html.Append(" data-label=\"").Append(Encode(label)).Append('"');
-					}
-					html.Append(" style=\"").Append(style).Append("\"></span>");
+					html.Append("</div>");
 				}
 				else if (element.LocalName == "span" && classes.Contains("abs"))
 				{
@@ -126,13 +175,17 @@ public sealed partial class LegacyFormImporter(LegacyAssetStore assets)
 			fonts.Distinct().ToList(),
 			usedFamilies.Where(f => !registered.Contains(f)).Order().ToList(),
 			skipped,
-			checkBoxes);
+			checkBoxes,
+			manualFields);
 	}
 
-	/// <summary>Keeps only the layout/typography properties the converter emits, with values of the expected shape.</summary>
-	private static string CleanStyle(string? style, HashSet<string> usedFamilies)
+	/// <summary>
+	/// Keeps only the layout/typography properties the converter emits, with values of the expected shape. Lines of a text
+	/// area and their parts (<paramref name="inline"/>) aren't positioned: they keep their widths and the margins that place them.
+	/// </summary>
+	private static string CleanStyle(string? style, HashSet<string> usedFamilies, bool inline = false)
 	{
-		var result = new StringBuilder("position:absolute;");
+		var result = new StringBuilder(inline ? "" : "position:absolute;");
 		foreach (var declaration in (style ?? string.Empty).Split(';', StringSplitOptions.RemoveEmptyEntries))
 		{
 			var colon = declaration.IndexOf(':');
@@ -142,7 +195,9 @@ public sealed partial class LegacyFormImporter(LegacyAssetStore assets)
 
 			string? clean = property switch
 			{
-				"left" or "top" or "width" or "height" => ToPx(value),
+				"left" or "top" when !inline => ToPx(value),
+				"width" or "height" => ToPx(value),
+				"min-width" or "max-width" or "margin-left" or "margin-top" when inline => ToPx(value),
 				"font-size" or "line-height" or "letter-spacing" or "border-width" => Length().IsMatch(value) ? value : null,
 				"font-weight" => Weight().IsMatch(value) ? value : null,
 				"font-style" => value is "normal" or "italic" ? value : null,
@@ -177,8 +232,10 @@ public sealed partial class LegacyFormImporter(LegacyAssetStore assets)
 		var match = Length().Match(value);
 		if (!match.Success) return null;
 		var number = double.Parse(match.Groups[1].Value, CultureInfo.InvariantCulture);
-		if (match.Groups[2].Value == "pt") number *= PxPerPt;
-		return Math.Round(number, 2).ToString(CultureInfo.InvariantCulture) + "px";
+		// To 6 decimals, finer than Chromium's layout unit (1/64px): rounding to 0.01px moved lines a device pixel at print.
+		// px lengths are kept as given (text area blocks are solved in exact layout units).
+		if (match.Groups[2].Value == "px") return Math.Round(number, 6).ToString(CultureInfo.InvariantCulture) + "px";
+		return Math.Round(number * PxPerPt, 6).ToString(CultureInfo.InvariantCulture) + "px";
 	}
 
 	private static string Encode(string text) => WebUtility.HtmlEncode(text);

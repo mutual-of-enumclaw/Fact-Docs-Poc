@@ -48,6 +48,8 @@ internal sealed class LibraryFolder : IDisposable
 	{
 		name,
 		title = gdForm,
+		formCode = "CA 03 01",
+		edition = "10/13",
 		source = @"C:\gd\Templates\" + gdForm + ".gd",
 		components = new object[] { new { type = "text", tagName = "p", content = text } },
 		css = "",
@@ -237,6 +239,11 @@ public sealed class LibraryDesignerTests(LibraryDesignerFixture fixture)
 			Assert.Equal("Draft", saved.GetProperty("status").GetString());
 			Assert.Contains("Converted endorsement", saved.GetProperty("html").GetString());
 			Assert.Equal("CPP1234567", saved.GetProperty("model").GetProperty("policy").GetProperty("number").GetString());
+			// the conversion's form number and edition are the template's details
+			var details = saved.GetProperty("details");
+			Assert.Equal("CA 03 01 10 13 Deductible Liability Coverage", details.GetProperty("title").GetString());
+			Assert.Equal("CA 03 01", details.GetProperty("formCode").GetString());
+			Assert.Equal("10/13", details.GetProperty("edition").GetString());
 		}
 		finally
 		{

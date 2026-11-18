@@ -1,0 +1,99 @@
+ProposedPath,CdmStatus,CdmPath,Fields,Editions,Note
+policy.number,yes,number,241,231,Check the format: DocProd prints symbol + number + module (e.g. CPP 0123456 00); Policy.Code holds the symbol
+ezCapture[].text,yes,dataCaptureEntries[formCode=...].values[<BASPEZCP column>],182,14,BASPEZCAP (DocProd extract BASPEZCP)
+coverages[].premisesNumber,yes,lines[].coverages[$type=CommercialFirePEAKCoverage].riskLocationNumber,88,2,
+coverages[].buildingNumber,yes,lines[].coverages[$type=CommercialFirePEAKCoverage].riskSubLocationNumber,88,2,
+coverages[].premisesNumber,yes,lines[].coverages[$type=CommonBusinessIncomeCoverage].riskLocationNumber,74,6,
+coverages[].buildingNumber,yes,lines[].coverages[$type=CommonBusinessIncomeCoverage].riskSubLocationNumber,65,6,
+transaction.effectiveDate,yes,transactionEffectiveDate,48,40,
+insured.name,yes,parties[$type=InsuredParty].fullName,47,47,
+coverages[].limit,yes,lines[].coverages[$type=CommercialFirePEAKCoverage].limit,44,2,
+coverages[].fromDate,yes,lines[].coverages[$type=CommercialFirePEAKCoverage].fromDate,44,2,
+coverages[].toDate,yes,lines[].coverages[$type=CommercialFirePEAKCoverage].toDate,44,2,
+coveredProperty[].description,yes,locations[].subLocations[].description,43,5,ASBVCPP BVEFTX
+coverages[].other,yes,lines[].coverages[$type=CommercialFireSPLCLSCoverage].specialClassCode,30,2,
+coverages[].premisesNumber,yes,lines[].coverages[$type=CommonPropertyCoverage].riskLocationNumber,24,3,
+coverages[].buildingNumber,yes,lines[].coverages[$type=CommonPropertyCoverage].riskSubLocationNumber,24,3,
+coverages[].coverageSequence,yes,lines[].coverages[$type=CommercialFirePEAKCoverage].coverageSequence,22,1,
+policy.effectiveDate,yes,effectiveDate,21,21,
+coverages[].classDescription,yes,lines[].coverages[$type=CommonPREMOPCoverage].classDescription,21,2,
+coverages[].limit,yes,lines[].coverages[$type=CommonBusinessIncomeCoverage].monthlyLimitOfLossPayment,20,1,
+additionalInterests[].addressLines[],yes,parties[$type=AdditionalInterestsParty][].name / address[0],18,9,
+coverages[].premisesNumber,yes,lines[].coverages[$type=CommercialFireSPLCLSCoverage].riskLocationNumber,18,2,
+coverages[].other,yes,lines[].coverages[$type=CommonBusinessIncomeCoverage].utilityServicesCommunicationOverheadTransmissionLines,18,3,
+coverages[].other,yes,lines[].coverages[$type=CommonBusinessIncomeCoverage].utilityServicesPowerOverheadTransmissionLines,18,3,
+coverages[].numberOfDays,yes,lines[].coverages[$type=CommonBusinessIncomeCoverage].ordinaryPayrollLimitationDays,17,3,
+coverages[].limit,yes,lines[].coverages[$type=CommonPropertyCoverage].limit,16,2,
+insured.addressLines[],yes,parties[$type=InsuredParty].address[0].addressLine / extendedAddressLine,16,4,
+additionalInterests[],yes,parties[$type=AdditionalInterestsParty][] (name / address[0] / propertyDescriptionLine1-2),16,1,MOE12AT = PMSP1200 + PMSP12AT + CF LPINFO coverage
+coverages[].buildingNumber,yes,lines[].coverages[$type=CommercialFireSPLCLSCoverage].riskSubLocationNumber,15,2,
+coverages[].limit,yes,lines[].coverages[$type=CommercialFireSPLCLSCoverage].limit,15,2,
+coverages[].coinsurance,yes,lines[].coverages[$type=CommercialFireSPLCLSCoverage].coinsurance,15,2,
+coverages[].premium,yes,lines[].coverages[$type=CommercialFireSPLCLSCoverage].premium,15,2,
+insured.nameLine2,yes,parties[$type=InsuredParty].nameLine2,14,14,PMSP0200.FILLR3
+coverages[].classCode,yes,lines[].coverages[$type=CommonPREMOPCoverage].classCode,14,2,
+coverages[].deductible,yes,lines[].coverages[$type=CommonAutoREPOCMCoverage].deductible,12,1,
+coverages[].premium,yes,lines[].coverages[$type=CommonAutoRegistrationPlatesCoverage].premium,12,2,
+coverages[].causeOfLoss,yes,lines[].coverages[$type=CommercialFireSPLCLSCoverage].causeOfLoss,12,1,
+coverages[].limit,yes,lines[].coverages[$type=CommonAutoRegistrationPlatesCoverage].limit,10,2,
+locations[].premisesNumber,yes,forms[].riskLocationNumber,10,6,Premises the form is attached to
+agent.addressLines[],yes,parties[$type=AgencyParty].address[0],10,3,
+additionalInterests[].premisesNumber,yes,parties[$type=AdditionalInterestsParty][].riskLocationNumber,10,1,
+coverages[].limit,yes,lines[].coverages[$type=CommonAutoREPOCMCoverage].limit,9,1,
+coverages[].rate,yes,lines[].coverages[$type=CommonAutoREPOCMCoverage].rate,9,1,
+coverages[].premium,yes,lines[].coverages[$type=CommonAutoREPOCMCoverage].premium,9,1,
+agent.number,yes,parties[$type=AgencyParty].agencyCode,9,5,
+additionalInterests[].useCode,yes,parties[$type=AdditionalInterestsParty][].interestCode,9,2,printif on the interest use code
+coverages[].coverageCode,yes,lines[].coverages[$type=CommonBusinessIncomeCoverage].code,9,3,
+coverages[].other,yes,lines[].coverages[$type=CommonBusinessIncomeCoverage].utilityServicesWaterSupply,9,3,
+coverages[].causeOfLoss,yes,lines[].coverages[$type=CommonBusinessIncomeCoverage].causeOfLoss,9,3,
+coverages[].other,yes,lines[].coverages[$type=CommercialFireGLASSCoverage].glassTypeDescription,8,1,
+transaction.premiumChange,yes,amendments[last].netPremium,8,4,Additional vs return is the sign
+additionalInterests[].buildingNumber,yes,parties[$type=AdditionalInterestsParty][].riskSubLocationNumber,8,1,
+additionalInterests[].endorsementIndicator,yes,parties[$type=AdditionalInterestsParty][].isSubjectOfCurrentEndorsement,8,1,
+insured.dba,yes,parties[$type=InsuredParty].dba,8,6,BASCLT0100.DBA (same change as FACT-6013)
+locations[].buildingNumber,yes,forms[].riskSubLocationNumber,7,3,Building the form is attached to
+coverages[].other,yes,lines[].coverages[$type=CommercialFireLPINFOCoverage].descriptionLine1 / descriptionLine2,6,3,
+coverages[].limit,yes,lines[].coverages[$type=CommonBusinessIncomeCoverage].limit,6,2,
+coverages[].coverageSequence,yes,lines[].coverages[$type=CommonBusinessIncomeCoverage].coverageSequence,6,2,
+coverages[].other,yes,lines[].coverages[$type=CommonBusinessIncomeCoverage].utilityServicesWastewaterRemoval,6,2,
+insured.cityState,yes,parties[$type=InsuredParty].address[0].city + state,6,3,
+drivers[].name,yes,parties[$type=DriverParty][].fullName,6,6,Excluded drivers: DriverParty.exludedCode
+(unclassified) .USE0CODE,yes,parties[$type=AdditionalInterestsParty][].interestCode,5,2,printif on the interest use code
+coverages[].other,yes,lines[].coverages[$type=CommercialFireGLASSCoverage].lengthInches,4,1,
+coverages[].other,yes,lines[].coverages[$type=CommercialFireGLASSCoverage].widthInches,4,1,
+policy.agentPolicyNumber,yes,agentPolicyNumber,4,4,"A + agency code + C/F, as GENERAL.DAL AGENT_POLNUM builds it"
+policy.company.name,yes,parties[$type=InsuranceCompanyParty].fullName,4,3,
+coverages[].premium,yes,lines[].coverages[$type=CommonAutoREPOCoverage].premium,3,2,
+transaction.changeNumber,yes,amendments[last].number,3,2,
+coverages[].coverageSequence,yes,lines[].coverages[$type=CommercialFireSPLCLSCoverage].coverageSequence,3,1,
+coverages[].other,yes,lines[].coverages[$type=CommonBusinessIncomeCoverage].utilityServicesLimit,3,1,
+insured.zip,yes,parties[$type=InsuredParty].address[0].zipCode,3,3,
+coverages[].other,yes,lines[].coverages[$type=CommonAutoLIABCoverage].limit,2,2,Line-level liability limit
+coverages[].other,yes,lines[].coverages[$type=CommonAutoREPOCoverage].minimumPremium,2,2,
+policy.expirationDate,yes,expirationDate,2,2,
+locations[].premisesNumber,yes,locations[].number,1,1,
+coveredProperty[].description,yes,locations[].subLocations[].number,1,1,
+coverages[].rate,yes,lines[].coverages[$type=CommonAutoREPOCoverage].rate,1,1,
+coverages[].exposure,yes,lines[].coverages[$type=CommonAutoREPOCoverage].estimatedNumberOfRepossessions,1,1,
+coverages[].limit,yes,lines[].coverages[$type=CommonAutoREPOCOCoverage].limit,1,1,
+coverages[].deductible,yes,lines[].coverages[$type=CommonAutoREPOCOCoverage].deductible,1,1,
+coverages[].other,yes,lines[].coverages[$type=CommonAutoREPOCOCoverage].rate,1,1,
+coverages[].other,yes,lines[].coverages[$type=CommonAutoREPOCOCoverage].userFactor3,1,1,
+coverages[].other,yes,lines[].coverages[$type=CommonAutoREPOCOCoverage].userFactor4,1,1,
+coverages[].premium,yes,lines[].coverages[$type=CommonAutoREPOCOCoverage].premium,1,1,
+coverages[].limit,yes,lines[].coverages[$type=GeneralLiabilityPRODWDCoverage].deductible,1,1,
+coverages[].other,yes,lines[].coverages[$type=GeneralLiabilityPRODWDCoverage].participationPercentage,1,1,
+coverages[].premisesNumber,yes,lines[].coverages[$type=CommonWTRCFTCoverage].riskLocationNumber,1,1,
+coverages[].coverageSequence,yes,lines[].coverages[$type=CommonWTRCFTCoverage].coverageSequence,1,1,
+coverages[].premium,yes,lines[].coverages[$type=CommonWTRCFTCoverage].premium,1,1,
+(composed),n/a,,96,15,DocProd plumbing: intermediate variable / composed value / continuation line
+(continuation),n/a,,75,14,DocProd plumbing: intermediate variable / composed value / continuation line
+(intermediate),n/a,,29,11,DocProd plumbing: intermediate variable / composed value / continuation line
+(unclassified) .,n/a,,11,4,DocProd has no rule for it (noopfunc): printed blank or as overflow of another field
+coverages[].reportingBasis,n/a,,4,1,DocProd has no rule for it (noopfunc): printed blank or as overflow of another field
+coveredProperty[].description,n/a,,3,1,DocProd has no rule for it (noopfunc): printed blank or as overflow of another field
+(page numbering),n/a,,3,1,DocProd plumbing: intermediate variable / composed value / continuation line
+additionalInterests[].useCode,n/a,,2,1,DocProd has no rule for it (noopfunc): printed blank or as overflow of another field
+locations[].premisesNumber,n/a,,1,1,DocProd has no rule for it (noopfunc): printed blank or as overflow of another field
+(unclassified) .MEDPIPLMT #002,n/a,,1,1,DocProd has no rule for it (noopfunc): printed blank or as overflow of another field

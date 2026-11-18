@@ -1,0 +1,1231 @@
+{
+ "title": "WA commercial auto dec pages: template fields -> Orbital policy document",
+ "version": "0.1",
+ "date": "2026-10-22",
+ "contract": "../orbital-policy.schema.json",
+ "how": "Matched by meaning. Evidence: fact-docgen ProprietaryCommercialAuto section builders (template field <- CDM), fact-commercial-api Data.Point / Data.Provider (CDM <- DB2), orbital-services point-mapping-pack.json (Orbital <-> POINT).",
+ "farmForms": "DA 40/41/42 93 read the same template paths as DA 00/01/02 93. For them read quote.farmAuto instead of quote.commercialAuto and premium summary line FA instead of CA.",
+ "notation": {
+  "quote.commercialAuto.vehicles[]": "the ITEM THREE loop variable is `vehicle`",
+  "rating.premiumSummary.lines[line=CA]": "the commercial auto line of the premium summary",
+  "[x=y]": "select the array item whose x equals y",
+  "kind": "direct = an Orbital quote value; premium = the premium summary; derived = computed from Orbital values; requested = ORB-n from the Orbital team; constant = fixed; unused = not mapped yet"
+ },
+ "fields": [
+  {
+   "id": "policy-number",
+   "forms": [
+    "DA0093",
+    "DA4093",
+    "DA0193",
+    "DA4193",
+    "DA0293",
+    "DA4293"
+   ],
+   "templatePaths": [
+    "^Policy\\.PolicyNumber$"
+   ],
+   "meaning": "Policy number as printed",
+   "testValue": "CPP 1039223 01",
+   "cdmToday": "Policy.Number (formatted)",
+   "orbital": "policy.number.display",
+   "kind": "requested",
+   "requested": "ORB-1",
+   "confidence": "high"
+  },
+  {
+   "id": "form-of-business",
+   "forms": [
+    "DA0093",
+    "DA4093"
+   ],
+   "templatePaths": [
+    "^Policy\\.FormOfBusiness$"
+   ],
+   "meaning": "Insured's form of business",
+   "testValue": "CORPORATION",
+   "cdmToday": "InsuredParty.BusinessEntity",
+   "orbital": "insured.formOfBusiness (fallback: quote.namedInsured.entityType as printed text)",
+   "kind": "requested",
+   "confidence": "high",
+   "review": "Orbital entityType has 5 values (individual, corporation, llc, partnership, sole_proprietor) and reaches POINT only as an individual yes / no; POINT keeps 13 (e.g. Limited Liab Corporation, Trust, Joint Venture). Requested as ORB-10.",
+   "requested": "ORB-10",
+   "evidence": "fact-commercial-api Party.cs: BusinessEntity = BAH5TX (CPP) / BAPOTX lookup (FRM); Orbital point-mapping-pack: namedInsured.entityType -> lines.CA.cancellationFrm, values individual = Y, others = N.",
+   "reviewBy": "orbital"
+  },
+  {
+   "id": "insured-name",
+   "forms": [
+    "DA0093",
+    "DA4093"
+   ],
+   "templatePaths": [
+    "^Insured\\.FullName$"
+   ],
+   "meaning": "Named insured",
+   "testValue": "BARRON FINANCIAL SERVICES INC",
+   "cdmToday": "InsuredParty.FullName",
+   "orbital": "quote.namedInsured.name",
+   "kind": "direct",
+   "confidence": "high"
+  },
+  {
+   "id": "liability-symbols",
+   "forms": [
+    "DA0093",
+    "DA4093"
+   ],
+   "templatePaths": [
+    "^MOEPolicyDecInfo\\.ItemTwoScheduleOfCoveragesAndCoveredAutos\\.Liability\\.ApplicableCoveredAutoSymbols$"
+   ],
+   "meaning": "Liability: covered auto symbols",
+   "testValue": "7",
+   "cdmToday": "CommonAutoLine.OtherAutoSymbols / LiabilityAutoSymbols",
+   "orbital": "coveredAutoSymbols[line=CA, coverageCode=LIAB].symbols (joined with \" \")",
+   "kind": "requested",
+   "requested": "ORB-4",
+   "transform": "printed only when the coverage has premium",
+   "confidence": "high"
+  },
+  {
+   "id": "liability-limit",
+   "forms": [
+    "DA0093",
+    "DA4093"
+   ],
+   "templatePaths": [
+    "^MOEPolicyDecInfo\\.ItemTwoScheduleOfCoveragesAndCoveredAutos\\.Liability\\.Limit$"
+   ],
+   "meaning": "Liability: limit",
+   "testValue": "1000000",
+   "cdmToday": "vehicle LIAB limit, else HIRE / DOCL / NON* limit",
+   "orbital": "quote.commercialAuto.liabilityLimit",
+   "kind": "direct",
+   "confidence": "high"
+  },
+  {
+   "id": "liability-premium",
+   "forms": [
+    "DA0093",
+    "DA4093"
+   ],
+   "templatePaths": [
+    "^MOEPolicyDecInfo\\.ItemTwoScheduleOfCoveragesAndCoveredAutos\\.Liability\\.Premium$"
+   ],
+   "meaning": "Liability: premium",
+   "testValue": "1417",
+   "cdmToday": "CommonAutoLine.PremiumTotals.LiabilityPremium (POINT total)",
+   "orbital": "sum of rating.premiumSummary.lines[line=CA].units[vehicleId=vehicle.vehicleId].coverages[code=LIAB].premium over vehicles + rating.premiumSummary.lines[line=CA].coverages[code in HIRE, NONOWN, NONEMP, NONPAR, NONDON, NONVOL, DOC-L].premium",
+   "kind": "premium",
+   "transform": "sum of the listed coverage premiums; the row prints only when > 0",
+   "confidence": "medium",
+   "review": "Test policy checks: LIAB 1267 + HIRE 25 + NONOWN 125 = 1417. Confirm which line coverages POINT counts in the liability total.",
+   "evidence": "POINT coverage codes, which Orbital's premium summary carries unchanged (CommercialApiRatingProvider: Code = coverage.CoverageCode): fact-commercial-api Mapping/Db2/MappingTarget.cs maps each \"CA.<code>\" to its CDM coverage class. Drive-other-car codes are hyphenated (DOC-L, DOC-MP, DOC-UM, DOC-UN); DOCUMP / DOCUNP are not.",
+   "reviewBy": "orbital"
+  },
+  {
+   "id": "medpay-symbols",
+   "forms": [
+    "DA0093",
+    "DA4093"
+   ],
+   "templatePaths": [
+    "^MOEPolicyDecInfo\\.ItemTwoScheduleOfCoveragesAndCoveredAutos\\.AutoMedicalPayments\\.ApplicableCoveredAutoSymbols$"
+   ],
+   "meaning": "AutoMedicalPayments: covered auto symbols",
+   "testValue": "7",
+   "cdmToday": "CommonAutoLine.OtherAutoSymbols / LiabilityAutoSymbols",
+   "orbital": "coveredAutoSymbols[line=CA, coverageCode=MEDPAY].symbols (joined with \" \")",
+   "kind": "requested",
+   "requested": "ORB-4",
+   "transform": "printed only when the coverage has premium",
+   "confidence": "high"
+  },
+  {
+   "id": "medpay-limit",
+   "forms": [
+    "DA0093",
+    "DA4093"
+   ],
+   "templatePaths": [
+    "^MOEPolicyDecInfo\\.ItemTwoScheduleOfCoveragesAndCoveredAutos\\.AutoMedicalPayments\\.Limit$"
+   ],
+   "meaning": "AutoMedicalPayments: limit",
+   "testValue": "5000",
+   "cdmToday": "vehicle MEDPAY limit, else DOCMP",
+   "orbital": "quote.commercialAuto.medicalPaymentsLimit, else quote.commercialAuto.driveOtherCar.medicalPaymentsLimit",
+   "kind": "direct",
+   "confidence": "high",
+   "transform": "\"none\" prints nothing",
+   "evidence": "DocGen: vehicle MEDPAY limit, else DOC-MP. Orbital real quotes: medicalPaymentsLimit on 7 of 8 CA quotes; driveOtherCar.medicalPaymentsLimit on the quotes that write drive other car."
+  },
+  {
+   "id": "medpay-premium",
+   "forms": [
+    "DA0093",
+    "DA4093"
+   ],
+   "templatePaths": [
+    "^MOEPolicyDecInfo\\.ItemTwoScheduleOfCoveragesAndCoveredAutos\\.AutoMedicalPayments\\.Premium$"
+   ],
+   "meaning": "AutoMedicalPayments: premium",
+   "testValue": "27",
+   "cdmToday": "PremiumTotals.MedPayPremium",
+   "orbital": "sum of rating.premiumSummary.lines[line=CA].units[vehicleId=vehicle.vehicleId].coverages[code=MEDPAY].premium + rating.premiumSummary.lines[line=CA].coverages[code=DOC-MP].premium",
+   "kind": "premium",
+   "transform": "sum of the listed coverage premiums; the row prints only when > 0",
+   "confidence": "high"
+  },
+  {
+   "id": "pip-symbols",
+   "forms": [
+    "DA0093",
+    "DA4093"
+   ],
+   "templatePaths": [
+    "^MOEPolicyDecInfo\\.ItemTwoScheduleOfCoveragesAndCoveredAutos\\.PersonalInjuryProtection\\.ApplicableCoveredAutoSymbols$"
+   ],
+   "meaning": "PersonalInjuryProtection: covered auto symbols",
+   "testValue": "",
+   "cdmToday": "CommonAutoLine.OtherAutoSymbols / LiabilityAutoSymbols",
+   "orbital": "coveredAutoSymbols[line=CA, coverageCode=PIP].symbols (joined with \" \")",
+   "kind": "requested",
+   "requested": "ORB-4",
+   "transform": "printed only when the coverage has premium",
+   "confidence": "high"
+  },
+  {
+   "id": "pip-premium",
+   "forms": [
+    "DA0093",
+    "DA4093"
+   ],
+   "templatePaths": [
+    "^MOEPolicyDecInfo\\.ItemTwoScheduleOfCoveragesAndCoveredAutos\\.PersonalInjuryProtection\\.Premium$"
+   ],
+   "meaning": "PersonalInjuryProtection: premium",
+   "testValue": "",
+   "cdmToday": "PremiumTotals.PersonaInjuryProtectionPremium",
+   "orbital": "rating.premiumSummary.lines[line=CA].units[vehicleId=vehicle.vehicleId].coverages[code=PIP].premium (summed over vehicles)",
+   "kind": "premium",
+   "transform": "sum of the listed coverage premiums; the row prints only when > 0",
+   "confidence": "high",
+   "evidence": "POINT coverage codes, which Orbital's premium summary carries unchanged (CommercialApiRatingProvider: Code = coverage.CoverageCode): fact-commercial-api Mapping/Db2/MappingTarget.cs maps each \"CA.<code>\" to its CDM coverage class. Only PIP is mapped for CA; ADDPIP / BRDPIP have no CDM class, so the dec never counted them."
+  },
+  {
+   "id": "pip-or-policy",
+   "forms": [
+    "DA0093",
+    "DA4093"
+   ],
+   "templatePaths": [
+    "^MOEPolicyDecInfo\\.ItemTwoScheduleOfCoveragesAndCoveredAutos\\.PersonalInjuryProtection\\.ORPolicy$"
+   ],
+   "meaning": "PIP: \"Or Policy\" wording switch",
+   "testValue": "True",
+   "cdmToday": "ItemTwoSection_2606: ORPolicy = Bool(isOregon)",
+   "orbital": "quote.state == \"OR\"",
+   "kind": "derived",
+   "confidence": "high",
+   "transform": "true prints \"Full Cov/ No\" (Deductible), false prints \"N/A\"",
+   "evidence": "fact-docgen ItemTwoSection_2606.cs (ORPolicy = isOregon); DA 00 93 template condition."
+  },
+  {
+   "id": "collision-symbols",
+   "forms": [
+    "DA0093",
+    "DA4093"
+   ],
+   "templatePaths": [
+    "^MOEPolicyDecInfo\\.ItemTwoScheduleOfCoveragesAndCoveredAutos\\.PhysicalDamageCollisionCoverage\\.ApplicableCoveredAutoSymbols$"
+   ],
+   "meaning": "PhysicalDamageCollisionCoverage: covered auto symbols",
+   "testValue": "7",
+   "cdmToday": "CommonAutoLine.OtherAutoSymbols / LiabilityAutoSymbols",
+   "orbital": "coveredAutoSymbols[line=CA, coverageCode=COLL].symbols (joined with \" \")",
+   "kind": "requested",
+   "requested": "ORB-4",
+   "transform": "printed only when the coverage has premium",
+   "confidence": "high"
+  },
+  {
+   "id": "collision-premium",
+   "forms": [
+    "DA0093",
+    "DA4093"
+   ],
+   "templatePaths": [
+    "^MOEPolicyDecInfo\\.ItemTwoScheduleOfCoveragesAndCoveredAutos\\.PhysicalDamageCollisionCoverage\\.Premium$"
+   ],
+   "meaning": "PhysicalDamageCollisionCoverage: premium",
+   "testValue": "552",
+   "cdmToday": "PremiumTotals.CollisionPremium",
+   "orbital": "sum of rating.premiumSummary.lines[line=CA].units[vehicleId=vehicle.vehicleId].coverages[code=COLL].premium",
+   "kind": "premium",
+   "transform": "sum of the listed coverage premiums; the row prints only when > 0",
+   "confidence": "high"
+  },
+  {
+   "id": "comprehensive-symbols",
+   "forms": [
+    "DA0093",
+    "DA4093"
+   ],
+   "templatePaths": [
+    "^MOEPolicyDecInfo\\.ItemTwoScheduleOfCoveragesAndCoveredAutos\\.PhysicalDamageComprehensiveCoverage\\.ApplicableCoveredAutoSymbols$"
+   ],
+   "meaning": "PhysicalDamageComprehensiveCoverage: covered auto symbols",
+   "testValue": "7",
+   "cdmToday": "CommonAutoLine.OtherAutoSymbols / LiabilityAutoSymbols",
+   "orbital": "coveredAutoSymbols[line=CA, coverageCode=COMP].symbols (joined with \" \")",
+   "kind": "requested",
+   "requested": "ORB-4",
+   "transform": "printed only when the coverage has premium",
+   "confidence": "high"
+  },
+  {
+   "id": "comprehensive-premium",
+   "forms": [
+    "DA0093",
+    "DA4093"
+   ],
+   "templatePaths": [
+    "^MOEPolicyDecInfo\\.ItemTwoScheduleOfCoveragesAndCoveredAutos\\.PhysicalDamageComprehensiveCoverage\\.Premium$"
+   ],
+   "meaning": "PhysicalDamageComprehensiveCoverage: premium",
+   "testValue": "139",
+   "cdmToday": "PremiumTotals.ComprehensivePremium",
+   "orbital": "sum of rating.premiumSummary.lines[line=CA].units[vehicleId=vehicle.vehicleId].coverages[code=COMP].premium",
+   "kind": "premium",
+   "transform": "sum of the listed coverage premiums; the row prints only when > 0",
+   "confidence": "high"
+  },
+  {
+   "id": "specified-causes-symbols",
+   "forms": [
+    "DA0093",
+    "DA4093"
+   ],
+   "templatePaths": [
+    "^MOEPolicyDecInfo\\.ItemTwoScheduleOfCoveragesAndCoveredAutos\\.PhysicalDamageSpecifiedCausesOfLossCoverage\\.ApplicableCoveredAutoSymbols$"
+   ],
+   "meaning": "PhysicalDamageSpecifiedCausesOfLossCoverage: covered auto symbols",
+   "testValue": "",
+   "cdmToday": "CommonAutoLine.OtherAutoSymbols / LiabilityAutoSymbols",
+   "orbital": "coveredAutoSymbols[line=CA, coverageCode=SPEC].symbols (joined with \" \")",
+   "kind": "requested",
+   "requested": "ORB-4",
+   "transform": "printed only when the coverage has premium",
+   "confidence": "high"
+  },
+  {
+   "id": "specified-causes-premium",
+   "forms": [
+    "DA0093",
+    "DA4093"
+   ],
+   "templatePaths": [
+    "^MOEPolicyDecInfo\\.ItemTwoScheduleOfCoveragesAndCoveredAutos\\.PhysicalDamageSpecifiedCausesOfLossCoverage\\.Premium$"
+   ],
+   "meaning": "PhysicalDamageSpecifiedCausesOfLossCoverage: premium",
+   "testValue": "",
+   "cdmToday": "PremiumTotals.SpecifiedPerilsPremium",
+   "orbital": "sum of rating.premiumSummary.lines[line=CA].units[vehicleId=vehicle.vehicleId].coverages[code in SP, F, FT, FTW, LMT].premium",
+   "kind": "premium",
+   "transform": "sum of the listed coverage premiums; the row prints only when > 0",
+   "confidence": "high",
+   "evidence": "POINT coverage codes, which Orbital's premium summary carries unchanged (CommercialApiRatingProvider: Code = coverage.CoverageCode): fact-commercial-api Mapping/Db2/MappingTarget.cs maps each \"CA.<code>\" to its CDM coverage class."
+  },
+  {
+   "id": "towing-symbols",
+   "forms": [
+    "DA0093",
+    "DA4093"
+   ],
+   "templatePaths": [
+    "^MOEPolicyDecInfo\\.ItemTwoScheduleOfCoveragesAndCoveredAutos\\.PhysicalDamageTowingAndLaborCoverage\\.ApplicableCoveredAutoSymbols$"
+   ],
+   "meaning": "PhysicalDamageTowingAndLaborCoverage: covered auto symbols",
+   "testValue": "7",
+   "cdmToday": "CommonAutoLine.OtherAutoSymbols / LiabilityAutoSymbols",
+   "orbital": "coveredAutoSymbols[line=CA, coverageCode=TOW].symbols (joined with \" \")",
+   "kind": "requested",
+   "requested": "ORB-4",
+   "transform": "printed only when the coverage has premium",
+   "confidence": "high"
+  },
+  {
+   "id": "towing-limit",
+   "forms": [
+    "DA0093",
+    "DA4093"
+   ],
+   "templatePaths": [
+    "^MOEPolicyDecInfo\\.ItemTwoScheduleOfCoveragesAndCoveredAutos\\.PhysicalDamageTowingAndLaborCoverage\\.Limit$"
+   ],
+   "meaning": "PhysicalDamageTowingAndLaborCoverage: limit",
+   "testValue": "",
+   "cdmToday": "not printed (DocGen sends 0)",
+   "orbital": "quote.commercialAuto.towingAndLaborLimit",
+   "kind": "direct",
+   "confidence": "medium",
+   "review": "DocGen sends 0 and the form prints no towing limit today; confirm whether DA 00 93 should print towingAndLaborLimit.",
+   "reviewBy": "forms-owner"
+  },
+  {
+   "id": "towing-premium",
+   "forms": [
+    "DA0093",
+    "DA4093"
+   ],
+   "templatePaths": [
+    "^MOEPolicyDecInfo\\.ItemTwoScheduleOfCoveragesAndCoveredAutos\\.PhysicalDamageTowingAndLaborCoverage\\.Premium$"
+   ],
+   "meaning": "PhysicalDamageTowingAndLaborCoverage: premium",
+   "testValue": "2",
+   "cdmToday": "PremiumTotals.TowingPremium",
+   "orbital": "sum of rating.premiumSummary.lines[line=CA].units[vehicleId=vehicle.vehicleId].coverages[code=TOWING].premium",
+   "kind": "premium",
+   "transform": "sum of the listed coverage premiums; the row prints only when > 0",
+   "confidence": "high",
+   "evidence": "POINT coverage codes, which Orbital's premium summary carries unchanged (CommercialApiRatingProvider: Code = coverage.CoverageCode): fact-commercial-api Mapping/Db2/MappingTarget.cs maps each \"CA.<code>\" to its CDM coverage class. Premiums use TOWING; the covered auto symbols come from POINT's symbol table (ASCSCPP), which labels the row TOW."
+  },
+  {
+   "id": "underinsured-symbols",
+   "forms": [
+    "DA0093",
+    "DA4093"
+   ],
+   "templatePaths": [
+    "^MOEPolicyDecInfo\\.ItemTwoScheduleOfCoveragesAndCoveredAutos\\.UnderinsuredMotoristCoverage\\.ApplicableCoveredAutoSymbols$"
+   ],
+   "meaning": "UnderinsuredMotoristCoverage: covered auto symbols",
+   "testValue": "2",
+   "cdmToday": "CommonAutoLine.OtherAutoSymbols / LiabilityAutoSymbols",
+   "orbital": "coveredAutoSymbols[line=CA, coverageCode=UN].symbols (joined with \" \")",
+   "kind": "requested",
+   "requested": "ORB-4",
+   "transform": "printed only when the coverage has premium",
+   "confidence": "high"
+  },
+  {
+   "id": "underinsured-limit",
+   "forms": [
+    "DA0093",
+    "DA4093"
+   ],
+   "templatePaths": [
+    "^MOEPolicyDecInfo\\.ItemTwoScheduleOfCoveragesAndCoveredAutos\\.UnderinsuredMotoristCoverage\\.Limit$"
+   ],
+   "meaning": "UnderinsuredMotoristCoverage: limit",
+   "testValue": "1000000",
+   "cdmToday": "vehicle UN PerAccidentLimit, else DOCUN",
+   "orbital": "vehicle.coverages[code=UN].attrs (by limitType: CSL combinedSingleLimit, SL singleLimit, SPLIT bodilyInjuryLimit), else quote.commercialAuto.driveOtherCar.underinsuredMotoristsLimit",
+   "kind": "direct",
+   "confidence": "medium",
+   "evidence": "Orbital real quotes: on all 130 UN coverages the attribute limitType names holds the limit. DocGen falls back to DOC-UN.",
+   "transform": "driveOtherCar words -> amounts (valueTables.driveOtherCarLimit)",
+   "review": "How the dec prints a split-limit drive-other-car word is not confirmed; single-limit words are in the table.",
+   "reviewBy": "forms-owner"
+  },
+  {
+   "id": "underinsured-premium",
+   "forms": [
+    "DA0093",
+    "DA4093"
+   ],
+   "templatePaths": [
+    "^MOEPolicyDecInfo\\.ItemTwoScheduleOfCoveragesAndCoveredAutos\\.UnderinsuredMotoristCoverage\\.Premium$"
+   ],
+   "meaning": "UnderinsuredMotoristCoverage: premium",
+   "testValue": "182",
+   "cdmToday": "PremiumTotals.UnderinsuredMotoristPremium",
+   "orbital": "sum of rating.premiumSummary.lines[line=CA].units[vehicleId=vehicle.vehicleId].coverages[code in UN, UNPD].premium + rating.premiumSummary.lines[line=CA].coverages[code in DOC-UN, DOCUNP].premium",
+   "kind": "premium",
+   "transform": "sum of the listed coverage premiums; the row prints only when > 0",
+   "confidence": "medium",
+   "review": "WA prints UIM; confirm whether UNPD / DOCUNP belong in this total.",
+   "reviewBy": "orbital"
+  },
+  {
+   "id": "uninsured-symbols",
+   "forms": [
+    "DA0093",
+    "DA4093"
+   ],
+   "templatePaths": [
+    "^MOEPolicyDecInfo\\.ItemTwoScheduleOfCoveragesAndCoveredAutos\\.UninsuredMotoristCoverage\\.ApplicableCoveredAutoSymbols$"
+   ],
+   "meaning": "UninsuredMotoristCoverage: covered auto symbols",
+   "testValue": "",
+   "cdmToday": "CommonAutoLine.OtherAutoSymbols / LiabilityAutoSymbols",
+   "orbital": "coveredAutoSymbols[line=CA, coverageCode=UM].symbols (joined with \" \")",
+   "kind": "requested",
+   "requested": "ORB-4",
+   "transform": "printed only when the coverage has premium",
+   "confidence": "high"
+  },
+  {
+   "id": "uninsured-limit",
+   "forms": [
+    "DA0093",
+    "DA4093"
+   ],
+   "templatePaths": [
+    "^MOEPolicyDecInfo\\.ItemTwoScheduleOfCoveragesAndCoveredAutos\\.UninsuredMotoristCoverage\\.Limit$"
+   ],
+   "meaning": "UninsuredMotoristCoverage: limit",
+   "testValue": "",
+   "cdmToday": "vehicle UM PerAccidentLimit, else DOCUM",
+   "orbital": "quote.commercialAuto.uninsuredMotoristsCombinedSingleLimit / BodilyInjuryLimit by uninsuredMotoristsLimitBasis, else quote.commercialAuto.driveOtherCar.uninsuredMotoristsLimit",
+   "kind": "direct",
+   "confidence": "medium",
+   "evidence": "Orbital point-mapping-pack: uninsuredMotoristsLimitBasis -> umType (combinedSingle = CSL, singleLimit = SL, splitLimits = SPLIT), uninsuredMotoristsCombinedSingleLimit -> umCslLimit, uninsuredMotoristsBodilyInjuryLimit -> umSplitBiLmts.",
+   "transform": "driveOtherCar words -> amounts (valueTables.driveOtherCarLimit)",
+   "review": "How the dec prints a split-limit drive-other-car word (e.g. twentyFiveFiftySplitLimits) is not confirmed; single-limit words are in the table.",
+   "reviewBy": "forms-owner"
+  },
+  {
+   "id": "uninsured-premium",
+   "forms": [
+    "DA0093",
+    "DA4093"
+   ],
+   "templatePaths": [
+    "^MOEPolicyDecInfo\\.ItemTwoScheduleOfCoveragesAndCoveredAutos\\.UninsuredMotoristCoverage\\.Premium$"
+   ],
+   "meaning": "UninsuredMotoristCoverage: premium",
+   "testValue": "",
+   "cdmToday": "PremiumTotals.UninsuredMotoristPremium",
+   "orbital": "sum of rating.premiumSummary.lines[line=CA].units[vehicleId=vehicle.vehicleId].coverages[code in UM, UMPD].premium + rating.premiumSummary.lines[line=CA].coverages[code in DOC-UM, DOCUMP].premium",
+   "kind": "premium",
+   "transform": "sum of the listed coverage premiums; the row prints only when > 0",
+   "confidence": "medium",
+   "review": "Not written on the test policy. Confirm the UM premium codes.",
+   "reviewBy": "orbital"
+  },
+  {
+   "id": "total-premium",
+   "forms": [
+    "DA0093",
+    "DA4093"
+   ],
+   "templatePaths": [
+    "^MOEPolicyDecInfo\\.ItemTwoScheduleOfCoveragesAndCoveredAutos\\.TotalEstimatedPremium$"
+   ],
+   "meaning": "Total estimated premium for the line",
+   "testValue": "2319",
+   "cdmToday": "CommonAutoLine.Premium",
+   "orbital": "rating.premiumSummary.lines[line=CA].premium",
+   "kind": "premium",
+   "confidence": "high"
+  },
+  {
+   "id": "endorsements-premium",
+   "forms": [
+    "DA0093",
+    "DA4093"
+   ],
+   "templatePaths": [
+    "^MOEPolicyDecInfo\\.ItemTwoScheduleOfCoveragesAndCoveredAutos\\.EstimatedAdditionalPremiumForEndorsements$"
+   ],
+   "meaning": "Estimated additional premium for endorsements",
+   "testValue": "",
+   "cdmToday": "PremiumTotals.EstimatedAdditionalPremiumForEndorsements",
+   "orbital": "sum of the additional-endorsement coverage premiums below",
+   "kind": "derived",
+   "confidence": "medium",
+   "review": "Not on the test policy. Confirm POINT includes exactly the codes listed in additional-endorsements.",
+   "reviewBy": "orbital"
+  },
+  {
+   "id": "additional-endorsements",
+   "forms": [
+    "DA0093",
+    "DA4093"
+   ],
+   "templatePaths": [
+    "^MOEPolicyDecInfo\\.ItemTwoScheduleOfCoveragesAndCoveredAutos\\.AdditionalCoverageEndorsements\\."
+   ],
+   "meaning": "Additional coverage endorsements: name and premium (one row per coverage code)",
+   "testValue": "(none)",
+   "cdmToday": "line / vehicle coverages MINPRM, FINRES, HLDHRM, MHCNTS, RENTAL, SOUND, MANCA, EA9911, OPBI, TSMW (Description, sum of Premium)",
+   "orbital": "rating.premiumSummary.lines[line=CA].coverages and rating.premiumSummary.lines[line=CA].units[].coverages for those codes: premium; name from the Orbital coverage-codes reference (code -> description)",
+   "kind": "derived",
+   "transform": "group by code, sum premium, print the code's description",
+   "confidence": "medium",
+   "review": "Descriptions come from POINT today; confirm the Orbital coverage-codes names print the same.",
+   "reviewBy": "orbital"
+  },
+  {
+   "id": "additional-auto-symbols",
+   "forms": [
+    "DA0093",
+    "DA4093"
+   ],
+   "templatePaths": [
+    "^MOEPolicyDecInfo\\.ItemTwoScheduleOfCoveragesAndCoveredAutos\\.AdditionalAutoSymbols\\."
+   ],
+   "meaning": "Additional auto symbols 10 and 11",
+   "testValue": "(blank)",
+   "cdmToday": "always blank in DocGen",
+   "orbital": "—",
+   "kind": "constant",
+   "transform": "blank",
+   "confidence": "high"
+  },
+  {
+   "id": "vehicle-loop",
+   "forms": [
+    "DA0193",
+    "DA4193"
+   ],
+   "templatePaths": [],
+   "meaning": "ITEM THREE rows: one per owned auto",
+   "testValue": "1 vehicle",
+   "cdmToday": "Policy.InsuredAssets (AutoInsuredAsset)",
+   "orbital": "quote.commercialAuto.vehicles[]",
+   "kind": "direct",
+   "transform": "loop; join premiums by vehicleId, derived values by vehicleId (ORB-5)",
+   "confidence": "high"
+  },
+  {
+   "id": "auto-number",
+   "forms": [
+    "DA0193",
+    "DA4193"
+   ],
+   "templatePaths": [
+    "^MOEPolicyDecInfo\\.ItemThreeScheduleOfOwnedAutos\\.Vehicles\\.Vehicles\\[\\]\\.CovAutoNo$"
+   ],
+   "meaning": "Covered auto number",
+   "testValue": "1",
+   "cdmToday": "AutoInsuredAsset.InsuredAssetNumber",
+   "orbital": "vehicleDetails[vehicleId].number",
+   "kind": "requested",
+   "requested": "ORB-5",
+   "confidence": "high"
+  },
+  {
+   "id": "year",
+   "forms": [
+    "DA0193",
+    "DA4193"
+   ],
+   "templatePaths": [
+    "^MOEPolicyDecInfo\\.ItemThreeScheduleOfOwnedAutos\\.Vehicles\\.Vehicles\\[\\]\\.Year$"
+   ],
+   "meaning": "Model year",
+   "testValue": "2015",
+   "cdmToday": "AutoInsuredAsset.Year",
+   "orbital": "quote.commercialAuto.vehicles[].year",
+   "kind": "direct",
+   "confidence": "high"
+  },
+  {
+   "id": "description",
+   "forms": [
+    "DA0193",
+    "DA4193"
+   ],
+   "templatePaths": [
+    "^MOEPolicyDecInfo\\.ItemThreeScheduleOfOwnedAutos\\.Vehicles\\.Vehicles\\[\\]\\.DecscriptionOfCoveredAuto$"
+   ],
+   "meaning": "Description of covered auto",
+   "testValue": "JEEP RUBICON",
+   "cdmToday": "AutoInsuredAsset.VehicleDescription (POINT text)",
+   "orbital": "vehicleDetails[vehicleId].description",
+   "kind": "requested",
+   "requested": "ORB-5",
+   "confidence": "high",
+   "evidence": "The CDM prints POINT's own description (ASB5CPP.B5DCNB). Orbital make / model are not in the POINT mapping pack, so they are empty on quotes read from POINT; make + model is only a fallback for quotes created in Orbital."
+  },
+  {
+   "id": "vin",
+   "forms": [
+    "DA0193",
+    "DA4193"
+   ],
+   "templatePaths": [
+    "^MOEPolicyDecInfo\\.ItemThreeScheduleOfOwnedAutos\\.Vehicles\\.Vehicles\\[\\]\\.CoveredAutoVIN$"
+   ],
+   "meaning": "VIN",
+   "testValue": "1C4BJWFG0FL678350",
+   "cdmToday": "AutoInsuredAsset.Vin",
+   "orbital": "quote.commercialAuto.vehicles[].vin",
+   "kind": "direct",
+   "confidence": "high"
+  },
+  {
+   "id": "garage-location",
+   "forms": [
+    "DA0193",
+    "DA4193"
+   ],
+   "templatePaths": [
+    "^MOEPolicyDecInfo\\.ItemThreeScheduleOfOwnedAutos\\.Vehicles\\.Vehicles\\[\\]\\.GarageLocation$"
+   ],
+   "meaning": "Garage location (state)",
+   "testValue": "WA",
+   "cdmToday": "AutoInsuredAsset.RateState",
+   "orbital": "quote.commercialAuto.vehicles[].garagingLocation.state",
+   "kind": "direct",
+   "confidence": "high",
+   "evidence": "Orbital point-mapping-pack: vehicles[].garagingLocation.state -> lines.CA.units[].state, POINT \"GU RATE STATE\" (quote-import.map.json), the same rate state the CDM prints (AutoInsuredAsset.RateState = ASB5CPP.B5BCCD)."
+  },
+  {
+   "id": "territory",
+   "forms": [
+    "DA0193",
+    "DA4193"
+   ],
+   "templatePaths": [
+    "^MOEPolicyDecInfo\\.ItemThreeScheduleOfOwnedAutos\\.Vehicles\\.Vehicles\\[\\]\\.Territory$"
+   ],
+   "meaning": "Rating territory",
+   "testValue": "005",
+   "cdmToday": "AutoInsuredAsset.TerritoryCode",
+   "orbital": "vehicleDetails[vehicleId].ratingTerritory, else quote.commercialAuto.vehicles[].ratingTerritory",
+   "kind": "direct",
+   "requested": "ORB-5",
+   "confidence": "medium",
+   "review": "POINT recomputes territory when it rates (Orbital work item wi-86), so the rated value should come back from Orbital.",
+   "reviewBy": "orbital"
+  },
+  {
+   "id": "class-code",
+   "forms": [
+    "DA0193",
+    "DA4193"
+   ],
+   "templatePaths": [
+    "^MOEPolicyDecInfo\\.ItemThreeScheduleOfOwnedAutos\\.Vehicles\\.Vehicles\\[\\]\\.ClassCode$"
+   ],
+   "meaning": "Class code",
+   "testValue": "7391",
+   "cdmToday": "AutoInsuredAsset.ClassCode",
+   "orbital": "quote.commercialAuto.vehicles[].classCode",
+   "kind": "direct",
+   "confidence": "high"
+  },
+  {
+   "id": "cost-new",
+   "forms": [
+    "DA0193",
+    "DA4193"
+   ],
+   "templatePaths": [
+    "^MOEPolicyDecInfo\\.ItemThreeScheduleOfOwnedAutos\\.Vehicles\\.Vehicles\\[\\]\\.CostNew\\."
+   ],
+   "meaning": "Cost new",
+   "testValue": "63000",
+   "cdmToday": "AutoInsuredAsset.CostNew",
+   "orbital": "quote.commercialAuto.vehicles[].costNew",
+   "kind": "direct",
+   "transform": "printed only when > 0",
+   "confidence": "high"
+  },
+  {
+   "id": "age-group",
+   "forms": [
+    "DA0193",
+    "DA4193"
+   ],
+   "templatePaths": [
+    "^MOEPolicyDecInfo\\.ItemThreeScheduleOfOwnedAutos\\.Vehicles\\.Vehicles\\[\\]\\.AgeGroup\\."
+   ],
+   "meaning": "Age group",
+   "testValue": "5",
+   "cdmToday": "AutoInsuredAsset.AgeGroup",
+   "orbital": "vehicleDetails[vehicleId].ageGroup",
+   "kind": "requested",
+   "requested": "ORB-5",
+   "confidence": "high"
+  },
+  {
+   "id": "size-class",
+   "forms": [
+    "DA0193",
+    "DA4193"
+   ],
+   "templatePaths": [
+    "^MOEPolicyDecInfo\\.ItemThreeScheduleOfOwnedAutos\\.Vehicles\\.Vehicles\\[\\]\\.GVWGCWRadiusUseSeatingCapacityORPrivatePassengerUse$"
+   ],
+   "meaning": "GVW / GCW / radius / use / seating or private passenger",
+   "testValue": "PPT/ALL OTHER",
+   "cdmToday": "AutoInsuredAsset.Size",
+   "orbital": "vehicleDetails[vehicleId].sizeClass",
+   "kind": "requested",
+   "requested": "ORB-5",
+   "confidence": "high"
+  },
+  {
+   "id": "veh-liability-premium",
+   "forms": [
+    "DA0193",
+    "DA4193"
+   ],
+   "templatePaths": [
+    "^MOEPolicyDecInfo\\.ItemThreeScheduleOfOwnedAutos\\.Vehicles\\.Vehicles\\[\\]\\.LiabilityPremium(\\.|$)"
+   ],
+   "meaning": "Per-auto LIAB premium",
+   "testValue": "1267",
+   "cdmToday": "vehicle LIAB premium",
+   "orbital": "rating.premiumSummary.lines[line=CA].units[vehicleId=vehicle.vehicleId].coverages[code=LIAB].premium",
+   "kind": "premium",
+   "transform": "printed only when the vehicle has the coverage",
+   "confidence": "high"
+  },
+  {
+   "id": "veh-medpay-premium",
+   "forms": [
+    "DA0193",
+    "DA4193"
+   ],
+   "templatePaths": [
+    "^MOEPolicyDecInfo\\.ItemThreeScheduleOfOwnedAutos\\.Vehicles\\.Vehicles\\[\\]\\.AutoMedicalPremium(\\.|$)"
+   ],
+   "meaning": "Per-auto MEDPAY premium",
+   "testValue": "27",
+   "cdmToday": "vehicle MEDPAY premium",
+   "orbital": "rating.premiumSummary.lines[line=CA].units[vehicleId=vehicle.vehicleId].coverages[code=MEDPAY].premium",
+   "kind": "premium",
+   "transform": "printed only when the vehicle has the coverage",
+   "confidence": "high"
+  },
+  {
+   "id": "veh-pip-premium",
+   "forms": [
+    "DA0193",
+    "DA4193"
+   ],
+   "templatePaths": [
+    "^MOEPolicyDecInfo\\.ItemThreeScheduleOfOwnedAutos\\.Vehicles\\.Vehicles\\[\\]\\.PIP(\\.|$)"
+   ],
+   "meaning": "Per-auto PIP premium",
+   "testValue": "",
+   "cdmToday": "vehicle PIP premium",
+   "orbital": "rating.premiumSummary.lines[line=CA].units[vehicleId=vehicle.vehicleId].coverages[code=PIP].premium",
+   "kind": "premium",
+   "transform": "printed only when the vehicle has the coverage",
+   "confidence": "medium"
+  },
+  {
+   "id": "veh-um-un-premium",
+   "forms": [
+    "DA0193",
+    "DA4193"
+   ],
+   "templatePaths": [
+    "^MOEPolicyDecInfo\\.ItemThreeScheduleOfOwnedAutos\\.Vehicles\\.Vehicles\\[\\]\\.UninsuredOrUnderinsuredMotorist(\\.|$)"
+   ],
+   "meaning": "Per-auto UM / UIM premium",
+   "testValue": "182",
+   "cdmToday": "vehicle UM + UN + UMPD + UNPD premiums",
+   "orbital": "sum of rating.premiumSummary.lines[line=CA].units[vehicleId=vehicle.vehicleId].coverages[code in UM, UN, UMPD, UNPD].premium",
+   "kind": "premium",
+   "confidence": "high"
+  },
+  {
+   "id": "veh-comp-deductible",
+   "forms": [
+    "DA0193",
+    "DA4193"
+   ],
+   "templatePaths": [
+    "^MOEPolicyDecInfo\\.ItemThreeScheduleOfOwnedAutos\\.Vehicles\\.Vehicles\\[\\]\\.PhysicalDamageCoveragePremiums\\.Comprehensive\\.Deductible"
+   ],
+   "meaning": "Per-auto comprehensive deductible",
+   "testValue": "1000",
+   "cdmToday": "vehicle COMP Deductible",
+   "orbital": "quote.commercialAuto.vehicles[].comprehensiveDeductible",
+   "kind": "direct",
+   "confidence": "high"
+  },
+  {
+   "id": "veh-comp-premium",
+   "forms": [
+    "DA0193",
+    "DA4193"
+   ],
+   "templatePaths": [
+    "^MOEPolicyDecInfo\\.ItemThreeScheduleOfOwnedAutos\\.Vehicles\\.Vehicles\\[\\]\\.PhysicalDamageCoveragePremiums\\.Comprehensive(\\.IsProvided|\\.Premium.*|$)"
+   ],
+   "meaning": "Per-auto comprehensive premium",
+   "testValue": "139",
+   "cdmToday": "vehicle COMP premium",
+   "orbital": "rating.premiumSummary.lines[line=CA].units[vehicleId=vehicle.vehicleId].coverages[code=COMP].premium",
+   "kind": "premium",
+   "confidence": "high"
+  },
+  {
+   "id": "veh-coll-deductible",
+   "forms": [
+    "DA0193",
+    "DA4193"
+   ],
+   "templatePaths": [
+    "^MOEPolicyDecInfo\\.ItemThreeScheduleOfOwnedAutos\\.Vehicles\\.Vehicles\\[\\]\\.PhysicalDamageCoveragePremiums\\.Collision\\.Deductible"
+   ],
+   "meaning": "Per-auto collision deductible",
+   "testValue": "1000",
+   "cdmToday": "vehicle COLL Deductible",
+   "orbital": "quote.commercialAuto.vehicles[].collisionDeductible",
+   "kind": "direct",
+   "confidence": "high"
+  },
+  {
+   "id": "veh-coll-premium",
+   "forms": [
+    "DA0193",
+    "DA4193"
+   ],
+   "templatePaths": [
+    "^MOEPolicyDecInfo\\.ItemThreeScheduleOfOwnedAutos\\.Vehicles\\.Vehicles\\[\\]\\.PhysicalDamageCoveragePremiums\\.Collision(\\.IsProvided|\\.Premium.*|$)"
+   ],
+   "meaning": "Per-auto collision premium",
+   "testValue": "552",
+   "cdmToday": "vehicle COLL premium",
+   "orbital": "rating.premiumSummary.lines[line=CA].units[vehicleId=vehicle.vehicleId].coverages[code=COLL].premium",
+   "kind": "premium",
+   "confidence": "high"
+  },
+  {
+   "id": "veh-scol-premium",
+   "forms": [
+    "DA0193",
+    "DA4193"
+   ],
+   "templatePaths": [
+    "^MOEPolicyDecInfo\\.ItemThreeScheduleOfOwnedAutos\\.Vehicles\\.Vehicles\\[\\]\\.PhysicalDamageCoveragePremiums\\.SpecifiedCause"
+   ],
+   "meaning": "Per-auto specified causes of loss premium",
+   "testValue": "",
+   "cdmToday": "vehicle F / FT / FTW / LMT / SP premium",
+   "orbital": "rating.premiumSummary.lines[line=CA].units[vehicleId=vehicle.vehicleId].coverages[code in SP, F, FT, FTW, LMT].premium",
+   "kind": "premium",
+   "confidence": "high",
+   "evidence": "POINT coverage codes, which Orbital's premium summary carries unchanged (CommercialApiRatingProvider: Code = coverage.CoverageCode): fact-commercial-api Mapping/Db2/MappingTarget.cs maps each \"CA.<code>\" to its CDM coverage class."
+  },
+  {
+   "id": "veh-towing-premium",
+   "forms": [
+    "DA0193",
+    "DA4193"
+   ],
+   "templatePaths": [
+    "^MOEPolicyDecInfo\\.ItemThreeScheduleOfOwnedAutos\\.Vehicles\\.Vehicles\\[\\]\\.PhysicalDamageCoveragePremiums\\.TowingAndLabor"
+   ],
+   "meaning": "Per-auto towing premium",
+   "testValue": "2",
+   "cdmToday": "vehicle TOWING premium",
+   "orbital": "rating.premiumSummary.lines[line=CA].units[vehicleId=vehicle.vehicleId].coverages[code=TOWING].premium",
+   "kind": "premium",
+   "confidence": "high"
+  },
+  {
+   "id": "veh-pd-limit",
+   "forms": [
+    "DA0193",
+    "DA4193"
+   ],
+   "templatePaths": [
+    "^MOEPolicyDecInfo\\.ItemThreeScheduleOfOwnedAutos\\.Vehicles\\.Vehicles\\[\\]\\.PhysicalDamageCoveragePremiums\\.Limit"
+   ],
+   "meaning": "Physical damage limit: stated amount, else \"ACV\"",
+   "testValue": "ACV",
+   "cdmToday": "COMP / COLL / SCL limit, else StatedAmount, else ACV",
+   "orbital": "quote.commercialAuto.vehicles[].statedValue",
+   "kind": "derived",
+   "transform": "statedValue > 0 ? amount : \"ACV\"",
+   "confidence": "high"
+  },
+  {
+   "id": "veh-total-premium",
+   "forms": [
+    "DA0193",
+    "DA4193"
+   ],
+   "templatePaths": [
+    "^MOEPolicyDecInfo\\.ItemThreeScheduleOfOwnedAutos\\.Vehicles\\.Vehicles\\[\\]\\.CovAutoTotalPremium"
+   ],
+   "meaning": "Per-auto total premium",
+   "testValue": "2169",
+   "cdmToday": "AutoInsuredAsset.TotalPremium",
+   "orbital": "rating.premiumSummary.lines[line=CA].units[vehicleId=vehicle.vehicleId].premium",
+   "kind": "premium",
+   "confidence": "high"
+  },
+  {
+   "id": "hired-cost-of-hire",
+   "forms": [
+    "DA0293",
+    "DA4293"
+   ],
+   "templatePaths": [
+    "^MOEPolicyDecInfo\\.ItemFourHiredOrBorrowedCoveredAutoCoverageAndPremiums\\.LiabilityCoverage\\.EstimatedCostofHire$"
+   ],
+   "meaning": "Hired auto liability: estimated cost of hire",
+   "testValue": "0",
+   "cdmToday": "HIRE.EstimatedCostOfHire",
+   "orbital": "quote.commercialAuto.hiredAutoCostOfHire",
+   "kind": "direct",
+   "confidence": "high"
+  },
+  {
+   "id": "hired-rate",
+   "forms": [
+    "DA0293",
+    "DA4293"
+   ],
+   "templatePaths": [
+    "^MOEPolicyDecInfo\\.ItemFourHiredOrBorrowedCoveredAutoCoverageAndPremiums\\.LiabilityCoverage\\.RatePerEachCostOfHire$"
+   ],
+   "meaning": "Hired auto liability: rate per $100 cost of hire",
+   "testValue": "1.37600",
+   "cdmToday": "HIRE.EstimatedCostOfHireRatePer100 (POINT rating)",
+   "orbital": "ratingFactors[line=CA, coverageCode=HIRE, name=ratePer100CostOfHire].value",
+   "kind": "requested",
+   "requested": "ORB-9",
+   "transform": "5 decimals",
+   "confidence": "high"
+  },
+  {
+   "id": "hired-factor",
+   "forms": [
+    "DA0293",
+    "DA4293"
+   ],
+   "templatePaths": [
+    "^MOEPolicyDecInfo\\.ItemFourHiredOrBorrowedCoveredAutoCoverageAndPremiums\\.LiabilityCoverage\\.Factor$"
+   ],
+   "meaning": "Hired auto liability: factor (if primary)",
+   "testValue": "(blank)",
+   "cdmToday": "not built by DocGen (always blank)",
+   "orbital": "—",
+   "kind": "constant",
+   "transform": "blank",
+   "confidence": "high",
+   "review": "Printed blank today; confirm the form never needs it.",
+   "reviewBy": "forms-owner"
+  },
+  {
+   "id": "hired-premium",
+   "forms": [
+    "DA0293",
+    "DA4293"
+   ],
+   "templatePaths": [
+    "^MOEPolicyDecInfo\\.ItemFourHiredOrBorrowedCoveredAutoCoverageAndPremiums\\.LiabilityCoverage\\.(Premium|TotalPremium)$"
+   ],
+   "meaning": "Hired auto liability: premium and total",
+   "testValue": "25",
+   "cdmToday": "HIRE.Premium",
+   "orbital": "rating.premiumSummary.lines[line=CA].coverages[code=HIRE].premium",
+   "kind": "premium",
+   "confidence": "high"
+  },
+  {
+   "id": "hired-state",
+   "forms": [
+    "DA0293",
+    "DA4293"
+   ],
+   "templatePaths": [
+    "^MOEPolicyDecInfo\\.ItemFourHiredOrBorrowedCoveredAutoCoverageAndPremiums\\.LiabilityCoverage\\.State$"
+   ],
+   "meaning": "Hired auto liability: state",
+   "testValue": "WA",
+   "cdmToday": "HIRE.State",
+   "orbital": "rating.premiumSummary.lines[line=CA].coverages[code=HIRE].state",
+   "kind": "premium",
+   "confidence": "high"
+  },
+  {
+   "id": "hired-pd-deductible",
+   "forms": [
+    "DA0293",
+    "DA4293"
+   ],
+   "templatePaths": [
+    "^MOEPolicyDecInfo\\.ItemFourHiredOrBorrowedCoveredAutoCoverageAndPremiums\\.PhysicalDamageCoverageRatingBasisCostOfHire\\.(Collision|Comprehensive)\\.Deductible$"
+   ],
+   "meaning": "Hired auto physical damage: deductibles",
+   "testValue": "(not written)",
+   "cdmToday": "HIRECO / HIRECM Deductible",
+   "orbital": "quote.commercialAuto.hiredAutoCollisionDeductible / quote.commercialAuto.hiredAutoComprehensiveDeductible",
+   "kind": "direct",
+   "confidence": "high"
+  },
+  {
+   "id": "hired-pd-cost",
+   "forms": [
+    "DA0293",
+    "DA4293"
+   ],
+   "templatePaths": [
+    "^MOEPolicyDecInfo\\.ItemFourHiredOrBorrowedCoveredAutoCoverageAndPremiums\\.PhysicalDamageCoverageRatingBasisCostOfHire\\.\\w+\\.EstimatedAnnualCostOfHire$"
+   ],
+   "meaning": "Hired auto physical damage: estimated annual cost of hire",
+   "testValue": "(not written)",
+   "cdmToday": "HIRECO / HIRECM / HIRESP EstimatedCostOfHire",
+   "orbital": "quote.commercialAuto.hiredAutoCostOfHire",
+   "kind": "direct",
+   "confidence": "high",
+   "evidence": "Orbital point-mapping-pack: commercialAuto.hiredAutoCostOfHire -> lines.CA.hiredAutoCost, the only cost of hire in the contract, so every hired coverage is rated on it."
+  },
+  {
+   "id": "hired-pd-rate",
+   "forms": [
+    "DA0293",
+    "DA4293"
+   ],
+   "templatePaths": [
+    "^MOEPolicyDecInfo\\.ItemFourHiredOrBorrowedCoveredAutoCoverageAndPremiums\\.PhysicalDamageCoverageRatingBasisCostOfHire\\.\\w+\\.RatePerEachAnnualCostOfHire$"
+   ],
+   "meaning": "Hired auto physical damage: rate per $100",
+   "testValue": "(not written)",
+   "cdmToday": "HIRECO / HIRECM / HIRESP rate per 100",
+   "orbital": "ratingFactors[line=CA, coverageCode=HIRECO|HIRECM|HIRESP, name=ratePer100CostOfHire].value",
+   "kind": "requested",
+   "requested": "ORB-9",
+   "confidence": "high"
+  },
+  {
+   "id": "hired-pd-premium",
+   "forms": [
+    "DA0293",
+    "DA4293"
+   ],
+   "templatePaths": [
+    "^MOEPolicyDecInfo\\.ItemFourHiredOrBorrowedCoveredAutoCoverageAndPremiums\\.PhysicalDamageCoverageRatingBasisCostOfHire\\.(\\w+\\.Premium|TotalPremium)$"
+   ],
+   "meaning": "Hired auto physical damage: premiums and total",
+   "testValue": "(not written)",
+   "cdmToday": "HIRECO / HIRECM / HIRESP Premium",
+   "orbital": "rating.premiumSummary.lines[line=CA].coverages[code in HIRECO, HIRECM, HIRESP].premium",
+   "kind": "premium",
+   "confidence": "high",
+   "evidence": "POINT coverage codes, which Orbital's premium summary carries unchanged (CommercialApiRatingProvider: Code = coverage.CoverageCode): fact-commercial-api Mapping/Db2/MappingTarget.cs maps each \"CA.<code>\" to its CDM coverage class. (CA.HIRECO, CA.HIRECM, CA.HIRESP)."
+  },
+  {
+   "id": "hired-pd-limit",
+   "forms": [
+    "DA0293",
+    "DA4293"
+   ],
+   "templatePaths": [
+    "^MOEPolicyDecInfo\\.ItemFourHiredOrBorrowedCoveredAutoCoverageAndPremiums\\.PhysicalDamageCoverageRatingBasisCostOfHire\\.\\w+\\.Limit$"
+   ],
+   "meaning": "Hired auto physical damage: limit",
+   "testValue": "(blank)",
+   "cdmToday": "always blank in DocGen",
+   "orbital": "—",
+   "kind": "constant",
+   "transform": "blank",
+   "confidence": "high"
+  },
+  {
+   "id": "nonown-category",
+   "forms": [
+    "DA0293",
+    "DA4293"
+   ],
+   "templatePaths": [
+    "^MOEPolicyDecInfo\\.ItemFiveScheduleForNonOwnershipLiability\\.(AutoServiceOperations|OtherThankAutoServiceOperationsPartnershipsLLCs|PartnershipsOrLLCs|OtherThanASocialServiceAgency|SocialServiceAgency)\\.\\w+\\.IsProvided$"
+   ],
+   "meaning": "Non-ownership rating category the insured falls in",
+   "testValue": "other than social service",
+   "cdmToday": "NonOwnershipLiability.IsSocialServiceAgency / IsAutoServiceOperation / IsPartnershipOrLLC",
+   "orbital": "quote.commercialAuto.nonOwnedAutoBasis (socialServiceAgency / otherThanSocialService / otherThanAutoDealer), quote.commercialAuto.hasGarageServiceOperations, quote.namedInsured.entityType (partnership / llc)",
+   "kind": "derived",
+   "confidence": "medium",
+   "review": "Category rules are in ItemFiveSection. \"Auto service operations\" = hasGarageServiceOperations is assumed; \"partnership or LLC\" needs the form of business, which Orbital doesn't carry on quotes read from POINT (ORB-10).",
+   "reviewBy": "orbital"
+  },
+  {
+   "id": "nonown-counts",
+   "forms": [
+    "DA0293",
+    "DA4293"
+   ],
+   "templatePaths": [
+    "^MOEPolicyDecInfo\\.ItemFiveScheduleForNonOwnershipLiability\\.\\w+\\.NumberOf(Employees|Partners|Volunteers)\\.Number"
+   ],
+   "meaning": "Non-ownership: number of employees, partners, volunteers",
+   "testValue": "(none, prints IF ANY)",
+   "cdmToday": "NONOWN.NumberOfEmployees, NONPAR.NumberOfPartners, NONVOL.NumberOfVolunteers",
+   "orbital": "quote.commercialAuto.nonOwnedEmployeeCount, quote.commercialAuto.nonOwnedVolunteerCount, quote.commercialAuto.coverages[code=NONPAR].attrs.partnerCount",
+   "kind": "derived",
+   "transform": "count > 0 ? count : \"IF ANY\"",
+   "confidence": "high",
+   "evidence": "Orbital point-mapping-pack: nonOwnedEmployeeCount -> nonownEmplys, nonOwnedVolunteerCount -> nonownVoluntr, coverages[NONPAR].attrs.partnerCount -> nonownPartner."
+  },
+  {
+   "id": "nonown-premiums",
+   "forms": [
+    "DA0293",
+    "DA4293"
+   ],
+   "templatePaths": [
+    "^MOEPolicyDecInfo\\.ItemFiveScheduleForNonOwnershipLiability\\.\\w+\\.NumberOf(Employees|Partners|Volunteers)\\.Premium"
+   ],
+   "meaning": "Non-ownership: premium per category",
+   "testValue": "125 (employees)",
+   "cdmToday": "NONOWN / NONEMP / NONPAR / NONDON / NONVOL premiums",
+   "orbital": "rating.premiumSummary.lines[line=CA].coverages[code in NONOWN, NONEMP, NONPAR, NONDON, NONVOL].premium",
+   "kind": "premium",
+   "transform": "summed per category as ItemFiveSection does",
+   "confidence": "medium"
+  },
+  {
+   "id": "nonown-total",
+   "forms": [
+    "DA0293",
+    "DA4293"
+   ],
+   "templatePaths": [
+    "^MOEPolicyDecInfo\\.ItemFiveScheduleForNonOwnershipLiability\\.TotalPremium$"
+   ],
+   "meaning": "Non-ownership: total premium",
+   "testValue": "125",
+   "cdmToday": "sum of NONOWN, NONEMP, NONPAR, NONDON, NONVOL",
+   "orbital": "sum of rating.premiumSummary.lines[line=CA].coverages[code in NONOWN, NONEMP, NONPAR, NONDON, NONVOL].premium",
+   "kind": "premium",
+   "confidence": "high"
+  }
+ ],
+ "valueTables": {
+  "driveOtherCarLimit": {
+   "description": "commercialAuto.driveOtherCar.uninsuredMotoristsLimit / underinsuredMotoristsLimit (Orbital filed menu word) -> the amount the dec prints. Split-limit words (tenThousandSplitLimits, twentyFiveThousandSplitLimits, twentyFiveFiftySplitLimits) are not in the table yet: see the review on the limit entries.",
+   "values": {
+    "fiftyThousand": 50000,
+    "sixtyThousandSingleLimit": 60000,
+    "sixtyFiveThousandSingleLimit": 65000,
+    "seventyThousandSingleLimit": 70000,
+    "eightyThousandSingleLimit": 80000,
+    "oneHundredThousand": 100000,
+    "oneHundredTwentyFiveThousandSingleLimit": 125000,
+    "oneHundredFiftyThousandSingleLimit": 150000,
+    "twoHundredThousandSingleLimit": 200000,
+    "twoHundredFiftyThousand": 250000,
+    "threeHundredThousandSingleLimit": 300000,
+    "threeHundredFiftyThousandSingleLimit": 350000,
+    "fourHundredThousandSingleLimit": 400000,
+    "fiveHundredThousand": 500000,
+    "sixHundredThousandSingleLimit": 600000,
+    "sevenHundredFiftyThousandSingleLimit": 750000,
+    "sevenHundredFiftyThousandCombinedOrSingle": 750000,
+    "oneMillionSingleLimit": 1000000,
+    "twentyThousandSingleLimit": 20000,
+    "none": null
+   }
+  }
+ },
+ "checks": {
+  "mockPolicy": "models/orbital-policy/orbital-policy.sample.json (WA CPP 1039223 01): the mapping reproduces all 37 printed values that have a value.",
+  "realQuotes": "orbital-services point-mapper/round-trip/tst real-ca-* (8 quotes, 97 vehicles) and real-fa-* (7 quotes, 131 vehicles): every quote path the mapping reads is populated, except namedInsured.entityType (never: ORB-10), vehicle make / model (never: ORB-5), garagingLocationId (never; the mapping reads garagingLocation.state, always present), ratingTerritory (96 of 97 CA vehicles: ORB-5). vehicleId, the premium join key, is on every vehicle.",
+  "noUnitsVariants": "fact-docgen FormRenderTests DA0093 / DA4093 Without_Units_* (20 cases): all 26 printed rows match the mapping's symbols and limits, including the UM limit from the drive-other-car coverage (DOC-UM). Their premium totals are hand-set in the tests (e.g. a $1,417 liability total on a $25 non-owned coverage), so they cannot check premiums or which rows print.",
+  "notCovered": "No case writes PIP, specified causes of loss, hired auto physical damage, additional coverage endorsements, more than one owned auto on a dec, or a stated value; and no case has real POINT premium totals other than the base policy."
+ }
+}

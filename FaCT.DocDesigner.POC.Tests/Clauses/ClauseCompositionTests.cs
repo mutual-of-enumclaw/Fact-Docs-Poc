@@ -28,7 +28,8 @@ public sealed class ClauseAppFactory : WebApplicationFactory<Program>
 			["Comments:Root"] = Folder.CommentsRoot,
 			["Spelling:Root"] = Folder.SpellingRoot,
 			["Audit:Root"] = Folder.AuditRoot,
-			["Themes:Root"] = Folder.ThemesRoot
+			["Themes:Root"] = Folder.ThemesRoot,
+			["Policies:Root"] = Folder.PoliciesRoot
 		}));
 	}
 

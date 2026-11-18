@@ -106,6 +106,29 @@ public sealed class ExpressionCompilerTests
 	}
 
 	[Fact]
+	public void Premium_and_lookup_for_the_orbital_policy_document()
+	{
+		var premium = ExpressionCompiler.Compile("premium(rating.premiumSummary, 'CA', vehicle.vehicleId, 'UM,UN')");
+		Assert.Contains("rating.premiumSummary | premium: 'CA', vehicle.vehicleId, 'UM,UN'", premium.Liquid);
+		Assert.Equal(["rating.premiumSummary", "vehicle.vehicleId"], premium.Paths);
+		var lookup = ExpressionCompiler.Compile("lookup(vehicleDetails, 'vehicleId', vehicle.vehicleId, 'rating.sizeClass')");
+		Assert.Contains("vehicleDetails | lookup: 'vehicleId', vehicle.vehicleId, 'rating.sizeClass'", lookup.Liquid);
+		Assert.Equal(["vehicleDetails"], lookup.Lists);
+	}
+
+	[Theory]
+	[InlineData("premium('x', 'CA', v, 'LIAB')", "premium summary")]
+	[InlineData("premium(s, ca, v, 'LIAB')", "line code")]
+	[InlineData("premium(s, 'ca', v, 'LIAB')", "line code")]
+	[InlineData("premium(s, 'CA', v, 'LIAB;x')", "coverage codes")]
+	[InlineData("premium(s, 'CA', v)", "premium() takes 4 values")]
+	[InlineData("lookup(1, 'id', v, 'p')", "is a list")]
+	[InlineData("lookup(l, 'a b', v, 'p')", "is the key")]
+	[InlineData("lookup(l, 'id', v, p)", "is the property")]
+	public void Premium_and_lookup_check_their_values(string expression, string message) =>
+		Assert.Contains(message, Fails(expression).Message);
+
+	[Fact]
 	public void Precedence_and_parentheses()
 	{
 		// a + b * c: the multiplication first.

@@ -25,6 +25,7 @@ if (string.IsNullOrEmpty(builder.Configuration["urls"]))
 builder.Services.AddSingleton<DocumentComposer>();
 builder.Services.AddSingleton<PdfRenderer>();
 builder.Services.AddSingleton<DocxTemplateExporter>();
+builder.Services.AddSingleton<DocGenBundleExporter>();
 // Templates:Root / Clauses:Root move the version stores out of App_Data (tests use temp folders).
 builder.Services.AddSingleton(sp => new TemplateStore(StoreRoot(sp, "Templates:Root", "templates")));
 builder.Services.AddSingleton(sp => new ClauseStore(StoreRoot(sp, "Clauses:Root", "clauses")));
@@ -39,6 +40,11 @@ builder.Services.AddSingleton(sp => new SpellChecker(
 	sp.GetRequiredService<IWebHostEnvironment>().ContentRootPath, StoreRoot(sp, "Spelling:Root", "spelling")));
 builder.Services.AddSingleton<LegacyAssetStore>();
 builder.Services.AddSingleton<LegacyFormImporter>();
+// WIP forms filled from a policy: CDM JSON per policy (Policies:Root, else App_Data/policies) and the field rules generated
+// from the DocProd DDTs (tools/wip_field_rules.py).
+builder.Services.AddSingleton(sp => new PolicyStore(StoreRoot(sp, "Policies:Root", "policies")));
+builder.Services.AddSingleton(sp => new LegacyFieldRules(
+	Path.Combine(sp.GetRequiredService<IWebHostEnvironment>().ContentRootPath, "Legacy", "wip-field-rules.json")));
 builder.Services.AddSingleton<PdfImporter>();
 builder.Services.AddSingleton<DocxImporter>();
 // Vendor images (Moody's) referenced from message data. Swap for a Blob-backed store in Azure.
@@ -306,6 +312,23 @@ app.MapGet("/api/templates/{name}/export.html", async (string name, int? version
 	if (template is null) return Results.NotFound();
 	var data = withData == true ? template.Model is { ValueKind: JsonValueKind.Object } model ? model : await LoadSampleDataAsync() : (JsonElement?)null;
 	return await ExportHtmlAsync(template.Html, template.Css, data, name, composer);
+});
+
+// A saved version as a DocGen custom document template bundle (zip of {name}/{version}.0.0/ template.liquid, print.css,
+// manifest.json, model.json). No version: the published one, else the newest. What DocGen prints differently is listed in
+// the X-Export-Warnings header (base64 of a JSON array), as for the Word export.
+app.MapGet("/api/templates/{name}/export.docgen.zip", async (string name, int? version, string? lang, TemplateStore store, DocGenBundleExporter exporter, HttpResponse response) =>
+{
+	if (!TemplateStore.IsValidName(name)) return InvalidName();
+	if (DocumentLanguages.Find(lang) is not { } language) return UnknownLanguage(lang);
+	store = store.Language(lang);
+	var template = version is null ? await store.GetPublishedAsync(name) ?? await store.GetAsync(name) : await store.GetAsync(name, version);
+	if (template is null) return Results.NotFound();
+	var export = await exporter.ExportAsync(name, template, language);
+	if (export.Error is not null) return Results.BadRequest(new { error = export.Error });
+	response.Headers["X-Export-Warnings"] = Convert.ToBase64String(System.Text.Encoding.UTF8.GetBytes(JsonSerializer.Serialize(export.Warnings)));
+	response.Headers.AccessControlExposeHeaders = "X-Export-Warnings, Content-Disposition";
+	return Results.File(export.Zip!, "application/zip", export.FileName);
 });
 
 // Legacy forms converted by fact-pdf-tools (`demo emit-html`). The body must be text/html: a cross-site form can't
@@ -1089,6 +1112,79 @@ app.MapPost("/api/templates/{name}/pdf", async (
 	if (stamp is not null) request.HttpContext.Response.Headers["X-Watermark"] = stamp;
 	return result;
 });
+
+// WIP forms: fill in a saved version (default published, else newest). Fields "Filled in by user" are inputs (the template
+// rendered with interactive: true) in a form that posts to fill.pdf, which prints the same template with what was typed as
+// "entry" and interactive: false. The policy data is the template's example data, else the sample data. With ?policy= the
+// form's policy fields print what DocProd would print for that policy (App_Data/policies/{number}.json, CDM shape).
+app.MapGet("/api/templates/{name}/fill.html", async (string name, int? version, string? policy, HttpResponse response, TemplateStore store,
+	DocumentComposer composer, PolicyStore policies, LegacyFieldRules rules) =>
+{
+	if (!TemplateStore.IsValidName(name)) return InvalidName();
+	var template = version is null ? await store.GetPublishedAsync(name) ?? await store.GetAsync(name) : await store.GetAsync(name, version);
+	if (template is null) return Results.NotFound();
+	var (html, legacy, policyError) = await LegacyPolicyAsync(name, template.Html, policy, policies, rules);
+	if (policyError is not null) return policyError;
+	var model = template.Model is { ValueKind: JsonValueKind.Object } example ? example : await LoadSampleDataAsync();
+	var composed = await composer.ComposeAsync(html, template.Css, WipEntries.WithLegacy(WipEntries.Data(model, interactive: true, entries: null), legacy));
+	if (composed.Html is null) return Results.BadRequest(new { error = composed.Error });
+	// The page posts the form to this site and runs only its own script (keeping repeated fields in step): nothing loaded.
+	var nonce = WipEntries.NewNonce();
+	response.Headers.ContentSecurityPolicy = $"default-src 'none'; style-src 'unsafe-inline'; img-src data:; font-src data:; form-action 'self'; script-src 'nonce-{nonce}'";
+	response.Headers.XContentTypeOptions = "nosniff";
+	var printUrl = $"/api/templates/{Uri.EscapeDataString(name)}/fill.pdf?version={template.Version}"
+		+ (policy is null ? string.Empty : "&policy=" + Uri.EscapeDataString(policy));
+	var picker = rules.For(name) is null ? null : new WipEntries.PolicyPicker(
+		$"/api/templates/{Uri.EscapeDataString(name)}/fill.html", template.Version, policies.List(), policy);
+	return Results.Content(WipEntries.FillPage(composed.Html, printUrl, nonce, picker), "text/html");
+});
+
+app.MapPost("/api/templates/{name}/fill.pdf", async (string name, int? version, string? policy, HttpRequest request, TemplateStore store,
+	DocumentComposer composer, PdfRenderer pdf, PolicyStore policies, LegacyFieldRules rules) =>
+{
+	if (!TemplateStore.IsValidName(name)) return InvalidName();
+	if (!request.HasFormContentType) return Results.BadRequest(new { error = "Post the filled-in form." });
+	var template = version is null ? await store.GetPublishedAsync(name) ?? await store.GetAsync(name) : await store.GetAsync(name, version);
+	if (template is null) return Results.NotFound();
+	var (entries, error) = WipEntries.Read(await request.ReadFormAsync());
+	if (entries is null) return Results.BadRequest(new { error });
+	var (html, legacy, policyError) = await LegacyPolicyAsync(name, template.Html, policy, policies, rules);
+	if (policyError is not null) return policyError;
+	var model = template.Model is { ValueKind: JsonValueKind.Object } example ? example : await LoadSampleDataAsync();
+	return await RenderPdfAsync(html, template.Css, WipEntries.WithLegacy(WipEntries.Data(model, interactive: false, entries), legacy), composer, pdf,
+		template.Status == TemplateStatus.Draft ? "DRAFT" : null);
+});
+
+// The text DocProd would print in each Documaker field of the form for a loaded policy (fields it leaves empty are omitted):
+// "values" for the first page, "forms" for every copy of the form and of each page image, "layout" for how DocProd overflows it.
+app.MapGet("/api/templates/{name}/policy-values", async (string name, string policy, PolicyStore policies, LegacyFieldRules rules) =>
+{
+	if (!TemplateStore.IsValidName(name)) return InvalidName();
+	if (rules.For(name) is not { } editionRules) return Results.NotFound(new { error = $"No DocProd field rules for {name}." });
+	if (!PolicyStore.IsValidNumber(policy)) return Results.BadRequest(new { error = "A policy is symbol + number + module, e.g. CPP000348000." });
+	if (await policies.GetAsync(policy) is not { } cdm) return Results.NotFound(new { error = $"Policy {policy} isn't loaded." });
+	var layout = rules.Layout(name);
+	var forms = LegacyFieldResolver.ResolveForm(cdm, editionRules, layout);
+	return Results.Ok(new { policy, rules = editionRules.Count, layout, values = forms.First, forms = forms.ToJson() });
+});
+
+app.MapGet("/api/policies", (PolicyStore policies) => Results.Ok(policies.List()));
+
+// The template with its Documaker policy fields bound and its pages repeated as DocProd prints them, and the values for the
+// policy (none when no policy is asked for).
+static async Task<(string Html, LegacyFormValues? Legacy, IResult? Error)> LegacyPolicyAsync(
+	string edition, string templateHtml, string? policy, PolicyStore policies, LegacyFieldRules rules)
+{
+	var editionRules = rules.For(edition);
+	if (policy is null || editionRules is null) return (templateHtml, null, null);
+	if (!PolicyStore.IsValidNumber(policy))
+		return (templateHtml, null, Results.BadRequest(new { error = "A policy is symbol + number + module, e.g. CPP000348000." }));
+	if (await policies.GetAsync(policy) is not { } cdm)
+		return (templateHtml, null, Results.NotFound(new { error = $"Policy {policy} isn't loaded." }));
+	var layout = rules.Layout(edition);
+	var forms = LegacyFieldResolver.ResolveForm(cdm, editionRules, layout);
+	return (LegacyFieldBinding.Bind(templateHtml, forms.Multiline, layout), forms, null);
+}
 
 // Test-data scenarios per template / clause: named payloads to preview the document with (saved straight away).
 const int MaxScenarioBytes = 2 * 1024 * 1024;

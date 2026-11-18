@@ -1,0 +1,260 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://moe.com/schemas/documents/orbital-policy/v0",
+  "title": "Orbital policy document (forms data contract)",
+  "description": "What every insurance form is filled from: one document per policy transaction. `quote` is the Orbital quote (the risk) exactly as Orbital stores it, and `rating` is Orbital's rating premium summary as Orbital returns it. Everything else is data a form prints that Orbital doesn't carry yet; it is requested from the Orbital team (docs/orbital-data-request.md, ORB-1 ... ORB-10) and is mock data until then. Each part says where its data comes from in `x-source`: `orbital:quote`, `orbital:rating`, `requested:ORB-n` (missing from Orbital), or `config`.",
+  "type": "object",
+  "required": ["contract", "contractVersion", "policy", "quote", "rating"],
+  "properties": {
+    "contract": { "const": "orbital-policy-document" },
+    "contractVersion": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+$", "examples": ["0.1"] },
+    "mock": { "type": "boolean", "description": "True for mock data (the POC). A document built from Orbital has no `mock`." },
+    "generatedAt": { "type": "string", "format": "date-time" },
+
+    "policy": {
+      "type": "object",
+      "x-source": "requested:ORB-1, ORB-2",
+      "description": "The issued policy and the transaction the forms print for. Orbital reads quotes by quote id only; it has no policy number, term or transaction.",
+      "required": ["number", "lineOfBusiness", "term", "transaction"],
+      "properties": {
+        "number": {
+          "type": "object",
+          "x-source": "requested:ORB-1",
+          "required": ["symbol", "number", "module", "display"],
+          "properties": {
+            "symbol": { "type": "string", "examples": ["CPP", "FPP", "CAP"] },
+            "number": { "type": "string", "pattern": "^[0-9]{7}$" },
+            "module": { "type": "string", "pattern": "^[0-9]{2}$" },
+            "display": { "type": "string", "description": "As forms print it.", "examples": ["CPP 1039223 01"] }
+          }
+        },
+        "quoteId": { "type": "string", "format": "uuid", "x-source": "orbital:quote", "description": "The Orbital quote this policy was bound from (QuoteDto.quoteId)." },
+        "quoteNumber": { "type": "string", "x-source": "orbital:quote" },
+        "lineOfBusiness": { "type": "string", "x-source": "requested:ORB-1", "description": "Package / program the forms rules key on.", "examples": ["CPP", "FRM", "BOP", "UMC"] },
+        "term": {
+          "type": "object",
+          "x-source": "orbital:quote (dates), requested:ORB-1 (termMonths)",
+          "required": ["effectiveDate", "expirationDate"],
+          "properties": {
+            "effectiveDate": { "type": "string", "format": "date", "description": "= quote.effectiveDate" },
+            "expirationDate": { "type": "string", "format": "date", "description": "= quote.expirationDate" },
+            "termMonths": { "type": "integer" }
+          }
+        },
+        "transaction": {
+          "type": "object",
+          "x-source": "requested:ORB-2",
+          "required": ["type", "effectiveDate"],
+          "properties": {
+            "type": { "enum": ["NB", "RB", "EN", "CN", "RI"], "description": "New business, renewal, endorsement, cancellation, reinstatement (the codes the forms rules use)." },
+            "effectiveDate": { "type": "string", "format": "date" },
+            "issueDate": { "type": "string", "format": "date" },
+            "sequence": { "type": "integer", "description": "Which transaction of the term (endorsement number)." },
+            "description": { "type": "string", "description": "What changed, as an endorsement dec page prints it." },
+            "premiumChange": { "type": "number", "description": "Additional (+) or return (-) premium of this transaction." }
+          }
+        },
+        "company": {
+          "type": "object",
+          "x-source": "config",
+          "description": "Writing company (Orbital metadata underwritingCompanyCode).",
+          "properties": {
+            "code": { "type": "string", "examples": ["MOE"] },
+            "name": { "type": "string" },
+            "address": { "$ref": "https://orbital.moe.com/schemas/common/address/v1" }
+          }
+        }
+      }
+    },
+
+    "agency": {
+      "type": "object",
+      "x-source": "orbital:quote (codes), requested:ORB-3 (printable details)",
+      "description": "Agency of record as forms print it. Orbital has only quote.agencyOfRecord.code / agentCode.",
+      "required": ["code"],
+      "properties": {
+        "code": { "type": "string", "description": "= quote.agencyOfRecord.code" },
+        "agentCode": { "type": "string", "description": "= quote.agencyOfRecord.agentCode" },
+        "name": { "type": "string" },
+        "address": { "$ref": "https://orbital.moe.com/schemas/common/address/v1" },
+        "phone": { "type": "string" }
+      }
+    },
+
+    "insured": {
+      "type": "object",
+      "x-source": "requested:ORB-10",
+      "description": "The named insured as the policy records it, beyond quote.namedInsured. Orbital's namedInsured.entityType has 5 values and reaches POINT only as an individual yes / no; POINT keeps its own form of business (13 values).",
+      "properties": {
+        "formOfBusiness": { "type": "string", "description": "As forms print it.", "examples": ["CORPORATION", "LIMITED LIAB CORPORATION", "TRUST"] },
+        "businessDescription": { "type": "string", "description": "Type of business, as forms print it." }
+      }
+    },
+
+    "quote": {
+      "x-source": "orbital:quote",
+      "description": "The risk: the Orbital quote inputs exactly as Orbital stores them (GET /quotes/{quoteId} -> currentVersion.inputs), schema version 1.x.",
+      "$ref": "https://orbital.moe.com/schemas/quote/quote/v1"
+    },
+
+    "rating": {
+      "type": "object",
+      "x-source": "orbital:rating",
+      "description": "Orbital's rating result for the quote version (GET /quotes/{quoteId} -> currentVersion.ratingResult), as Orbital returns it.",
+      "required": ["premiumSummary"],
+      "properties": {
+        "ratedAt": { "type": "string", "format": "date-time" },
+        "premiumSummary": { "$ref": "#/definitions/premiumSummary" }
+      }
+    },
+
+    "coveredAutoSymbols": {
+      "type": "array",
+      "x-source": "requested:ORB-4",
+      "description": "Commercial / farm auto ITEM TWO: the covered auto symbols per coverage, as rated. Orbital has only vehicle.symbolsOverride.",
+      "items": {
+        "type": "object",
+        "required": ["line", "coverageCode", "symbols"],
+        "properties": {
+          "line": { "type": "string", "examples": ["CA", "FA"] },
+          "coverageCode": { "type": "string", "examples": ["LIAB", "MEDPAY", "UM", "UN", "COMP", "COLL", "TOW"] },
+          "symbols": { "type": "array", "items": { "type": "string" }, "examples": [["7"], ["2", "8", "9"]] }
+        }
+      }
+    },
+
+    "vehicleDetails": {
+      "type": "array",
+      "x-source": "requested:ORB-5",
+      "description": "Values POINT derives when it rates a vehicle and forms print, keyed by quote vehicleId: age group, size class, rated territory.",
+      "items": {
+        "type": "object",
+        "required": ["vehicleId"],
+        "properties": {
+          "vehicleId": { "type": "string", "description": "= quote.<line>.vehicles[].vehicleId" },
+          "number": { "type": "integer", "description": "The auto's number on the policy (Cov. Auto No.)." },
+          "ageGroup": { "type": "string" },
+          "sizeClass": { "type": "string", "examples": ["PPT/ALL OTHER"] },
+          "ratingTerritory": { "type": "string" },
+          "description": { "type": "string", "description": "As POINT stores it; forms print the year separately.", "examples": ["JEEP RUBICON"] }
+        }
+      }
+    },
+
+    "forms": {
+      "type": "array",
+      "x-source": "requested:ORB-6",
+      "description": "Forms and endorsements attached to the policy for this transaction (the forms schedule).",
+      "items": {
+        "type": "object",
+        "required": ["number", "edition"],
+        "properties": {
+          "number": { "type": "string", "examples": ["CA 00 01"] },
+          "edition": { "type": "string", "pattern": "^(0[1-9]|1[0-2])/[0-9]{2}$", "examples": ["11/20"] },
+          "title": { "type": "string" },
+          "level": { "enum": ["policy", "line", "vehicle", "location", "building"] },
+          "line": { "type": "string" },
+          "unitId": { "type": "string", "description": "vehicleId / locationId / buildingId when level is a unit." }
+        }
+      }
+    },
+
+    "additionalInterests": {
+      "type": "array",
+      "x-source": "requested:ORB-7",
+      "description": "Loss payees, lienholders, mortgagees, lessors: who they are and what they are attached to. Orbital has only namedInsured.additionalInsureds.",
+      "items": {
+        "type": "object",
+        "required": ["name", "interestType"],
+        "properties": {
+          "interestType": { "type": "string", "examples": ["lossPayee", "lienholder", "lessor", "mortgagee"] },
+          "code": { "type": "string", "description": "POINT interest code.", "examples": ["3A"] },
+          "name": { "type": "string" },
+          "address": { "$ref": "https://orbital.moe.com/schemas/common/address/v1" },
+          "vehicleId": { "type": "string" },
+          "locationId": { "type": "string" }
+        }
+      }
+    },
+
+    "charges": {
+      "type": "array",
+      "x-source": "requested:ORB-8",
+      "description": "Fees, taxes and surcharges billed with the policy, by state.",
+      "items": {
+        "type": "object",
+        "required": ["kind", "amount"],
+        "properties": {
+          "kind": { "enum": ["fee", "tax", "surcharge"] },
+          "code": { "type": "string" },
+          "description": { "type": "string" },
+          "state": { "type": "string" },
+          "amount": { "type": "number" }
+        }
+      }
+    },
+
+    "ratingFactors": {
+      "type": "array",
+      "x-source": "requested:ORB-9",
+      "description": "Rates and factors from the rating that forms print, e.g. the hired auto rate per $100 cost of hire (DA 02 93 ITEM FOUR).",
+      "items": {
+        "type": "object",
+        "required": ["line", "coverageCode", "name", "value"],
+        "properties": {
+          "line": { "type": "string", "examples": ["CA", "FA"] },
+          "coverageCode": { "type": "string", "examples": ["HIRE", "HIRECO", "HIRECM", "HIRESP"] },
+          "name": { "type": "string", "examples": ["ratePer100CostOfHire"] },
+          "value": { "type": ["number", "string"] },
+          "vehicleId": { "type": "string" }
+        }
+      }
+    }
+  },
+
+  "definitions": {
+    "premiumSummary": {
+      "type": "object",
+      "description": "Orbital.Application.Quotes.Dtos.PremiumSummaryDto (camelCase JSON).",
+      "properties": {
+        "premium": { "type": ["number", "null"] },
+        "lines": { "type": "array", "items": { "$ref": "#/definitions/linePremium" } }
+      }
+    },
+    "linePremium": {
+      "type": "object",
+      "description": "LinePremiumSummaryDto: the line's premium, its line-level coverages and its units (vehicles, locations, buildings).",
+      "required": ["line"],
+      "properties": {
+        "line": { "type": "string", "examples": ["CA", "GL", "CF"] },
+        "premium": { "type": ["number", "null"] },
+        "coverages": { "type": "array", "items": { "$ref": "#/definitions/coveragePremium" } },
+        "units": { "type": "array", "items": { "$ref": "#/definitions/unitPremium" } }
+      }
+    },
+    "unitPremium": {
+      "type": "object",
+      "description": "UnitPremiumSummaryDto: a vehicle, location or building and its coverages.",
+      "properties": {
+        "vehicleId": { "type": ["string", "null"] },
+        "locationId": { "type": ["string", "null"] },
+        "buildingId": { "type": ["string", "null"] },
+        "state": { "type": ["string", "null"] },
+        "premium": { "type": ["number", "null"] },
+        "generated": { "type": "boolean" },
+        "coverages": { "type": "array", "items": { "$ref": "#/definitions/coveragePremium" } }
+      }
+    },
+    "coveragePremium": {
+      "type": "object",
+      "description": "CoveragePremiumSummaryDto: a coverage's premium, by its POINT coverage code.",
+      "required": ["code"],
+      "properties": {
+        "code": { "type": "string", "examples": ["LIAB", "MEDPAY", "UN", "COMP", "COLL", "TOWING", "HIRE", "NONOWN"] },
+        "state": { "type": ["string", "null"] },
+        "premium": { "type": ["number", "null"] },
+        "generated": { "type": "boolean" }
+      }
+    }
+  }
+}

@@ -50,14 +50,16 @@ public sealed class PdfRenderer(IConfiguration configuration, ILogger<PdfRendere
 
 		// Legacy form pages (imported Documaker forms) are full sheets that carry their own footer: no margins, no MOE footer.
 		// Imported GhostDraft documents (gd-doc) carry their own running header/footer and @page margins too.
-		if (html.Contains("class=\"form-page\"", StringComparison.Ordinal) || html.Contains("gd-doc", StringComparison.Ordinal))
+		if (html.Contains("class=\"form-page", StringComparison.Ordinal) || html.Contains("gd-doc", StringComparison.Ordinal))
 		{
 			// GhostDraft footers carrying page numbers move into Chrome's own footer, the only place "Page X of Y"
 			// can be filled per flowing page.
 			await page.SetViewportAsync(new ViewPortOptions { Width = 816, Height = 1056 });
 			var plan = await page.EvaluateFunctionAsync<string?>(PrepareFootersScript);
 			var footers = plan is null ? null : JsonSerializer.Deserialize<FooterPlan>(plan, JsonOptions)!;
-			Task<byte[]> Print() => footers is null ? PrintAsync(page, null) : PrintWithFootersAsync(page, footers);
+			// a form with landscape pages prints each page at its own size (moe-document.css: @page legacy-form-landscape)
+			var pageSizes = html.Contains("form-page-landscape", StringComparison.Ordinal);
+			Task<byte[]> Print() => footers is null ? PrintAsync(page, null, pageSizes) : PrintWithFootersAsync(page, footers);
 			return await PrintWithFlowNumbersAsync(page, Print);
 		}
 
@@ -224,10 +226,11 @@ public sealed class PdfRenderer(IConfiguration configuration, ILogger<PdfRendere
 	// order, the section of the flow it repeats in, or null for a form sheet's footer.
 	private sealed record FooterPlan(Dictionary<string, string> Templates, List<string?> Marks, bool Sheets);
 
-	private static Task<byte[]> PrintAsync(IPage page, string? footerTemplate) =>
+	private static Task<byte[]> PrintAsync(IPage page, string? footerTemplate, bool cssPageSizes = false) =>
 		page.PdfDataAsync(new PdfOptions
 		{
 			Format = PaperFormat.Letter,
+			PreferCSSPageSize = cssPageSizes,
 			PrintBackground = true,
 			DisplayHeaderFooter = footerTemplate is not null,
 			HeaderTemplate = "<span></span>",

@@ -3,7 +3,7 @@
     "title": "MOE Document Designer",
     "subtitle": "User Guide",
     "edition": "Working draft (proof of concept)",
-    "updated": "2026-10-01",
+    "updated": "2026-11-10",
     "summary": "How to design, test and publish customer documents with the Document Designer: building pages from blocks, binding them to message data, previewing with test data, sharing clauses, importing existing Word, PDF, Documaker and GhostDraft documents, and publishing versions safely.",
     "audience": "Document authors, business analysts and reviewers. No programming is needed; a few advanced notes mention the Liquid template language for people who are curious about what the designer produces."
   },
@@ -325,9 +325,9 @@
         {
           "title": "Calculated fields",
           "paragraphs": [
-            "A Calculated Field prints a value worked out from the data: a total premium, a percentage, the number of locations, the days in the policy term or a full name. Calculations use fields from the Model, numbers, + − × ÷ and parentheses (multiplication and division come first, as in arithmetic), and these functions: sum, count, average (of a list field, for example sum(claims.amount)), min, max, round (halves round up), abs, concat (join text and values), default (a replacement when a value is empty) and days_between (whole days between two dates).",
+            "A Calculated Field prints a value worked out from the data: a total premium, a percentage, the number of locations, the days in the policy term or a full name. Calculations use fields from the Model, numbers, + âˆ’ Ã— Ã· and parentheses (multiplication and division come first, as in arithmetic), and these functions: sum, count, average (of a list field, for example sum(claims.amount)), min, max, round (halves round up), abs, concat (join text and values), default (a replacement when a value is empty), days_between (whole days between two dates), and for forms filled from the Orbital policy document premium (the premium of coverage codes on a vehicle or the line, or with codes '*' its rated total, for example premium(rating.premiumSummary, 'CA', vehicle.vehicleId, 'UM,UN')) and lookup (a property of the list item with a matching id, for example lookup(vehicleDetails, 'vehicleId', vehicle.vehicleId, 'ageGroup')).",
             "The builder checks the calculation as you type, points at any mistake, and shows the result with the selected test data. On the page the field shows its result too, and the Format and If empty, show settings work as for any data field. Dividing by zero or by an empty value gives 0 rather than an error.",
-            "Inside a Repeat or Data Table a calculation can use the item's fields (claim.amount × 2); the canvas shows the result for the first item."
+            "Inside a Repeat or Data Table a calculation can use the item's fields (claim.amount Ã— 2); the canvas shows the result for the first item."
           ],
           "steps": [
             "Drag Calculated Field from the Data blocks onto the page. The calculation builder opens.",
@@ -434,7 +434,7 @@
             "With nothing selected on the page, the Settings tab shows the template's details: its title, form code and edition (for example DA 00 93, 12/24), type and library category. They are saved with each version, so a new edition is a new version, and they are how the template is listed in the library."
           ],
           "steps": [],
-          "tip": "The badge next to the Version list shows the open version and its status, followed by • unsaved when there are unsaved changes.",
+          "tip": "The badge next to the Version list shows the open version and its status, followed by â€¢ unsaved when there are unsaved changes.",
           "note": "The edition is a month and year (MM/YY); the designer says so while you type if it isn't.",
           "covers": [38]
         },
@@ -518,7 +518,7 @@
           "title": "Languages: Spanish and French versions",
           "paragraphs": [
             "A template can have a Spanish and a French (Canada) version besides English. They keep the template's name and data fields, so the same message data fills every language. Each language has its own Draft, Published and Retired versions and is published on its own.",
-            "In a Spanish or French document, true/false values print as Sí/No or Oui/Non. Custom formats with no language of their own print in the document's language, for example 1 de octubre de 2026. The standard footer reads Página 1 de 2. The preset formats (currency, number, short date) print the same in every language.",
+            "In a Spanish or French document, true/false values print as SÃ­/No or Oui/Non. Custom formats with no language of their own print in the document's language, for example 1 de octubre de 2026. The standard footer reads PÃ¡gina 1 de 2. The preset formats (currency, number, short date) print the same in every language.",
             "Clauses can be translated the same way. A Spanish template prints the Spanish version of a clause when one is published, and the English version until then.",
             "When a document is asked for in a language that has nothing published, the English version is sent instead, and the response says so. A new language can only be started once the English version has been saved.",
             "Translations go along everywhere else too. The gallery shows which languages a template is also in. Duplicating a template copies each translation as that language's draft v1. Field usage search finds fields in translations and opens them in their language."
@@ -529,7 +529,7 @@
             "Click Save Draft to create Spanish v1. The status bar says whether it uses the same data fields as English.",
             "Publish it when it is ready. Pick English in the Language box to go back to the English version."
           ],
-          "tip": "Languages… in the three-dot menu lists every language with its newest and published versions. It also shows any data fields a translation leaves out or adds compared with English, and any clauses that still print in English.",
+          "tip": "Languagesâ€¦ in the three-dot menu lists every language with its newest and published versions. It also shows any data fields a translation leaves out or adds compared with English, and any clauses that still print in English.",
           "note": "Exporting a Spanish or French version to Word gives a warning: DocGen's Word filler prints Yes/No, month names and numbers in English (US).",
           "covers": [27]
         }
@@ -580,7 +580,7 @@
           "title": "Word documents (.docx)",
           "paragraphs": [
             "Word documents become flowing content: headings, paragraphs, lists, tables, images, links and page breaks. The Word page margins are kept, and the default header and footer become a running header and footer with page numbers (Page X of Y).",
-            "Mail-merge fields and content controls become data fields, and a data model is built from them. Placeholder text such as {{ policy.number }}, «Insured Name» and, optionally, [Insured Name] can also become data fields; the import dialog lets you choose which kinds to look for. Word field switches (uppercase, date and number pictures) become field formats.",
+            "Mail-merge fields and content controls become data fields, and a data model is built from them. Placeholder text such as {{ policy.number }}, Â«Insured NameÂ» and, optionally, [Insured Name] can also become data fields; the import dialog lets you choose which kinds to look for. Word field switches (uppercase, date and number pictures) become field formats.",
             "Letters saved by Word for Windows and Word for Mac import the same way. A field Word split into pieces is still one field, spaces in field names become underscores (Hello world becomes Hello_world), and fields in tables, headers and footers are kept. When a field's code and the text Word last showed differ, the field code wins."
           ],
           "steps": [
@@ -628,7 +628,11 @@
           "title": "Documaker and GhostDraft forms",
           "paragraphs": [
             "Import Legacy Form opens a Documaker form converted to HTML by the fact-pdf-tools converter. Import GhostDraft Form opens a GhostDraft template converted by the gd2designer tool, including its fill points, conditions, lists and a sample model.",
-            "The GhostDraft conversion review page (review.html) shows each converted form beside GhostDraft's own PDF. After approving a form there, click Add to Designer Library: the designer opens in a new tab, imports the form and saves it as a draft template named after the form. Check it with Preview PDF, then publish it."
+            "The GhostDraft conversion review page (review.html) shows each converted form beside GhostDraft's own PDF. After approving a form there, click Add to Designer Library: the designer opens in a new tab, imports the form and saves it as a draft template named after the form. Check it with Preview PDF, then publish it.",
+            "On a WIP (interactive) Documaker form some fields are typed in by a person rather than filled from the policy. They import already set to Filled in by user, show a pencil and their Documaker name on the canvas, and need no mapping. Untick Filled in by user to map such a field to the model instead.",
+            "Fill In Form, in the more actions menu, opens the saved version as a form to fill in: the fields filled in by the user are text boxes (with the form's character limits) and the policy fields already show their values. A field that appears on several pages is one field: typing in any of its boxes fills the others. Print PDF prints what was typed, in the form's own fonts, from the same template.",
+            "To see a WIP form with a real policy's data, pick the policy in the Policy list at the top of the fill-in page and click Load. Each policy field then prints what DocProd prints for that policy (policy number, schedule rows, loss payees, EZ capture values and so on), worked out from the policy's Common Data Model with the form's DocProd field rules. When a schedule has more entries than the form has room for, the form (or its schedule page) repeats the way DocProd prints it: CP 12 30 A takes 22 premises a copy, CP 12 18 puts three loss payees on its first page and five on each extra schedule page, and forms like CG 20 18 print once per additional insured. A form DocProd never repeats prints once, and entries past its last row don't print, as in DocProd. Fields DocProd leaves blank stay empty. The list shows the policies saved in App_Data/policies.",
+            "A field inside a sentence of a Documaker form (\u201cin excess of $ ___ for each accident\u201d) grows to fit its value, and the words after it move along the line, as Documaker re-flows the paragraph. What no longer fits wraps onto the next line and the lines below move down, so a value is never cut off and never prints over other words. Values Documaker prints as fixed text, such as a telephone number, come in as the form's own text."
           ],
           "steps": [],
           "tip": "",
@@ -684,7 +688,7 @@
         {
           "title": "Reviewer comments",
           "paragraphs": [
-            "Comments are notes on a particular element of the page, for example “use the new exclusion wording here”. Elements with open comments have an orange outline, and the Comments tab shows how many are open. Comments belong to the template (not to one version), are never printed, and keep pointing at their element after the template is saved and reopened.",
+            "Comments are notes on a particular element of the page, for example â€œuse the new exclusion wording hereâ€. Elements with open comments have an orange outline, and the Comments tab shows how many are open. Comments belong to the template (not to one version), are never printed, and keep pointing at their element after the template is saved and reopened.",
             "Anyone can reply, resolve a comment when it has been dealt with, reopen it, or delete it. If the element is deleted, its comments stay in the list marked no longer on the page."
           ],
           "steps": [
@@ -760,7 +764,7 @@
         {
           "title": "Liquid, for the curious",
           "paragraphs": [
-            "The designer saves templates as HTML with Liquid placeholders, the format the document service fills in. A data field is saved as {{ policy.number }}, a Repeat as {% for location in locations %} … {% endfor %}, Show If as {% if … %} and a Clause as {% include 'name' %}. Show Liquid in the three-dot menu shows the whole template.",
+            "The designer saves templates as HTML with Liquid placeholders, the format the document service fills in. A data field is saved as {{ policy.number }}, a Repeat as {% for location in locations %} â€¦ {% endfor %}, Show If as {% if â€¦ %} and a Clause as {% include 'name' %}. Show Liquid in the three-dot menu shows the whole template.",
             "Values from the message are always printed as text, so message data can never change the layout of the page."
           ],
           "steps": [],

@@ -4108,3 +4108,49 @@ Section 51 ended by quoting "look at the render before shipping a fix". This sec
 once from the tool's stdout — the shrink figures — **without opening the PDF**. Products asked
 whether it had actually been re-rendered. It had; it had not been LOOKED at. Rendering is not
 inspecting, and the quotable rule is worthless if the quoting substitutes for the doing.
+
+## 53. CORRECTION to section 52: a field in flowed text re-flows its line (2026-11-05)
+
+Section 52 said "nothing reflows". That was read from the FAP, not observed, and the FAP says the
+opposite once it is read as Documaker reads it. `POLICYNUM`, `PRIMARY`, `EXCESS`, `LIMIT` and `OF`
+are not boxes: each is an `A,T1` anchor inside a text area paragraph (`M,P` + `M,TT` runs). The
+"reservation" is the one-character `X` plus a few blank runs (3 characters for a 9-character
+limit), and Documaker merges the value INTO the paragraph text, so the words after it move along.
+That is the only reading under which a 9-character limit in a 6pt slot neither clips nor
+overprints, and it is what Products meant by "obviously can't happen". The auto-shrink of section
+52 was an artefact of the AcroForm widget, not of the form.
+
+`emit-html` now emits every text area that holds a field as one positioned block (`div.abs.flow-area`),
+each of its lines a block of inline runs (`div.flow`): each run an inline-block exactly as wide as its
+declared box, the field inline between them with `min-width` = the reserved space and `max-width` = the
+rest of the area. Every part is placed by margins solved from its own baseline, every line by a top
+margin solved from the line before. Blank, the area lays out exactly as the positioned runs did. Filled,
+the field widens to its value and the rest of the line moves along; what no longer fits wraps onto the
+next line of the area, a value wider than its line wraps inside the field, and either way the lines
+below in the area move down. Fields that are standalone `F,` boxes (MCS90A's `DAY`, `MONTH`, `YR`,
+`ISSUEDTO`) are unchanged.
+
+**The lengths are exact LayoutUnits.** Chromium lays out in 1/64px and truncates every length it reads.
+A positioned run is truncated once; a line in a block sits at the SUM of truncated margins and heights,
+which landed a LayoutUnit off -- and print snaps a baseline to device pixels, so that was a whole pixel:
+MCS90A's "(Motor Carrier name)" printed 0.7pt high while the screen layout agreed to 0.012pt. Every
+length in the block is therefore emitted in px as an exact multiple of 1/64, solved from the truncated
+positions the runs had (and the designer's importer keeps px lengths as given). Old and new emitters
+then render the 8 in-use WIP FAPs that have fields in text areas pixel-identical blank, apart from the
+hard-coded values below.
+
+Every field span also carries `data-entry` from its DDT rule: `manual` (`powtype`, typed in on a
+WIP form), `constant` (`mk_hard`) or `system`. The designer imports `manual` fields as inputs
+(`entry.<name>`) instead of model bindings. A `mk_hard` field with a literal value (MCS-90's `TELNUM`
+"(360) 825-2591", MC-1690's issuing company and address) prints as the form's own text, as DocProd
+prints it; one whose value is a pattern of other fields (`<<CITY>><<COMMA>> <<STATE>>`, `{Prem1}`) is a
+system field.
+
+**Found by converting all 246 in-use WIP editions** (tools/convert_wip_forms.py, scored against FAP2PDF):
+- `M,O,(box),(font),4,CHAR` is a leader fill: FAP2PDF prints CHAR (95 `_`, 46 `.`) repeated across the
+  box in the box's font -- the blank line after "Made a part of Policy No." on CP 11 06. The parser
+  dropped every `M,O`; it now keeps these as `FapTextArea.Leaders` (apart from `Tokens`, so the PDF and
+  GhostDraft generators are unchanged) and `emit-html` prints the character as many whole times as fit
+  at the face's FXR width. `M,O` with character 0 (11,000+ records) is spacing and stays undrawn.
+- A landscape FAP (CP 13 61, CP 16 15 schedules) now marks its sections `data-orient="landscape"`; the
+  designer keeps them as 11 x 8.5in sheets next to portrait ones.

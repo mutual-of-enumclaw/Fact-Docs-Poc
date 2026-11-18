@@ -1,0 +1,105 @@
+{
+  "Policy": {
+    "PolicyNumber": "Policy Number"
+  },
+  "MOEPolicyDecInfo": {
+    "ItemFiveScheduleForNonOwnershipLiability": {
+      "TotalPremium": 25000,
+      "AutoServiceOperations": {
+        "NumberOfEmployees": {
+          "IsProvided": true,
+          "NumberWording": "Number Wording",
+          "Number_IsProvided": "Number Is Provided",
+          "PremiumWording": "Premium Wording",
+          "Premium_IsProvided": 25000
+        },
+        "NumberOfPartners": {
+          "IsProvided": true,
+          "NumberWording": "Number Wording",
+          "Number_IsProvided": "Number Is Provided",
+          "PremiumWording": "Premium Wording",
+          "Premium_IsProvided": 25000
+        },
+        "NumberOfVolunteers": {
+          "IsProvided": true,
+          "NumberWording": "Number Wording",
+          "Number_IsProvided": "Number Is Provided",
+          "PremiumWording": "Premium Wording",
+          "Premium_IsProvided": 25000
+        }
+      },
+      "OtherThankAutoServiceOperationsPartnershipsLLCs": {
+        "NumberOfEmployees": {
+          "IsProvided": true,
+          "NumberWording": "Number Wording",
+          "Number_IsProvided": "Number Is Provided",
+          "PremiumWording": "Premium Wording",
+          "Premium_IsProvided": 25000
+        },
+        "NumberOfVolunteers": {
+          "IsProvided": true,
+          "NumberWording": "Number Wording",
+          "Number_IsProvided": "Number Is Provided",
+          "PremiumWording": "Premium Wording",
+          "Premium_IsProvided": 25000
+        }
+      },
+      "PartnershipsOrLLCs": {
+        "NumberOfEmployees": {
+          "IsProvided": true,
+          "NumberWording": "Number Wording",
+          "Number_IsProvided": "Number Is Provided",
+          "PremiumWording": "Premium Wording",
+          "Premium_IsProvided": 25000
+        },
+        "NumberOfPartners": {
+          "IsProvided": true,
+          "NumberWording": "Number Wording",
+          "Number_IsProvided": "Number Is Provided",
+          "PremiumWording": "Premium Wording",
+          "Premium_IsProvided": 25000
+        },
+        "NumberOfVolunteers": {
+          "IsProvided": true,
+          "NumberWording": "Number Wording",
+          "Number_IsProvided": "Number Is Provided",
+          "PremiumWording": "Premium Wording",
+          "Premium_IsProvided": 25000
+        }
+      }
+    },
+    "ItemFourHiredOrBorrowedCoveredAutoCoverageAndPremiums": {
+      "LiabilityCoverage": {
+        "EstimatedCostofHire": 25000,
+        "Factor": "Factor",
+        "Premium": 25000,
+        "RatePerEachCostOfHire": "Rate Per Each Cost Of Hire",
+        "State": "State",
+        "TotalPremium": 25000
+      },
+      "PhysicalDamageCoverageRatingBasisCostOfHire": {
+        "TotalPremium": 25000,
+        "Collision": {
+          "Deductible": 25000,
+          "EstimatedAnnualCostOfHire": 25000,
+          "Limit": 25000,
+          "Premium": 25000,
+          "RatePerEachAnnualCostOfHire": "Rate Per Each Annual Cost Of Hire"
+        },
+        "Comprehensive": {
+          "Deductible": 25000,
+          "EstimatedAnnualCostOfHire": 25000,
+          "Limit": 25000,
+          "Premium": 25000,
+          "RatePerEachAnnualCostOfHire": "Rate Per Each Annual Cost Of Hire"
+        },
+        "SpecifiedCausesOfLoss": {
+          "EstimatedAnnualCostOfHire": 25000,
+          "Limit": 25000,
+          "Premium": 25000,
+          "RatePerEachAnnualCostOfHire": "Rate Per Each Annual Cost Of Hire"
+        }
+      }
+    }
+  }
+}

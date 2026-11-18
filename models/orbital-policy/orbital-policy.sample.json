@@ -1,0 +1,335 @@
+{
+  "contract": "orbital-policy-document",
+  "contractVersion": "0.1",
+  "mock": true,
+  "generatedAt": "2026-10-22T19:30:00Z",
+  "policy": {
+    "number": {
+      "symbol": "CPP",
+      "number": "1039223",
+      "module": "01",
+      "display": "CPP 1039223 01"
+    },
+    "quoteId": "5b0e7f3a-2c41-4d8e-9a6f-3e1d2c4b5a60",
+    "quoteNumber": "Q-2026-103922",
+    "lineOfBusiness": "CPP",
+    "term": {
+      "effectiveDate": "2026-10-05",
+      "expirationDate": "2027-10-05",
+      "termMonths": 12
+    },
+    "transaction": {
+      "type": "RB",
+      "effectiveDate": "2026-10-05",
+      "issueDate": "2026-09-21",
+      "sequence": 0,
+      "description": "Renewal",
+      "premiumChange": 0
+    },
+    "company": {
+      "code": "MOE",
+      "name": "Mutual of Enumclaw Insurance Company",
+      "address": {
+        "street": "1460 Wells Street",
+        "city": "Enumclaw",
+        "state": "WA",
+        "zip": "98022"
+      }
+    }
+  },
+  "agency": {
+    "code": "0001542",
+    "agentCode": "0001542",
+    "name": "TAYLOR THOMASON INS BROKERS",
+    "address": {
+      "street": "2102 N PEARL ST STE 102",
+      "city": "TACOMA",
+      "state": "WA",
+      "zip": "98406-2550"
+    },
+    "phone": "253-756-2000"
+  },
+  "insured": {
+    "formOfBusiness": "CORPORATION"
+  },
+  "quote": {
+    "quoteReference": "CPP 1039223 01",
+    "effectiveDate": "2026-10-05",
+    "expirationDate": "2027-10-05",
+    "state": "WA",
+    "naicsCode": "523930",
+    "agencyOfRecord": {
+      "code": "0001542",
+      "agentCode": "0001542"
+    },
+    "namedInsured": {
+      "name": "BARRON FINANCIAL SERVICES INC",
+      "entityType": "corporation",
+      "fein": "00-0000000",
+      "address": {
+        "street": "315 39TH AVE SW #8",
+        "city": "PUYALLUP",
+        "state": "WA",
+        "zip": "98373"
+      }
+    },
+    "locations": [
+      {
+        "locationId": null,
+        "ref": "location-1",
+        "description": "Office",
+        "address": {
+          "street": "315 39TH AVE SW #8",
+          "city": "PUYALLUP",
+          "state": "WA",
+          "zip": "98373"
+        }
+      }
+    ],
+    "commercialAuto": {
+      "declarationType": "commercialAuto",
+      "packageModClass": "office",
+      "hiredAutoBasis": "withoutHoldHarmless",
+      "nonOwnedAutoBasis": "otherThanSocialService",
+      "hiredAutoCostOfHire": 0,
+      "liabilityLimit": 1000000,
+      "medicalPaymentsLimit": "5000",
+      "uninsuredMotoristsLimitBasis": "combinedSingle",
+      "uninsuredMotoristsCombinedSingleLimit": 1000000,
+      "vehicles": [
+        {
+          "vehicleId": "0f3a9c2e-7b41-8d5e-a2c6-1e4f7b9d0a01",
+          "ref": "commercialAuto-vehicle-1",
+          "vin": "1C4BJWFG0FL678350",
+          "year": 2015,
+          "make": "JEEP",
+          "model": "RUBICON",
+          "classCode": "7391",
+          "costNew": 63000,
+          "ratingTerritory": "005",
+          "garagingLocation": {
+            "street": "315 39TH AVE SW #8",
+            "city": "PUYALLUP",
+            "state": "WA",
+            "zip": "98373"
+          },
+          "hasLiability": true,
+          "hasMedicalPayments": true,
+          "hasTowingAndLabor": true,
+          "hasUninsuredMotorists": true,
+          "comprehensiveDeductible": "1000",
+          "collisionDeductible": "1000",
+          "coverages": [
+            {
+              "code": "UN",
+              "attrs": {
+                "limitType": "CSL",
+                "combinedSingleLimit": 1000000
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "rating": {
+    "ratedAt": "2026-09-21T17:04:12Z",
+    "premiumSummary": {
+      "premium": 2319,
+      "lines": [
+        {
+          "line": "CA",
+          "premium": 2319,
+          "coverages": [
+            {
+              "code": "HIRE",
+              "state": "WA",
+              "premium": 25,
+              "generated": false
+            },
+            {
+              "code": "NONOWN",
+              "state": "WA",
+              "premium": 125,
+              "generated": false
+            }
+          ],
+          "units": [
+            {
+              "vehicleId": "0f3a9c2e-7b41-8d5e-a2c6-1e4f7b9d0a01",
+              "state": "WA",
+              "premium": 2169,
+              "generated": false,
+              "coverages": [
+                {
+                  "code": "LIAB",
+                  "state": "WA",
+                  "premium": 1267,
+                  "generated": false
+                },
+                {
+                  "code": "UN",
+                  "state": "WA",
+                  "premium": 182,
+                  "generated": false
+                },
+                {
+                  "code": "MEDPAY",
+                  "state": "WA",
+                  "premium": 27,
+                  "generated": false
+                },
+                {
+                  "code": "COMP",
+                  "state": "WA",
+                  "premium": 139,
+                  "generated": false
+                },
+                {
+                  "code": "COLL",
+                  "state": "WA",
+                  "premium": 552,
+                  "generated": false
+                },
+                {
+                  "code": "TOWING",
+                  "state": "WA",
+                  "premium": 2,
+                  "generated": false
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "coveredAutoSymbols": [
+    {
+      "line": "CA",
+      "coverageCode": "LIAB",
+      "symbols": [
+        "7"
+      ]
+    },
+    {
+      "line": "CA",
+      "coverageCode": "MEDPAY",
+      "symbols": [
+        "7"
+      ]
+    },
+    {
+      "line": "CA",
+      "coverageCode": "UM",
+      "symbols": [
+        "2"
+      ]
+    },
+    {
+      "line": "CA",
+      "coverageCode": "UN",
+      "symbols": [
+        "2"
+      ]
+    },
+    {
+      "line": "CA",
+      "coverageCode": "TOW",
+      "symbols": [
+        "7"
+      ]
+    },
+    {
+      "line": "CA",
+      "coverageCode": "COMP",
+      "symbols": [
+        "7"
+      ]
+    },
+    {
+      "line": "CA",
+      "coverageCode": "COLL",
+      "symbols": [
+        "7"
+      ]
+    }
+  ],
+  "vehicleDetails": [
+    {
+      "vehicleId": "0f3a9c2e-7b41-8d5e-a2c6-1e4f7b9d0a01",
+      "number": 1,
+      "ageGroup": "5",
+      "sizeClass": "PPT/ALL OTHER",
+      "ratingTerritory": "005",
+      "description": "JEEP RUBICON"
+    }
+  ],
+  "forms": [
+    {
+      "number": "DA 00 93",
+      "edition": "12/24",
+      "title": "Business Auto Coverage Form Declarations",
+      "level": "line",
+      "line": "CA"
+    },
+    {
+      "number": "DA 01 93",
+      "edition": "12/24",
+      "title": "Business Auto Coverage Declarations (Continued) - Schedule of Owned Autos",
+      "level": "line",
+      "line": "CA"
+    },
+    {
+      "number": "DA 02 93",
+      "edition": "12/24",
+      "title": "Business Auto Coverage Declarations (Continued) - Hired and Non-Owned",
+      "level": "line",
+      "line": "CA"
+    },
+    {
+      "number": "CA 00 01",
+      "edition": "11/20",
+      "title": "Business Auto Coverage Form",
+      "level": "line",
+      "line": "CA"
+    },
+    {
+      "number": "CA 01 35",
+      "edition": "01/26",
+      "title": "Washington Changes",
+      "level": "line",
+      "line": "CA"
+    },
+    {
+      "number": "CA 99 28",
+      "edition": "11/20",
+      "title": "Stated Amount Insurance",
+      "level": "line",
+      "line": "CA"
+    }
+  ],
+  "additionalInterests": [
+    {
+      "interestType": "lossPayee",
+      "code": "3A",
+      "name": "BOEING EMPLOYEES' CREDIT UNION ISAOA; SMALL BUSINESS SERVICES",
+      "address": {
+        "street": "PO BOX 97050",
+        "city": "SEATTLE",
+        "state": "WA",
+        "zip": "98124-9750"
+      },
+      "vehicleId": "0f3a9c2e-7b41-8d5e-a2c6-1e4f7b9d0a01"
+    }
+  ],
+  "charges": [],
+  "ratingFactors": [
+    {
+      "line": "CA",
+      "coverageCode": "HIRE",
+      "name": "ratePer100CostOfHire",
+      "value": 1.376
+    }
+  ]
+}

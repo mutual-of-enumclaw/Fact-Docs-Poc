@@ -1,0 +1,165 @@
+{
+  "Policy": {
+    "PolicyNumber": "Policy Number"
+  },
+  "MOEPolicyDecInfo": {
+    "ItemThreeScheduleOfOwnedAutos": {
+      "Vehicles": {
+        "Vehicles": [
+          {
+            "ClassCode": "Class Code",
+            "CovAutoNo": "Cov Auto No",
+            "CoveredAutoVIN": "Covered Auto VIN",
+            "DecscriptionOfCoveredAuto": "Decscription Of Covered Auto",
+            "GVWGCWRadiusUseSeatingCapacityORPrivatePassengerUse": "GVWGCWRadius Use Seating Capacity ORPrivate Passenger Use",
+            "GarageLocation": "Garage Location",
+            "Territory": "Territory",
+            "Year": "Year",
+            "AgeGroup": {
+              "AgeGroupWording": "Age Group Wording",
+              "AgeGroup_IsProvided": "Age Group Is Provided",
+              "IsProvided": true
+            },
+            "AutoMedicalPremium": {
+              "AutoMedicalPremiumWording": "Auto Medical Premium Wording",
+              "AutoMedicalPremium_IsProvided": 25000,
+              "IsProvided": true
+            },
+            "CostNew": {
+              "CostNewWording": "Cost New Wording",
+              "CostNew_IsProvided": 25000,
+              "IsProvided": true
+            },
+            "CovAutoTotalPremium": {
+              "CovAutoTotalPremiumWording": "Cov Auto Total Premium Wording",
+              "CovAutoTotalPremium_IsProvided": 25000,
+              "IsProvided": true
+            },
+            "LiabilityPremium": {
+              "IsProvided": true,
+              "LiabilityPremiumWording": "Liability Premium Wording",
+              "LiabilityPremium_IsProvided": 25000
+            },
+            "PIP": {
+              "IsProvided": true,
+              "PremiumWording": "Premium Wording",
+              "Premium_IsProvided": 25000
+            },
+            "UninsuredOrUnderinsuredMotorist": {
+              "IsProvided": true,
+              "PremiumWording": "Premium Wording",
+              "Premium_IsProvided": 25000
+            },
+            "PhysicalDamageCoveragePremiums": {
+              "Collision": {
+                "DeductibleWording": "Deductible Wording",
+                "Deductible_IsProvided": 25000,
+                "IsProvided": true,
+                "PremiumWording": "Premium Wording",
+                "Premium_IsProvided": 25000
+              },
+              "Comprehensive": {
+                "DeductibleWording": "Deductible Wording",
+                "Deductible_IsProvided": 25000,
+                "IsProvided": true,
+                "PremiumWording": "Premium Wording",
+                "Premium_IsProvided": 25000
+              },
+              "Limit": {
+                "IsProvided": true,
+                "LimitWording": "Limit Wording",
+                "Limit_IsProvided": 25000
+              },
+              "SpecifiedCause": {
+                "IsProvided": true,
+                "PremiumWording": "Premium Wording",
+                "Premium_IsProvided": 25000
+              },
+              "TowingAndLabor": {
+                "IsProvided": true,
+                "PremiumWording": "Premium Wording",
+                "Premium_IsProvided": 25000
+              }
+            }
+          },
+          {
+            "ClassCode": "Class Code 2",
+            "CovAutoNo": "Cov Auto No 2",
+            "CoveredAutoVIN": "Covered Auto VIN 2",
+            "DecscriptionOfCoveredAuto": "Decscription Of Covered Auto 2",
+            "GVWGCWRadiusUseSeatingCapacityORPrivatePassengerUse": "GVWGCWRadius Use Seating Capacity ORPrivate Passenger Use 2",
+            "GarageLocation": "Garage Location 2",
+            "Territory": "Territory 2",
+            "Year": "Year 2",
+            "AgeGroup": {
+              "AgeGroupWording": "Age Group Wording 2",
+              "AgeGroup_IsProvided": "Age Group Is Provided 2",
+              "IsProvided": true
+            },
+            "AutoMedicalPremium": {
+              "AutoMedicalPremiumWording": "Auto Medical Premium Wording 2",
+              "AutoMedicalPremium_IsProvided": 30000,
+              "IsProvided": true
+            },
+            "CostNew": {
+              "CostNewWording": "Cost New Wording 2",
+              "CostNew_IsProvided": 30000,
+              "IsProvided": true
+            },
+            "CovAutoTotalPremium": {
+              "CovAutoTotalPremiumWording": "Cov Auto Total Premium Wording 2",
+              "CovAutoTotalPremium_IsProvided": 30000,
+              "IsProvided": true
+            },
+            "LiabilityPremium": {
+              "IsProvided": true,
+              "LiabilityPremiumWording": "Liability Premium Wording 2",
+              "LiabilityPremium_IsProvided": 30000
+            },
+            "PIP": {
+              "IsProvided": true,
+              "PremiumWording": "Premium Wording 2",
+              "Premium_IsProvided": 30000
+            },
+            "UninsuredOrUnderinsuredMotorist": {
+              "IsProvided": true,
+              "PremiumWording": "Premium Wording 2",
+              "Premium_IsProvided": 30000
+            },
+            "PhysicalDamageCoveragePremiums": {
+              "Collision": {
+                "DeductibleWording": "Deductible Wording 2",
+                "Deductible_IsProvided": 30000,
+                "IsProvided": true,
+                "PremiumWording": "Premium Wording 2",
+                "Premium_IsProvided": 30000
+              },
+              "Comprehensive": {
+                "DeductibleWording": "Deductible Wording 2",
+                "Deductible_IsProvided": 30000,
+                "IsProvided": true,
+                "PremiumWording": "Premium Wording 2",
+                "Premium_IsProvided": 30000
+              },
+              "Limit": {
+                "IsProvided": true,
+                "LimitWording": "Limit Wording 2",
+                "Limit_IsProvided": 30000
+              },
+              "SpecifiedCause": {
+                "IsProvided": true,
+                "PremiumWording": "Premium Wording 2",
+                "Premium_IsProvided": 30000
+              },
+              "TowingAndLabor": {
+                "IsProvided": true,
+                "PremiumWording": "Premium Wording 2",
+                "Premium_IsProvided": 30000
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

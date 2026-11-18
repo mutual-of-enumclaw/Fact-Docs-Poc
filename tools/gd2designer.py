@@ -3,8 +3,10 @@
     python gd2designer.py <package-dir> "<template name>" [--out DIR]
     python gd2designer.py <package-dir> --forms-csv ghostdraft-forms.csv [--out DIR]
 
-Writes <out>/<name>.json = { name, title, source, components, css, model, report }:
+Writes <out>/<name>.json = { name, title, formCode, edition, source, components, css, model, report }:
 
+  title       the template's Title property, or "<form code> <edition>" when that is another form's number
+  formCode    "DA 01 93", edition "12/24": read from the form name (null when it isn't "<code> <MMYY> ...")
   components  GrapesJS component definitions using the designer's own types
               (data-field, conditional, choice/choice-branch, repeat, page-break)
   css         classes for the paragraph / character / cell formatting read from the RTF
@@ -2682,6 +2684,31 @@ def drop_unused_wording(bindings, comps):
             if not (xml.endswith('Wording') and ident(xml.split('/')[-1]) not in used)}
 
 
+# A GhostDraft form name: form code + edition (MMYY), then an optional description ("DA0193 1224",
+# "CA 00 01 10 13 Business Auto Coverage Form"). Names like "MPN CA01 1224" don't match and get no code or edition.
+FORM_NAME = re.compile(r'^([A-Za-z]{1,4}) ?(\d{2}) ?(\d{2}) +(0[1-9]|1[0-2]) ?(\d{2})(?: +(.*))?$')
+
+
+def form_details(name: str, title: str):
+    """(form code "DA 01 93", edition "12/24", library title) from the form's name and its Title property.
+
+    The Title property is kept unless it is another form's number and edition: a template copied from another one can
+    keep its Title (DA0193 1224 says "DA0193 0108", DA4193 1224 too). The printed title (a TITLE field) is always the
+    property, as GhostDraft prints it.
+    """
+    title = title or name
+    m = FORM_NAME.match(name.strip())
+    if not m:
+        return None, None, title
+    letters, a, b, month, year, rest = m.groups()
+    code = f'{letters.upper()} {a} {b}'
+    edition = f'{month}/{year}'
+    t = FORM_NAME.match(title.strip())
+    if t and (t.group(1).upper(), t.group(2), t.group(3), t.group(4), t.group(5)) != (letters.upper(), a, b, month, year):
+        title = f'{code} {month} {year}' + (f' {rest.strip()}' if rest and rest.strip() else '')
+    return code, edition, title
+
+
 def convert_one(conv: Converter, name: str, out_dir: str):
     tree = conv.convert(name)
     em = Emitter(conv.notes, conv.counts, tree['title'] or name, getattr(conv, 'props', {}))
@@ -2691,9 +2718,15 @@ def convert_one(conv: Converter, name: str, out_dir: str):
     comps = em.document(tree, conv.page)
     tag_conditionals(comps)
     model, model_notes = build_model(drop_unused_wording(conv.bind, comps))
+    form_code, edition, title = form_details(name, tree['title'])
+    if title != (tree['title'] or name):
+        conv.notes.append(f'the template\'s Title property "{tree["title"]}" is another form\'s number; '
+                          f'the library title is "{title}"')
     result = {
         'name': safe_name(name),
-        'title': tree['title'] or name,
+        'title': title,
+        'formCode': form_code,
+        'edition': edition,
         'source': os.path.basename(conv.index[name.lower()]),
         'package': os.path.basename(conv.package.rstrip('\\/')),
         'components': comps,

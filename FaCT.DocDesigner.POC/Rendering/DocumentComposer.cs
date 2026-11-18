@@ -181,6 +181,9 @@ public sealed partial class DocumentComposer
 			return new StringValue(Charts.Svg(type, points, format, language.NoData), false);
 		});
 
+		// Forms filled from the Orbital policy document: premium by coverage codes, and lookups by id. Shared with DocGen.
+		PolicyFilters.Register(options.Filters);
+
 		return options;
 	}
 
@@ -298,6 +301,38 @@ public sealed partial class DocumentComposer
 		var legacyFonts = _legacyAssets.FontCss(family =>
 			safeCss.Contains(family, StringComparison.Ordinal) || body.Contains(family, StringComparison.Ordinal));
 		return ComposeResult.Ok($"<!DOCTYPE html><html lang=\"{language.Code}\"><head><meta charset=\"utf-8\"><style>{_brandCss}{themeCss}{legacyFonts}{safeCss}</style></head><body>{body}</body></html>");
+	}
+
+	/// <summary>
+	/// The template as DocGen's custom document renderer takes it (a <c>template.liquid</c> + <c>print.css</c> bundle): shared clauses
+	/// copied in and legacy form images inlined (DocGen has neither a clause store nor network), and the theme, clause and legacy font
+	/// CSS added to the template's own. The brand stylesheet is left out: DocGen adds its brand asset ahead of <c>print.css</c>, as
+	/// this composer does. The {{ data }} and {% logic %} placeholders are kept.
+	/// </summary>
+	public async Task<(string? Liquid, string? Css, string? Error)> ComposeBundleAsync(string templateHtml, string? css)
+	{
+		var themeCss = string.Empty;
+		if (ThemeOf(templateHtml) is { } theme)
+		{
+			if (await _themes.CssAsync(theme) is not { } themeRules)
+			{
+				return (null, null, $"The template uses the theme '{theme}', which doesn't exist.");
+			}
+			themeCss = themeRules;
+		}
+
+		var language = DocumentLanguages.Of(templateHtml);
+		var body = InlineClauses(templateHtml, language, 0, out var missing);
+		if (missing.Count > 0)
+		{
+			return (null, null, $"Clause {string.Join(", ", missing.Select(m => "'" + m + "'"))} has no published version (or the pinned version doesn't exist).");
+		}
+		body = _legacyAssets.InlineImages(body);
+
+		var safeCss = StyleCloseTag().Replace((css ?? string.Empty) + "\n" + _clauses.CssFor(templateHtml, language), string.Empty);
+		var legacyFonts = _legacyAssets.FontCss(family =>
+			safeCss.Contains(family, StringComparison.Ordinal) || body.Contains(family, StringComparison.Ordinal));
+		return (body, themeCss + legacyFonts + safeCss, null);
 	}
 
 	private string InlineClauses(string html, DocumentLanguage language, int depth, out List<string> missing)

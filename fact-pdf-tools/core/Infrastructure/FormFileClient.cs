@@ -60,16 +60,26 @@ public record FapLine(
 public record FapTextArea(
     (int Row1, int Col1, int Row2, int Col2) Position,
     IReadOnlyList<FapTextToken> Tokens,
-    int LineNumber, int PageIndex = 0);
+    int LineNumber, int PageIndex = 0)
+{
+    /// <summary>
+    /// Leader fills: <c>M,O,(box),(font),4,CHAR</c> fills its box with CHAR (95 "_" for the blank after a label, 46 "."),
+    /// which FAP2PDF prints as that character repeated across the box in the box's font. Each is a token whose Text is the
+    /// single character; kept apart from <see cref="Tokens"/> so renderers that don't draw them are unchanged. An
+    /// <c>M,O</c> with character 0 is spacing and draws nothing.
+    /// </summary>
+    public IReadOnlyList<FapTextToken> Leaders { get; init; } = [];
+}
 
 // A single pre-positioned word from an M,TT record. The FAP fully lays out every
 // word, so each token carries its own absolute position and font.
 // IsFieldPlaceholder: token is an "X" placeholder for an A,T1 field reference;
 // it marks where the field value appears inline and should NOT be rendered as text.
+// FieldName: the field a placeholder belongs to -- the "X" and the blank runs reserved after it.
 public record FapTextToken(
     string Text, bool IsBold, int FontId,
     (int Row1, int Col1, int Row2, int Col2) Position,
-    bool IsFieldPlaceholder = false, bool Underline = false);
+    bool IsFieldPlaceholder = false, bool Underline = false, string? FieldName = null);
 
 /// <summary>A <c>G,</c> image placement: <c>G,(row1,col1,row2,col2),NAME</c>, where NAME
 /// resolves to a Documaker <c>NAME.LOG</c> raster beside the FAP files.</summary>
@@ -230,6 +240,7 @@ public class FormFileClient
         (int Row1, int Col1, int Row2, int Col2)? currentTextAreaPos = null;
         int currentTextAreaLine = 0;
         var currentTokens = new List<FapTextToken>();
+        var currentLeaders = new List<FapTextToken>();
         var inlineFieldPositions = new Dictionary<string, (int Row1, int Col1, int Row2, int Col2)>(StringComparer.OrdinalIgnoreCase);
         // After a named A,T1 anchor, subsequent whitespace-only M,TT tokens are the blank
         // space Documaker allocated for the field value. We extend the field's Col2 through
@@ -239,10 +250,14 @@ public class FormFileClient
         void FlushTextArea()
         {
             if (currentTextAreaPos == null) return;
-            if (currentTokens.Count > 0)
-                textAreas.Add(new FapTextArea(currentTextAreaPos.Value, currentTokens.ToList(), currentTextAreaLine, Math.Max(0, currentPage)));
+            if (currentTokens.Count > 0 || currentLeaders.Count > 0)
+                textAreas.Add(new FapTextArea(currentTextAreaPos.Value, currentTokens.ToList(), currentTextAreaLine, Math.Max(0, currentPage))
+                {
+                    Leaders = currentLeaders.ToList()
+                });
             currentTextAreaPos = null;
             currentTokens.Clear();
+            currentLeaders.Clear();
             inlineContinuationField = null;
         }
 
@@ -301,7 +316,7 @@ public class FormFileClient
                     {
                         var cur = inlineFieldPositions[inlineContinuationField];
                         inlineFieldPositions[inlineContinuationField] = (cur.Row1, cur.Col1, cur.Row2, tk.Position.Col2);
-                        tk = tk with { IsFieldPlaceholder = true };
+                        tk = tk with { IsFieldPlaceholder = true, FieldName = inlineContinuationField };
                     }
                     else
                     {
@@ -313,6 +328,17 @@ public class FormFileClient
                 continue;
             }
             if (trimmed.StartsWith("M,P,", StringComparison.OrdinalIgnoreCase)) { continue; }
+            if (trimmed.StartsWith("M,O,", StringComparison.OrdinalIgnoreCase))
+            {
+                var mo = Regex.Match(trimmed, @"^M,O,\((\d+),(\d+),(\d+),(\d+)\),\((\d+),[^)]*\),(\d+),(\d+)", RegexOptions.IgnoreCase);
+                if (mo.Success && currentTextAreaPos != null && mo.Groups[6].Value == "4" && int.Parse(mo.Groups[7].Value) is int ch and > 32 and < 127)
+                {
+                    var box = (int.Parse(mo.Groups[1].Value), int.Parse(mo.Groups[2].Value), int.Parse(mo.Groups[3].Value), int.Parse(mo.Groups[4].Value));
+                    if (box.Item4 > box.Item2)
+                        currentLeaders.Add(new FapTextToken(((char)ch).ToString(), false, int.Parse(mo.Groups[5].Value), box));
+                }
+                continue;
+            }
             if (trimmed.StartsWith("M,E", StringComparison.OrdinalIgnoreCase)) { FlushTextArea(); continue; }
 
             // A,T1,"FIELDNAME",... lines mark the inline position of a form field value.
@@ -358,7 +384,7 @@ public class FormFileClient
                     if (!inlineFieldPositions.ContainsKey(fieldName))
                         inlineFieldPositions[fieldName] = lastToken.Position;
                     // Mark the token as a field placeholder so it won't render as "X" text
-                    currentTokens[lastIdx] = lastToken with { IsFieldPlaceholder = true };
+                    currentTokens[lastIdx] = lastToken with { IsFieldPlaceholder = true, FieldName = fieldName };
                     // Enter continuation mode to extend Col2 through subsequent blank tokens
                     inlineContinuationField = fieldName;
                 }

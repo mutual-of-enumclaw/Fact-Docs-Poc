@@ -25,6 +25,7 @@ internal sealed class TempStores : IDisposable
 	public string SpellingRoot => Path.Combine(Root, "spelling");
 	public string AuditRoot => Path.Combine(Root, "audit");
 	public string ThemesRoot => Path.Combine(Root, "themes");
+	public string PoliciesRoot => Path.Combine(Root, "policies");
 	public ClauseStore Clauses { get; }
 	public TemplateStore Templates { get; }
 

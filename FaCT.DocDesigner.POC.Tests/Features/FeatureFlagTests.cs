@@ -135,6 +135,7 @@ public sealed class FeatureFlagDesignerTests(DemoDesignerFixture fixture)
 	[InlineData("#btnExportDocx")]
 	[InlineData("#btnExportHtml")]
 	[InlineData("#btnExportHtmlData")]
+	[InlineData("#btnExportDocGen")]
 	[InlineData("#btnLiquid")]
 	[InlineData("#btnSaveBlock")]
 	[InlineData("#btnManageBlocks")]

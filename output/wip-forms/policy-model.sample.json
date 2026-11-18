@@ -1,0 +1,86 @@
+{
+  "policy": {
+    "number": "CPP 0123456 00",
+    "effectiveDate": "2027-01-01",
+    "agentPolicyNumber": "A-778812",
+    "company": {
+      "name": "Mutual of Enumclaw Insurance Company"
+    },
+    "expirationDate": "2028-01-01"
+  },
+  "insured": {
+    "name": "Acme Trucking LLC",
+    "nameLine2": "",
+    "dba": "Acme Logistics",
+    "addressLines": [
+      "1460 Wells Street"
+    ],
+    "cityState": "Enumclaw, WA",
+    "zip": "98022"
+  },
+  "transaction": {
+    "effectiveDate": "2027-01-01",
+    "premiumChange": 125.0,
+    "changeNumber": "003"
+  },
+  "coverages": [
+    {
+      "premisesNumber": 1,
+      "buildingNumber": 1,
+      "limit": 100000,
+      "other": "",
+      "premium": 250.0,
+      "coverageSequence": 1,
+      "causeOfLoss": "SPECIAL",
+      "coverageCode": "REPO",
+      "numberOfDays": 30,
+      "classCode": "1234",
+      "classDescription": "Warehouses",
+      "coinsurance": 80,
+      "fromDate": "2027-01-01",
+      "toDate": "2027-12-31",
+      "deductible": 500,
+      "exposure": 5,
+      "rate": 1.25,
+      "reportingBasis": "X"
+    }
+  ],
+  "ezCapture": [
+    {
+      "text": "Text captured with EZ data capture"
+    }
+  ],
+  "additionalInterests": [
+    {
+      "addressLines": [
+        "First Bank, PO Box 100"
+      ],
+      "useCode": "1A",
+      "buildingNumber": 1,
+      "endorsementIndicator": "Y",
+      "premisesNumber": 1
+    }
+  ],
+  "locations": [
+    {
+      "premisesNumber": 1,
+      "buildingNumber": 1
+    }
+  ],
+  "coveredProperty": [
+    {
+      "description": "Building contents"
+    }
+  ],
+  "drivers": [
+    {
+      "name": "Pat Doe"
+    }
+  ],
+  "agent": {
+    "number": "0412",
+    "addressLines": [
+      "200 Main Street"
+    ]
+  }
+}

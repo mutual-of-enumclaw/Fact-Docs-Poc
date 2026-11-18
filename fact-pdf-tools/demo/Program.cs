@@ -61,6 +61,21 @@ if (args.Length >= 2 && args[0] == "emit-html")
         return;
     }
 
+    // Where each field's value comes from, from its DDT rule: a WIP form's manual-entry fields (powtype) are typed
+    // in by a person, so the designer makes them inputs instead of mapping them to policy data. A hard-coded value
+    // (mk_hard) prints as the form's own text, as DocProd prints it -- unless it is a pattern built from other fields
+    // ("<<CITY>><<COMMA>> <<STATE>>", "{Prem1}"), which is data like any system field.
+    var htmlDdt = await htmlClient.ParseDdtFileAsync(formName);
+    var entryByField = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+    var constantByField = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+    foreach (var rule in htmlDdt?.FieldRules ?? [])
+    {
+        var method = rule.Method?.ToLowerInvariant() ?? "";
+        bool literal = method == "mk_hard" && rule.Source.Length > 0 && !rule.Source.Contains("<<") && !rule.Source.Contains('{');
+        entryByField[rule.FieldName] = method == "powtype" ? "manual" : literal ? "constant" : "system";
+        if (literal) constantByField[rule.FieldName] = rule.Source;
+    }
+
     // NOTE: the per-FontId (font-calibration.json) and per-form (form-calibration.json)
     // baseline tables that used to be loaded here are GONE, and tools/calibrate.py with
     // them. They existed to absorb a residual we now know was the box height -- text is
@@ -355,11 +370,20 @@ if (args.Length >= 2 && args[0] == "emit-html")
     }
 
     // --- Flatten every drawable into one ordered list --------------------------
-    // (text tokens from both S,TT static texts and M,TT text areas)
+    // (text tokens from both S,TT static texts and M,TT text areas, and the leader fills of text areas: the character
+    // repeated across its box, as many whole times as fit at the face's Documaker width -- how FAP2PDF prints them)
+    string LeaderText(FapTextToken leader)
+    {
+        float advance = htmlFonts.Resolve(leader.FontId)?.MeasureFap(leader.Text) ?? 0f;
+        int count = advance > 0f ? Math.Max(1, (int)((leader.Position.Col2 - leader.Position.Col1) / advance)) : 1;
+        return new string(leader.Text[0], count);
+    }
+    var areaTokens = parsed.TextAreas.ToDictionary(a => a, a => a.Tokens
+        .Concat(a.Leaders.Select(l => l with { Text = LeaderText(l) })).ToList());
     var texts = parsed.StaticTexts
         .Select(t => (t.Text, t.PageIndex, t.Position, t.FontAttributes.FontId, Bold: false,
                       Kind: "s", t.Underline))
-        .Concat(parsed.TextAreas.SelectMany(a => a.Tokens
+        .Concat(parsed.TextAreas.SelectMany(a => areaTokens[a]
             .Where(tok => !tok.IsFieldPlaceholder)
             .Select(tok => (tok.Text, a.PageIndex, tok.Position, FontId: tok.FontId,
                             Bold: tok.IsBold, Kind: "m", tok.Underline))))
@@ -422,6 +446,13 @@ if (args.Length >= 2 && args[0] == "emit-html")
       // No global baseline nudge: each run's top is solved from the real font
       // metrics + the FXR ascent at emit time (see the text-run loop below).
       .Append(".abs{position:absolute;white-space:pre;margin:0;padding:0}\n")
+      // A text area holding a field (see FIELDS IN FLOWED TEXT below): its lines are blocks of inline runs, each part
+      // placed by margins so the blank form keeps its layout. No font of its own, so the markup between runs adds no
+      // space; the zero-width space gives an empty field a line box, so filling it doesn't change the line's height.
+      .Append(".flow{white-space:normal;font-size:0;line-height:0}\n")
+      .Append(".flow>span{display:inline-block;white-space:pre;vertical-align:top}\n")
+      .Append(".flow>.field{white-space:pre-wrap}\n")
+      .Append(".flow>.field::before{content:'\\200b'}\n")
       .Append(".rule{position:absolute;background:#000}\n")
       // border-box: the FAP rectangle IS the outer edge, so the border must sit inside it.
       // With the default content-box the border was added OUTSIDE, drawing every box ~1pt
@@ -444,7 +475,7 @@ if (args.Length >= 2 && args[0] == "emit-html")
         float Px(int col) => col * S;
         float Py(int row) => row * S;
 
-        sb.Append($"<section class=\"form-page\" data-page=\"{p + 1}\">\n");
+        sb.Append($"<section class=\"form-page\" data-page=\"{p + 1}\"{(pageW > pageH ? " data-orient=\"landscape\"" : "")}>\n");
 
         // IMAGES. A G, record names a Documaker .LOG raster that lives beside the FAP
         // files; DecodeLog turns it into RGB and WritePng wraps it for the browser. They
@@ -504,12 +535,13 @@ if (args.Length >= 2 && args[0] == "emit-html")
               .Append($"background:rgb({g},{g},{g})\"></div>\n");
         }
 
-        foreach (var t in texts.Where(t => t.PageIndex == p))
+        // One text run's typography, and the top of its line box for a baseline on row2.
+        (string Style, float Top, float Lh) RunStyle(int fontId, bool tokenBold, string text, int row2)
         {
-            var f = htmlFonts.Resolve(t.FontId);
+            var f = htmlFonts.Resolve(fontId);
             float size = f?.PointSize > 0 ? f.PointSize : 10f;
             var fam = CssFamily(f?.Typeface ?? "Arial");
-            bool bold = (f?.Bold ?? false) || t.Bold;
+            bool bold = (f?.Bold ?? false) || tokenBold;
             bool italic = f?.Italic ?? false;
             var faceKey = $"{fam}|{bold}|{italic}";
 
@@ -573,24 +605,58 @@ if (args.Length >= 2 && args[0] == "emit-html")
             // So: distribute the FXR/actual width difference as letter-spacing, which gets
             // each run's total width right and leaves a residual drift in its interior.
             string spacing = "";
-            if (FxrAdvanceCorrection && f != null && t.Text.Length > 0
+            if (FxrAdvanceCorrection && f != null && text.Length > 0
                 && faceAdvances.TryGetValue(faceKey, out var advTable))
             {
                 float natural = 0f;
-                foreach (char c in t.Text) natural += (c < 256 ? advTable[c] : advTable['n']) * size;
-                float target = f.MeasureFap(t.Text) * S;
+                foreach (char c in text) natural += (c < 256 ? advTable[c] : advTable['n']) * size;
+                float target = f.MeasureFap(text) * S;
                 if (target > 0f && natural > 0f)
                 {
                     // Chromium applies letter-spacing after every character, trailing included.
-                    float ls = (target - natural) / t.Text.Length;
+                    float ls = (target - natural) / text.Length;
                     if (Math.Abs(ls) >= 0.005f) spacing = $";letter-spacing:{N(ls)}pt";
                 }
             }
 
-            float baseline = Py(t.Position.Row2) - BaselineBelowRow2;
+            float baseline = Py(row2) - BaselineBelowRow2;
             float top = baseline - (lh + ascEm * size - descEm * size) / 2f
                       + ChromiumBaselineBias;
+            return ($"font-family:'{fam}';font-size:{N(size)}pt;line-height:{N(lh)}pt{spacing}"
+                    + (bold ? ";font-weight:bold" : "") + (italic ? ";font-style:italic" : ""), top, lh);
+        }
 
+        // FIELDS IN FLOWED TEXT. A field anchored in a text area (A,T1 after an "X" placeholder) is part of a paragraph,
+        // and Documaker re-flows the paragraph when it merges the value: the field widens to fit, the words after it move
+        // along, and what no longer fits wraps and pushes the lines below down. MCS90A reserves 3 blanks for a
+        // 9-character limit ("in excess of $ ___ for each accident"), so a fixed box either cuts the value off or prints
+        // it over "for each accident"; EB1233A's insured name can be wider than its text area.
+        //
+        // So a text area holding a field is one positioned block, each of its lines a block of inline runs, each run
+        // exactly as wide as its declared box and the field at least as wide as the space reserved for it (at most as
+        // wide as the rest of the area, inside which its value wraps). Every part is placed by margins solved from its
+        // own baseline, and every line by a top margin solved from the line before -- so the blank form lays out exactly
+        // as the positioned runs did, and a line that grows pushes only what follows it in the area.
+        var flowAreas = parsed.TextAreas.Where(a => a.PageIndex == p && a.Tokens.Any(tk => tk.FieldName != null))
+            .Select(a => (Area: a, Lines: areaTokens[a].GroupBy(tk => tk.Position.Row2).OrderBy(g => g.Key)
+                .Select(g => g.OrderBy(tk => tk.Position.Col1).ToList()).ToList()))
+            .ToList();
+        var flowKeys = flowAreas.SelectMany(a => areaTokens[a.Area]).Select(tk => tk.Position).ToHashSet();
+        var flowFields = flowAreas.SelectMany(a => a.Area.Tokens).Select(tk => tk.FieldName).OfType<string>()
+            .ToHashSet(StringComparer.OrdinalIgnoreCase);
+
+        // Chromium lays out in LayoutUnits (1/64px), truncating every length it reads. A positioned run is truncated
+        // once, but a line in the block sits at the SUM of its truncated margins and the line heights above it, which can
+        // land a LayoutUnit off -- and print snaps a baseline to device pixels, so that became a whole pixel (measured:
+        // MCS90A's "(Motor Carrier name)" printed 0.7pt high). So every length in the block is an exact LayoutUnit,
+        // solved from the truncated positions the runs had (in px: a pt length would be converted and truncated again).
+        static int Lu(float pt) => (int)(double.Parse(N(pt), CultureInfo.InvariantCulture) * 96.0 / 72.0 * 64.0);
+        static string Px64(int lu) => (lu / 64.0).ToString("0.######", CultureInfo.InvariantCulture) + "px";
+
+        foreach (var t in texts.Where(t => t.PageIndex == p))
+        {
+            if (t.Kind == "m" && flowKeys.Contains(t.Position)) continue;
+            var (runStyle, top, _) = RunStyle(t.FontId, t.Bold, t.Text, t.Position.Row2);
             // One span per FAP text record, positioned at its col1. Splitting a run into
             // per-word spans anchored at their FXR-measured offsets was TRIED and measured
             // WORSE at the gate (2026-08-22): it does remove the intra-run accumulation
@@ -603,9 +669,7 @@ if (args.Length >= 2 && args[0] == "emit-html")
             sb.Append($"<span class=\"abs\" data-fid=\"{t.FontId}\" data-kind=\"{t.Kind}\"")
               .Append(t.Underline ? " data-underline=\"1\"" : "")
               .Append($" style=\"left:{N(Px(t.Position.Col1))}pt;top:{N(top)}pt;")
-              .Append($"font-family:'{fam}';font-size:{N(size)}pt;line-height:{N(lh)}pt{spacing}")
-              .Append(bold ? ";font-weight:bold" : "")
-              .Append((f?.Italic ?? false) ? ";font-style:italic" : "")
+              .Append(runStyle)
               // UNDERLINE: the flag is carried as a data attribute for Layer B, and the ink
               // is drawn as a bar in the pass below rather than as a CSS text-decoration on
               // this span. Documaker underlines a RUN; our tokenisation splits a run into one
@@ -614,6 +678,74 @@ if (args.Length >= 2 && args[0] == "emit-html")
               // with 7.4pt holes at every word boundary. Visible, and caught only by looking at
               // the render.
               .Append($"\">{Esc(t.Text)}</span>\n");
+        }
+
+        foreach (var (area, lines) in flowAreas)
+        {
+            int areaLeft = Lu(Px(area.Position.Col1)), areaRight = Lu(Px(area.Position.Col2));
+            var body = new System.Text.StringBuilder();
+            int? areaTop = null, prevBottom = null;
+            foreach (var line in lines)
+            {
+                // Each part: its markup around a top margin, where its line box would start (null: it has none, e.g. an
+                // empty run) and its line height, in LayoutUnits. A field always has a line box (its zero-width space).
+                var parts = new List<(string Before, string After, int? Top, int Lh)>();
+                int prevCol2 = line[0].Position.Col1;
+                for (int k = 0; k < line.Count; k++)
+                {
+                    var tk = line[k];
+                    int left = Lu(Px(tk.Position.Col1));
+                    string gap = tk.Position.Col1 > prevCol2 ? $"margin-left:{Px64(left - Lu(Px(prevCol2)))};" : "";
+                    if (tk.FieldName is { } name)
+                    {
+                        // the "X" and the blanks reserved after it are one field
+                        int end = k;
+                        while (end + 1 < line.Count && string.Equals(line[end + 1].FieldName, name, StringComparison.OrdinalIgnoreCase)) end++;
+                        var fr = parsed.Fields.FirstOrDefault(x => x.PageIndex == p && x.Name.Equals(name, StringComparison.OrdinalIgnoreCase))
+                                 ?? parsed.Fields.FirstOrDefault(x => x.Name.Equals(name, StringComparison.OrdinalIgnoreCase));
+                        int fontId = fr?.FontAttributes.FontId ?? tk.FontId;
+                        int reserved = Lu(Px(line[end].Position.Col2)) - left;
+                        if (constantByField.TryGetValue(name, out var constant))
+                        {
+                            // hard-coded in DocProd: the form's own text, at least as wide as the space reserved for it
+                            var (cs, ct, clh) = RunStyle(fontId, false, constant, tk.Position.Row2);
+                            parts.Add(($"<span class=\"run\" data-fid=\"{fontId}\" style=\"{gap}", $"min-width:{Px64(reserved)};{cs}\">{Esc(constant)}</span>", Lu(ct), Lu(clh)));
+                        }
+                        else
+                        {
+                            var (fs, ft, flh2) = RunStyle(fontId, false, "", tk.Position.Row2);
+                            parts.Add(($"<span class=\"field\" data-field=\"{Esc(name)}\" data-maxlen=\"{fr?.Length ?? 0}\" "
+                                       + (entryByField.TryGetValue(name, out var flowEntry) ? $"data-entry=\"{flowEntry}\" " : "")
+                                       + $"data-fid=\"{fontId}\" style=\"{gap}",
+                                       $"min-width:{Px64(reserved)};max-width:{Px64(Math.Max(reserved, areaRight - left))};{fs}\"></span>",
+                                       Lu(ft), Lu(flh2)));
+                        }
+                        prevCol2 = line[end].Position.Col2;
+                        k = end;
+                    }
+                    else
+                    {
+                        var (rs, rt, rlh) = RunStyle(tk.FontId, tk.IsBold, tk.Text, tk.Position.Row2);
+                        parts.Add(($"<span class=\"run\" data-fid=\"{tk.FontId}\" style=\"{gap}",
+                                   $"width:{Px64(Lu(Px(tk.Position.Col2)) - left)};{rs}\">{Esc(tk.Text)}</span>",
+                                   tk.Text.Length > 0 ? Lu(rt) : null, Lu(rlh)));
+                        prevCol2 = tk.Position.Col2;
+                    }
+                }
+
+                // The line box starts at its highest part; each part sits below that by its own margin, so every glyph
+                // lands where it was as a positioned run. The line is as tall as its lowest part reaches.
+                int lineTop = parts.Min(x => x.Top) ?? Lu(RunStyle(line[0].FontId, false, "", line[0].Position.Row2).Top);
+                int height = parts.Max(x => x.Top is int t ? t - lineTop + x.Lh : 0);
+                areaTop ??= lineTop;
+                body.Append($"<div class=\"flow\" style=\"margin-left:{Px64(Lu(Px(line[0].Position.Col1)) - areaLeft)};margin-top:{Px64(lineTop - (prevBottom ?? lineTop))}\">");
+                foreach (var part in parts)
+                    body.Append(part.Before).Append(part.Top is int t ? $"margin-top:{Px64(t - lineTop)};" : "").Append(part.After);
+                body.Append("</div>");
+                prevBottom = lineTop + height;
+            }
+            sb.Append($"<div class=\"abs flow-area\" style=\"left:{Px64(areaLeft)};top:{Px64(areaTop ?? 0)};width:{Px64(areaRight - areaLeft)}\">")
+              .Append(body).Append("</div>\n");
         }
 
         foreach (var l in parsed.Lines.Where(l => l.PageIndex == p
@@ -789,6 +921,7 @@ if (args.Length >= 2 && args[0] == "emit-html")
         foreach (var fld in parsed.Fields.Where(f => f.PageIndex == p)
                      .OrderBy(f => f.Position.Row1).ThenBy(f => f.Position.Col1).ThenBy(f => f.Name, StringComparer.Ordinal))
         {
+            if (flowFields.Contains(fld.Name)) continue;   // inline in its flowed line, above
             var ff = htmlFonts.Resolve(fld.FontAttributes.FontId);
             float fsize = ff?.PointSize > 0 ? ff.PointSize : 10f;
             var ffam = CssFamily(ff?.Typeface ?? "Arial");
@@ -836,7 +969,15 @@ if (args.Length >= 2 && args[0] == "emit-html")
                 ? ffm : (0.905f, 0.212f);
             float fTop = (Py(fpos.Row2) - 0.09f)
                        - (flh + fAsc * fsize - fDesc * fsize) / 2f + 0.60f;
+            if (constantByField.TryGetValue(fld.Name, out var hardCoded))
+            {
+                // hard-coded in DocProd: printed as the form's own text in the field's font
+                var (hs, ht, _) = RunStyle(fld.FontAttributes.FontId, false, hardCoded, fpos.Row2);
+                sb.Append($"<span class=\"abs\" data-fid=\"{fld.FontAttributes.FontId}\" data-kind=\"c\" style=\"left:{N(Px(fpos.Col1))}pt;top:{N(ht)}pt;{hs}\">{Esc(hardCoded)}</span>\n");
+                continue;
+            }
             sb.Append($"<span class=\"abs field\" data-field=\"{Esc(fld.Name)}\" data-maxlen=\"{fld.Length}\" ")
+              .Append(entryByField.TryGetValue(fld.Name, out var entry) ? $"data-entry=\"{entry}\" " : "")
               .Append($"data-fid=\"{fld.FontAttributes.FontId}\" ")
               .Append($"style=\"left:{N(Px(fpos.Col1))}pt;top:{N(fTop)}pt;")
               .Append($"width:{N(fw)}pt;")

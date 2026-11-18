@@ -84,10 +84,37 @@ p { margin: 0 0 8px; }
 @page legacy-form { size: 8.5in 11in; margin: 0; }
 .form-page { page: legacy-form; position: relative; width: 816px; height: 1056px; overflow: hidden; background: #fff; color: #000; line-height: normal; }
 .form-page + .form-page { break-before: page; }
+/* a landscape Documaker page */
+@page legacy-form-landscape { size: 11in 8.5in; margin: 0; }
+.form-page.form-page-landscape { page: legacy-form-landscape; width: 1056px; height: 816px; }
 .form-page .abs { position: absolute; white-space: pre; margin: 0; padding: 0; }
 .form-page .field { white-space: nowrap; overflow: hidden; }
 /* check boxes from fillable PDFs: the X sits in the middle of the box */
 .form-page .field-check { display: flex; align-items: center; justify-content: center; font-weight: 700; line-height: 1; }
+/* a text area holding a field: its lines are blocks of inline runs, each as wide as its Documaker box and placed by margins,
+   so the words after a field move along as it widens to its value, wrap when the line is full, and push the lines below
+   down (Documaker re-flows the paragraph). Lines have no font of their own, so the markup between runs adds no space; the
+   zero-width space gives an empty field a line box, so filling it doesn't change the line's height. A field's value wraps
+   inside it (up to the right edge of the area) and is never hidden. */
+.form-page .flow { white-space: normal; font-size: 0; line-height: 0; }
+.form-page .flow > span { display: inline-block; white-space: pre; vertical-align: top; }
+.form-page .flow > .field { overflow: visible; white-space: pre-wrap; }
+.form-page .flow > .field::before { content: '\200b'; }
+/* WIP forms being filled in (Liquid "interactive"): a field the user types in is an input in the field's own box and font.
+   Documaker line heights are often tighter than the font (7.44pt for an 8pt face): printed text overflows its line box, but an
+   input clips to it, cutting the letters. So the input takes the face's own line height and moves up by half the difference,
+   which keeps what is typed on the baseline the value prints on. The field's line height reaches the input as a length
+   (registered property: --field-lh is computed on the field). */
+@property --field-lh { syntax: '<length>'; inherits: true; initial-value: 0px; }
+.form-page .field { --field-lh: 1lh; }
+.form-page .field:has(> .wip-input) { overflow: visible; }
+.form-page .field .wip-input { display: block; box-sizing: border-box; width: 100%; height: auto; margin: calc((var(--field-lh) - 1lh) / 2) 0; padding: 0; border: 0; border-radius: 0; font: inherit; line-height: normal; letter-spacing: inherit; color: inherit; background: rgba(255, 214, 10, .28); outline: 1px dashed rgba(180, 120, 0, .7); outline-offset: -1px; }
+.form-page .field .wip-input:focus { background: #fff8c5; outline: 1px solid #1a73e8; }
+/* many WIP boxes are narrower than what is typed in them: the focused input grows over its neighbors while typing */
+.form-page .field:has(> .wip-input:focus) { overflow: visible; z-index: 5; }
+.form-page .field .wip-input:focus { field-sizing: content; min-width: 100%; }
+/* in a text area the input grows with what is typed (to the edge of the area) and pushes the rest of the line along, as the print will */
+.form-page .flow > .field .wip-input { display: inline-block; vertical-align: top; width: auto; min-width: 100%; max-width: 100%; field-sizing: content; }
 .form-page .rule { position: absolute; background: #000; }
 .form-page .box { position: absolute; border: solid #000; box-sizing: border-box; }
 .form-page .shade, .form-page .img { position: absolute; }

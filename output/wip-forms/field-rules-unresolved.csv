@@ -1,0 +1,77 @@
+Edition,Field,ProposedPath,Method,Table,Column,Source
+CA2019-1013,LOCNBR,locations[].premisesNumber,noopfunc,,LOCNBR,
+CA2019-1013,REPORTING BASIS,coverages[].reportingBasis,noopfunc,,REPORTING BASIS,
+CA2019-1013,QUARTERLY,coverages[].reportingBasis,noopfunc,,QUARTERLY,
+CA2019-1013,MONTHLY,coverages[].reportingBasis,noopfunc,,MONTHLY,
+CA2019-1013,NONREPORTING BASIS,coverages[].reportingBasis,noopfunc,,NONREPORTING BASIS,
+CG2264M-0798,>XUnit1,(intermediate),noopfunc,,>XUNIT1,
+CG2412-1185,DESC3,coveredProperty[].description,noopfunc,,,
+CG2412-1185,DESC4,coveredProperty[].description,noopfunc,,,
+CG2412-1185,DESC5,coveredProperty[].description,noopfunc,,,
+CP1201-1185,VARIABLE,(intermediate),VAR,,,mk_hard 0
+CP1218-0607,>XSearchString,(intermediate),VAR,,USE0LOC,"DAL CALL(""P1218G_Determine_SearchString"")"
+CP1218-0607,> CODE,(intermediate),VAR,,USE0CODE,move_it <<SearchString>>
+CP1218-0607,> LOC1,(intermediate),VAR,,USE0LOC,move_it <<SearchString>>
+CP1218-0607,> DESCSEQ,(intermediate),VAR,,DESC0SEQ,move_it <<SearchString>>
+CP1218-0607,PREMNO2,(composed),noopfunc,,,
+CP1218-0607,BLDGNO2,(composed),noopfunc,,,
+CP1218-0607,APPL CLAUSE2,additionalInterests[].useCode,noopfunc,,,
+CP1218-0607,DESC2,,noopfunc,,,
+CP1218-0607,PREMNO3,(composed),noopfunc,,,
+CP1218-0607,BLDGNO3,(composed),noopfunc,,,
+CP1218-0607,APPL CLAUSE3,additionalInterests[].useCode,noopfunc,,,
+CP1218-0607,DESC3,,noopfunc,,,
+CP1218-0695,>XSearchString,(intermediate),VAR,,USE0LOC,"DAL CALL(""P1218C_Determine_SearchString"")"
+CP1218-0695,> CODE,(intermediate),VAR,,USE0CODE,move_it <<SearchString>>
+CP1218-0695,> LOC1,(intermediate),VAR,,USE0LOC,move_it <<SearchString>>
+CP1218-0695,> DESCSEQ,(intermediate),VAR,,DESC0SEQ,move_it <<SearchString>>
+CP1218-0695,LP1,,printif,,USE0CODE,<<SearchString>> =1D=X
+CP1218-0695,LLP1,,printif,,USE0CODE,<<SearchString>> =1C=X
+CP1218-0695,C1,,printif,,USE0CODE,<<SearchString>> =1E=X
+CP1218-0888,>XSearchString,(intermediate),VAR,,USE0LOC,"DAL CALL(""P1218A_Determine_SearchString"")"
+CP1218-0888,> CODE,(intermediate),VAR,,USE0CODE,move_it <<SearchString>>
+CP1218-0888,> LOC1,(intermediate),VAR,,USE0LOC,move_it <<SearchString>>
+CP1218-0888,> DESCSEQ,(intermediate),VAR,,DESC0SEQ,move_it <<SearchString>>
+CP1218-0888,LP1,,printif,,USE0CODE,<<SearchString>> 1A=X
+CP1218-0888,C1,,printif,,USE0CODE,<<SearchString>> 1B=X
+CP1218-1012,1OV,(composed),DAL,,,"IncOvFlwSym(""CP1218A"", ""OVCP1218A"")"
+CP1218-1012,2OV,(composed),DAL,,,"IncOvFlwSym(""CP1218A"", ""OVCP1218A"")"
+CP1218-1012,3OV,(composed),DAL,,,"IncOvFlwSym(""CP1218A"", ""OVCP1218A"")"
+CP1218-1012,CP1218.PAGE.NO,,noopfunc,,,
+CP1218-1012,CP1218.PAGE.NO,,noopfunc,,,
+CP1218-1012,CP1218.PAGE.NO,,noopfunc,,,
+CP1218-1012,1OV,(composed),DAL,,,"IncOvFlwSym(""CP1218A"", ""OVCP1218A"")"
+CP1218-1012,2OV,(composed),DAL,,,"IncOvFlwSym(""CP1218A"", ""OVCP1218A"")"
+CP1218-1012,3OV,(composed),DAL,,,"IncOvFlwSym(""CP1218A"", ""OVCP1218A"")"
+CP1218-1012,4OV,(composed),DAL,,,"IncOvFlwSym(""CP1218A"", ""OVCP1218A"")"
+CP1218-1012,5OV,(composed),DAL,,,"IncOvFlwSym(""CP1218A"", ""OVCP1218A"")"
+CP1218-1012,CP1218.PAGE.NO,,noopfunc,,,
+CP1510-1012,CB1A,(composed),DAL,,,"If LEN(TRIM(@(""NUMDAYS1""))) > 0::Return(""X"")::End"
+CP1510-1012,CB2A,(composed),DAL,,,"If LEN(TRIM(@(""NUMDAYS2""))) > 0::Return(""X"")::End"
+CP1510-1012,CB3A,(composed),DAL,,,"If LEN(TRIM(@(""NUMDAYS1""))) > 0::Return(""X"")::End"
+CP1515-1012,NAME,(intermediate),VAR,BASCLTJ001,LONGNAME,"move_it TBLOFF,BASCLTJ001,RECORDID,02"
+CP1525-1012,>XPremBldg1,(intermediate),noopfunc,,,
+CP1525-1012,>XPremBldg2,(intermediate),noopfunc,,,
+CP1525-1012,>XPremBldg3,(intermediate),noopfunc,,,
+CP1545-1012,UTILSERV1 #002,,noopfunc,,,
+CP1545-1012,UTILSERV2 #002,,noopfunc,,,
+CP1545-1012,UTILSERV3 #002,,noopfunc,,,
+EA8800A-0195,MedPIPLmt #002,,noopfunc,,MEDPIPLMT #002,
+EB1201-1299,RETURN LIT,(composed),DAL,,,"A=@(""ADDITIONAL"")::if CFind(A,""-"") >0 ::Return(""RETURN"")::Else::Return(""ADDITIONAL"")::END"
+EB1233-0118,CLEAR ADDLPREM,(composed),DAL,,,"A=TRIM(@(""ADDL PREM""))::If LEN(A) = 0::Return::End::If A=0::Return::End::If CFind(A,""-"") > 0::ResetFld(""ADDL PREM"")::End::"
+EB1233-0118,CLEAR RETPREM,(composed),DAL,,,"A=TRIM(@(""RET PREM""))::If LEN(A) = 0::Return::End::If A=0::ResetFld(""RET PREM"")::End::If CFind(A,""-"") = 0::ResetFld(""RET PREM"")::End::"
+EB1233-0118,BOX 19,,noopfunc,,,
+EB1233-0118,BOX 20,,noopfunc,,,
+EB1233-0118,CLEAR ADDLPREM2,(composed),DAL,,,"A=TRIM(@(""ADDL PREM2""))::If LEN(A) = 0::Return::End::If A=0::Return::End::If CFind(A,""-"") > 0::ResetFld(""ADDL PREM2"")::End::"
+EB1233-0118,CLEAR RETPREM2,(composed),DAL,,,"A=TRIM(@(""RET PREM2""))::If LEN(A) = 0::Return::End::If A=0::ResetFld(""RET PREM2"")::End::If CFind(A,""-"") = 0::ResetFld(""RET PREM2"")::End::"
+MC1690A-0899,> COMMA,(intermediate),VAR,,,"mk_hard ,"
+MC1690C-0899,> COMMA,(intermediate),VAR,,,"mk_hard ,"
+MCS90-0196,> COMMA,(intermediate),VAR,,,"mk_hard ,"
+ME0280B-0414,DRIVER,drivers[].name,JustFld,ASBLCPL1,,"@GETRECSUSED,ME0280,OVME0280/TBLOFF,ASBLCPL1,BLM4TX,Y BLI7TX,14,BLI8TX,1,BLBCTX,20,BLI9TX,3,MODE=C,RULE=concat,CLIP"
+ME1180A-0108,DRIVER,drivers[].name,JustFld,ASBLCPL1,,"@GETRECSUSED,ME1180,OVME1180/TBLOFF,ASBLCPL1,BLM4TX,Y BLI7TX,14,BLI8TX,1,BLBCTX,20,BLI9TX,3,MODE=C,RULE=concat,CLIP"
+ME1208-0118,CLEAR ADDLPREM,(composed),DAL,,,"A=TRIM(@(""ADDL PREM""))::If LEN(A) = 0::Return::End::If A=0::Return::End::If CFind(A,""-"") > 0::ResetFld(""ADDL PREM"")::End::"
+ME1208-0118,CLEAR RETPREM,(composed),DAL,,,"A=TRIM(@(""RET PREM""))::If LEN(A) = 0::Return::End::If A=0::ResetFld(""RET PREM"")::End::If CFind(A,""-"") = 0::ResetFld(""RET PREM"")::End::"
+ME2580-0118,DRIVER,drivers[].name,JustFld,ASBLCPL1,,"@GETRECSUSED,ME2580,OVME2580/TBLOFF,ASBLCPL1,BLM4TX,Y BLI7TX,14,BLI8TX,1,BLBCTX,20,BLI9TX,3,MODE=C,RULE=concat,CLIP"
+ME3680A-0108,DRIVER,drivers[].name,JustFld,ASBLCPL1,,"@GETRECSUSED,ME3680,OVME3680/TBLOFF,ASBLCPL1,BLM4TX,Y BLI7TX,14,BLI8TX,1,BLBCTX,20,BLI9TX,3,MODE=C,RULE=concat,CLIP"
+ME4680A-0108,DRIVER,drivers[].name,JustFld,ASBLCPL1,,"@GETRECSUSED,ME4680,OVME4680/TBLOFF,ASBLCPL1,BLM4TX,Y BLI7TX,14,BLI8TX,1,BLBCTX,20,BLI9TX,3,MODE=C,RULE=concat,CLIP"
+ME4980-0919,EXCLUDED DRIVER NAME,drivers[].name,JustFld,ASBLCPL1,,"@GETRECSUSED,ME4980,OVME4980/TBLOFF,ASBLCPL1,BLM4TX,Y BLI7TX,14,BLI8TX,1,BLBCTX,20,BLI9TX,3,MODE=C,RULE=concat,CLIP"

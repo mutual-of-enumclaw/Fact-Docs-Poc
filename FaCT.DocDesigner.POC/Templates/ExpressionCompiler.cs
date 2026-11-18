@@ -18,7 +18,8 @@ public sealed record CompiledExpression(string Liquid, string Result, IReadOnlyL
 /// <summary>
 /// Calculated fields: a small, safe expression language for authors, compiled to Liquid the document service already
 /// runs. Arithmetic with precedence and parentheses (<c>policy.premium + policy.fees - policy.discount</c>,
-/// <c>(a + b) * 0.1</c>), and functions: sum, count, average, min, max, round, abs, concat, default, days_between.
+/// <c>(a + b) * 0.1</c>), and functions: sum, count, average, min, max, round, abs, concat, default, days_between, and for
+/// forms filled from the Orbital policy document premium and lookup (Rendering/PolicyFilters).
 /// Liquid filters have no precedence, so every operation becomes an <c>{% assign %}</c> of a temporary.
 /// Division never fails: dividing by zero or by an empty value gives 0. Only data paths, numbers and quoted text are
 /// accepted, so an expression can never inject markup or Liquid.
@@ -30,7 +31,7 @@ public static partial class ExpressionCompiler
 	private const string TempPrefix = "calc_t";
 
 	public static readonly IReadOnlyList<string> Functions =
-		["sum", "count", "average", "min", "max", "round", "abs", "concat", "default", "days_between"];
+		["sum", "count", "average", "min", "max", "round", "abs", "concat", "default", "days_between", "premium", "lookup"];
 
 	// Words Liquid reads as values or operators, never as data.
 	private static readonly HashSet<string> LiquidWords = new(StringComparer.Ordinal)
@@ -386,6 +387,27 @@ public static partial class ExpressionCompiler
 					var seconds = Store(end + " | minus: " + start);
 					return Store(seconds + " | divided_by: 86400 | floor");
 				}
+				// premium(rating.premiumSummary, "CA", vehicle.vehicleId, "UM,UN"): the premium of those coverage codes on a vehicle,
+				// location or building ("" the line's own coverages, "*" all of them); codes "*" the rated total. Filter: PolicyFilters.Premium.
+				case "premium":
+				{
+					Arity(4, 4);
+					var summary = PathArgument(call.Arguments[0], "premium()'s first value is the premium summary, for example rating.premiumSummary.");
+					var line = TextArgument(call.Arguments[1], LineCode(), "premium()'s second value is the line code in quotes, for example 'CA'.");
+					var codes = TextArgument(call.Arguments[3], CoverageCodes(), "premium()'s last value is the coverage codes in quotes, for example 'UM,UN'.");
+					return Store(summary + " | premium: " + Quote(line) + ", " + Atom(call.Arguments[2]) + ", " + Quote(codes));
+				}
+				// lookup(vehicleDetails, "vehicleId", vehicle.vehicleId, "ageGroup"): a property of the list item whose key matches.
+				// Filter: PolicyFilters.Lookup.
+				case "lookup":
+				{
+					Arity(4, 4);
+					var list = PathArgument(call.Arguments[0], "lookup()'s first value is a list, for example vehicleDetails.");
+					var key = TextArgument(call.Arguments[1], PropertyName(), "lookup()'s second value is the key in quotes, for example 'vehicleId'.");
+					var property = TextArgument(call.Arguments[3], PropertyName(), "lookup()'s last value is the property in quotes, for example 'ageGroup'.");
+					Lists.Add(list);
+					return Store(list + " | lookup: " + Quote(key) + ", " + Atom(call.Arguments[2]) + ", " + Quote(property));
+				}
 				default:
 					throw new ExpressionException($"Unknown function '{call.Function}'.", call.Position);
 			}
@@ -422,7 +444,26 @@ public static partial class ExpressionCompiler
 			!value.Contains('\'') ? "'" + value + "'"
 			: !value.Contains('"') ? "\"" + value + "\""
 			: throw new ExpressionException("Text can't contain both ' and \".", 0);
+
+		private string PathArgument(Node node, string message)
+		{
+			if (node is not PathNode path) throw new ExpressionException(message, node.Position);
+			Paths.Add(path.Path);
+			return path.Path;
+		}
+
+		private static string TextArgument(Node node, Regex shape, string message) =>
+			node is TextNode text && shape.IsMatch(text.Value) ? text.Value : throw new ExpressionException(message, node.Position);
 	}
+
+	[GeneratedRegex(@"^[A-Z]{1,4}$")]
+	private static partial Regex LineCode();
+
+	[GeneratedRegex(@"^(\*|[A-Z0-9-]{1,12}(,\s*[A-Z0-9-]{1,12})*)$")]
+	private static partial Regex CoverageCodes();
+
+	[GeneratedRegex(@"^[A-Za-z_][A-Za-z0-9_]*(\.[A-Za-z_][A-Za-z0-9_]*)*$")]
+	private static partial Regex PropertyName();
 
 	[GeneratedRegex(@"\d+(?:\.\d+)?")]
 	private static partial Regex NumberToken();

@@ -1,6 +1,9 @@
-CA2146_1293: MATCH  score 100.0%
+CA2146_1293: DIFFERENT  score 99.8%
 pages   golden 1  html 1  (pages with text)
-words   golden 314  html 314  missing 0  extra 0
+words   golden 314  html 313  missing 1  extra 0
+
+MISSING (in the GhostDraft golden, not in the HTML render)
+  [O]  <=  CA 21 46 12 93                  Copyright, Insurance Services Office, Inc.,  1993                       Page 1 of 1      o
 
 golden   C:\src\fact-docgen\src\Moe.Commercial.Documents.Generation.Integration.Tests\TestData\Snapshots\CA2146_1293\GoldenSnapshot.txt
 template C:\src\fact-poc\output\ghostdraft\batch\CA-21-46-12-93-Split-Underinsured-Motorists-Coverage-Limits.json

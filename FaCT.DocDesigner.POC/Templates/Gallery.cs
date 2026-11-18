@@ -1,6 +1,9 @@
 namespace FaCT.DocDesigner.POC.Templates;
 
-/// <summary>One template or clause in the gallery. <see cref="Languages"/>: codes of its translations ("es").</summary>
+/// <summary>
+/// One template or clause in the gallery. <see cref="Languages"/>: codes of its translations ("es"). <see cref="FilledIn"/>: its
+/// newest version has fields the user fills in (a WIP form: designer "Filled in by user", Fill In Form).
+/// </summary>
 public sealed record GalleryEntry(
 	string Kind,
 	string Name,
@@ -12,7 +15,8 @@ public sealed record GalleryEntry(
 	int Versions,
 	int Scenarios,
 	int OpenComments,
-	IReadOnlyList<string>? Languages = null);
+	IReadOnlyList<string>? Languages = null,
+	bool FilledIn = false);
 
 /// <summary>Why a duplicate couldn't be made (maps to an HTTP status).</summary>
 public enum DuplicateProblem { None, SourceNotFound, NameTaken }
@@ -39,12 +43,15 @@ public sealed class Gallery(TemplateStore templates, ClauseStore clauses, Scenar
 				var versions = await store.ListVersionsAsync(summary.Name);
 				var latest = versions[^1];
 				var published = versions.FirstOrDefault(v => v.Status == TemplateStatus.Published);
+				var filledIn = docKind == "templates" &&
+					(await store.GetAsync(summary.Name, latest.Version))?.Html.Contains("data-entry=\"manual\"", StringComparison.Ordinal) == true;
 				entries.Add(new GalleryEntry(
 					docKind, summary.Name, latest.Version, latest.Status, latest.SavedUtc,
 					published?.Version, published?.PublishedUtc, versions.Count,
 					(await scenarios.ListAsync(docKind, summary.Name)).Count,
 					(await comments.ListAsync(docKind, summary.Name)).Count(c => !c.Resolved),
-					DocumentLanguages.All.Where(l => l != DocumentLanguages.English && store.Language(l.Code).Exists(summary.Name)).Select(l => l.Code).ToList()));
+					DocumentLanguages.All.Where(l => l != DocumentLanguages.English && store.Language(l.Code).Exists(summary.Name)).Select(l => l.Code).ToList(),
+					filledIn));
 			}
 		}
 		return entries.OrderBy(e => e.Name, StringComparer.OrdinalIgnoreCase).ThenBy(e => e.Kind, StringComparer.Ordinal).ToList();
